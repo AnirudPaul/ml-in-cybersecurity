@@ -70,7 +70,7 @@
     <div class="wrap">
       <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
       <p>CSD6011 &middot; four practicals on real security datasets &middot;
-         <a href="https://github.com/{{ site.github.repository_nwo }}">source on GitHub</a></p>
+         <a href="{{ site.github.repository_url | default: 'https://github.com' }}">source on GitHub</a></p>
     </div>
   </header>
 

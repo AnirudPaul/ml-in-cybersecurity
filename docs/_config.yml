@@ -15,7 +15,8 @@ description: >-
   intrusion detection, DNS-exfiltration anomaly detection, Android malware
   classification, and insider-threat detection - plus a Flask SOC dashboard.
 
-theme: jekyll-theme-cayman
+# No Jekyll theme: _layouts/default.html is self-contained (its own CSS plus the
+# Mermaid renderer), so a theme would only add conflicting styles.
 
 plugins:
   - jekyll-relative-links
