@@ -1,0 +1,140 @@
+{
+  "model": "p3_adv_hardened_clean",
+  "accuracy": 0.609271523178808,
+  "precision": 0.41033966033966035,
+  "recall": 0.405550024888004,
+  "f1": 0.3938270281856178,
+  "support": 151,
+  "confusion_matrix": [
+    [
+      11,
+      3,
+      2,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      30,
+      1,
+      2,
+      1,
+      0,
+      5
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      6
+    ],
+    [
+      1,
+      4,
+      0,
+      12,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      8,
+      0,
+      0,
+      0,
+      0,
+      36
+    ]
+  ],
+  "labels": [
+    "adware",
+    "banker",
+    "dropper_downloader",
+    "fraud_sms_phishing",
+    "miner",
+    "ransomware",
+    "spyware"
+  ],
+  "classification_report": {
+    "adware": {
+      "precision": 0.5,
+      "recall": 0.5238095238095238,
+      "f1-score": 0.5116279069767442,
+      "support": 21.0
+    },
+    "banker": {
+      "precision": 0.5769230769230769,
+      "recall": 0.7317073170731707,
+      "f1-score": 0.6451612903225806,
+      "support": 41.0
+    },
+    "dropper_downloader": {
+      "precision": 0.5,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.25,
+      "support": 18.0
+    },
+    "fraud_sms_phishing": {
+      "precision": 0.5454545454545454,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6,
+      "support": 18.0
+    },
+    "miner": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "ransomware": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "spyware": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 48.0
+    },
+    "accuracy": 0.609271523178808,
+    "macro avg": {
+      "precision": 0.41033966033966035,
+      "recall": 0.405550024888004,
+      "f1-score": 0.3938270281856178,
+      "support": 151.0
+    },
+    "weighted avg": {
+      "precision": 0.589218728291576,
+      "recall": 0.609271523178808,
+      "f1-score": 0.5860648937068704,
+      "support": 151.0
+    }
+  },
+  "condition": "adversarially trained model, unmodified samples"
+}

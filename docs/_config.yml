@@ -1,0 +1,34 @@
+# GitHub Pages configuration.
+#
+# Pages is served from this /docs folder on the main branch, so everything the
+# site publishes is a document that already exists in the repo - there is no
+# separate copy of the writeup to keep in sync.
+#
+# `jekyll-relative-links` is what makes the ordinary `[text](OTHER_DOC.md)`
+# links between these files keep working once Jekyll has turned them into
+# .html. It is enabled by default on GitHub Pages; it is listed explicitly so
+# the reason is written down.
+
+title: ML in Cybersecurity
+description: >-
+  Four machine-learning practicals on real published security datasets -
+  intrusion detection, DNS-exfiltration anomaly detection, Android malware
+  classification, and insider-threat detection - plus a Flask SOC dashboard.
+
+theme: jekyll-theme-cayman
+
+plugins:
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: false
+
+# Markdown files should be treated as pages, not raw downloads.
+include:
+  - "*.md"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

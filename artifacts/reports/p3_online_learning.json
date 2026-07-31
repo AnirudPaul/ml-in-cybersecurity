@@ -1,0 +1,298 @@
+{
+  "practical": "P3/P4 - zero-day challenge: continual retraining / online learning",
+  "pooled_by_strategy": {
+    "frozen": {
+      "accuracy": 0.43548387096774194,
+      "f1": 0.24948873916688002,
+      "confusion_matrix": [
+        [
+          29,
+          15,
+          22,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          10,
+          59,
+          35,
+          0,
+          1,
+          0,
+          40
+        ],
+        [
+          6,
+          4,
+          19,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          17,
+          9,
+          29,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          8,
+          17,
+          14,
+          0,
+          0,
+          0,
+          109
+        ]
+      ],
+      "labels": [
+        "adware",
+        "banker",
+        "dropper_downloader",
+        "fraud_sms_phishing",
+        "miner",
+        "ransomware",
+        "spyware"
+      ]
+    },
+    "retrained": {
+      "accuracy": 0.4899193548387097,
+      "f1": 0.3368658853059713,
+      "confusion_matrix": [
+        [
+          35,
+          9,
+          14,
+          9,
+          0,
+          0,
+          5
+        ],
+        [
+          3,
+          85,
+          18,
+          11,
+          1,
+          5,
+          22
+        ],
+        [
+          10,
+          9,
+          9,
+          3,
+          0,
+          0,
+          7
+        ],
+        [
+          18,
+          15,
+          8,
+          18,
+          1,
+          3,
+          12
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          13,
+          24,
+          6,
+          7,
+          3,
+          0,
+          95
+        ]
+      ],
+      "labels": [
+        "adware",
+        "banker",
+        "dropper_downloader",
+        "fraud_sms_phishing",
+        "miner",
+        "ransomware",
+        "spyware"
+      ]
+    },
+    "online": {
+      "accuracy": 0.4536290322580645,
+      "f1": 0.3369533555996052,
+      "confusion_matrix": [
+        [
+          21,
+          19,
+          6,
+          18,
+          4,
+          2,
+          2
+        ],
+        [
+          17,
+          83,
+          9,
+          22,
+          4,
+          7,
+          3
+        ],
+        [
+          7,
+          7,
+          5,
+          6,
+          1,
+          3,
+          9
+        ],
+        [
+          13,
+          17,
+          0,
+          28,
+          1,
+          2,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          3,
+          0,
+          5,
+          0
+        ],
+        [
+          16,
+          17,
+          13,
+          14,
+          6,
+          0,
+          82
+        ]
+      ],
+      "labels": [
+        "adware",
+        "banker",
+        "dropper_downloader",
+        "fraud_sms_phishing",
+        "miner",
+        "ransomware",
+        "spyware"
+      ]
+    }
+  },
+  "question": "how much does a malware classifier decay, and does updating it help?",
+  "protocol": "train on years <= t, test on year t+1 (next-year families are unseen)",
+  "n_features": 179,
+  "timeline": [
+    {
+      "train_years": "2018",
+      "test_year": "2019",
+      "n_train": 106,
+      "n_test": 155,
+      "frozen": 0.2553700267985982,
+      "retrained": 0.2553700267985982,
+      "online": 0.27651297821552223,
+      "acc_frozen": 0.432258064516129,
+      "acc_retrained": 0.432258064516129,
+      "acc_online": 0.4
+    },
+    {
+      "train_years": "2018+2019",
+      "test_year": "2020",
+      "n_train": 261,
+      "n_test": 189,
+      "frozen": 0.3227884664467926,
+      "retrained": 0.3468078381795196,
+      "online": 0.4389411040696231,
+      "acc_frozen": 0.47619047619047616,
+      "acc_retrained": 0.5238095238095238,
+      "acc_online": 0.4973544973544973
+    },
+    {
+      "train_years": "2018+2019+2020",
+      "test_year": "2021",
+      "n_train": 450,
+      "n_test": 114,
+      "frozen": 0.20038115589503436,
+      "retrained": 0.3886666399292906,
+      "online": 0.34694173434092784,
+      "acc_frozen": 0.3508771929824561,
+      "acc_retrained": 0.5175438596491229,
+      "acc_online": 0.43859649122807015
+    },
+    {
+      "train_years": "2018+2019+2020+2021",
+      "test_year": "2022",
+      "n_train": 564,
+      "n_test": 38,
+      "frozen": 0.4149122807017544,
+      "retrained": 0.3994360902255639,
+      "online": 0.5110766045548655,
+      "acc_frozen": 0.5,
+      "acc_retrained": 0.47368421052631576,
+      "acc_online": 0.5
+    }
+  ],
+  "mean_macro_f1": {
+    "frozen": 0.2983629824605449,
+    "retrained": 0.3475701487832431,
+    "online": 0.3933681052952347
+  },
+  "retraining_gain_over_frozen": 0.049207166322698226
+}

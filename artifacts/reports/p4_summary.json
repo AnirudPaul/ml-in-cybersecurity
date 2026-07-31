@@ -1,0 +1,153 @@
+{
+  "practical": "P4 - Insider Threat Detection",
+  "dataset": "CERT Insider Threat r4.2",
+  "owner": "Anirud",
+  "results": {
+    "logistic_regression": {
+      "model": "p4_logistic_regression",
+      "accuracy": 0.9723789362801203,
+      "precision": 0.09415692821368948,
+      "recall": 0.9527027027027027,
+      "f1": 0.17137648131267091,
+      "support": 98729,
+      "confusion_matrix": [
+        [
+          95720,
+          2713
+        ],
+        [
+          14,
+          282
+        ]
+      ],
+      "labels": [
+        "normal",
+        "insider"
+      ],
+      "false_positive_rate": 0.027561894892972887,
+      "false_negative_rate": 0.0472972972972973,
+      "roc_auc": 0.989828329518144,
+      "classification_report": {
+        "normal": {
+          "precision": 0.9998537614640567,
+          "recall": 0.9724381051070271,
+          "f1-score": 0.9859553889177872,
+          "support": 98433.0
+        },
+        "insider": {
+          "precision": 0.09415692821368948,
+          "recall": 0.9527027027027027,
+          "f1-score": 0.17137648131267091,
+          "support": 296.0
+        },
+        "accuracy": 0.9723789362801203,
+        "macro avg": {
+          "precision": 0.5470053448388731,
+          "recall": 0.9625704039048649,
+          "f1-score": 0.578665935115229,
+          "support": 98729.0
+        },
+        "weighted avg": {
+          "precision": 0.9971383864208363,
+          "recall": 0.9723789362801203,
+          "f1-score": 0.9835131950674381,
+          "support": 98729.0
+        }
+      },
+      "alerts_per_day": 18.487654320987655
+    },
+    "random_forest": {
+      "model": "p4_random_forest",
+      "accuracy": 0.9995138206605961,
+      "precision": 0.996,
+      "recall": 0.8412162162162162,
+      "f1": 0.9120879120879121,
+      "support": 98729,
+      "confusion_matrix": [
+        [
+          98432,
+          1
+        ],
+        [
+          47,
+          249
+        ]
+      ],
+      "labels": [
+        "normal",
+        "insider"
+      ],
+      "false_positive_rate": 1.0159194579053772e-05,
+      "false_negative_rate": 0.15878378378378377,
+      "roc_auc": 0.9896109536435951,
+      "classification_report": {
+        "normal": {
+          "precision": 0.9995227408889205,
+          "recall": 0.999989840805421,
+          "f1-score": 0.9997562362882912,
+          "support": 98433.0
+        },
+        "insider": {
+          "precision": 0.996,
+          "recall": 0.8412162162162162,
+          "f1-score": 0.9120879120879121,
+          "support": 296.0
+        },
+        "accuracy": 0.9995138206605961,
+        "macro avg": {
+          "precision": 0.9977613704444602,
+          "recall": 0.9206030285108187,
+          "f1-score": 0.9559220741881016,
+          "support": 98729.0
+        },
+        "weighted avg": {
+          "precision": 0.9995121793385845,
+          "recall": 0.9995138206605961,
+          "f1-score": 0.9994933973659553,
+          "support": 98729.0
+        }
+      },
+      "alerts_per_day": 1.5432098765432098
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.5,
+        "alerts_per_day": 18.487654320987655,
+        "recall": 0.9527027027027027,
+        "precision": 0.09415692821368948
+      },
+      {
+        "threshold": 0.7,
+        "alerts_per_day": 10.320987654320987,
+        "recall": 0.9222972972972973,
+        "precision": 0.1632775119617225
+      },
+      {
+        "threshold": 0.8,
+        "alerts_per_day": 7.487654320987654,
+        "recall": 0.8648648648648649,
+        "precision": 0.2110469909315746
+      },
+      {
+        "threshold": 0.9,
+        "alerts_per_day": 4.932098765432099,
+        "recall": 0.7736486486486487,
+        "precision": 0.28660826032540676
+      },
+      {
+        "threshold": 0.95,
+        "alerts_per_day": 3.462962962962963,
+        "recall": 0.6655405405405406,
+        "precision": 0.3511586452762923
+      },
+      {
+        "threshold": 0.99,
+        "alerts_per_day": 2.314814814814815,
+        "recall": 0.5202702702702703,
+        "precision": 0.4106666666666667
+      }
+    ],
+    "insider_user_recall": 0.96,
+    "insider_users_in_test": 25
+  }
+}

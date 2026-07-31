@@ -1,0 +1,142 @@
+{
+  "model": "p3dl_ensemble_rf_lstm_grouped",
+  "accuracy": 0.32558139534883723,
+  "precision": 0.26608421196669835,
+  "recall": 0.24440014594887463,
+  "f1": 0.2510721568629644,
+  "support": 602,
+  "confusion_matrix": [
+    [
+      14,
+      17,
+      8,
+      10,
+      0,
+      0,
+      33
+    ],
+    [
+      20,
+      76,
+      15,
+      19,
+      1,
+      1,
+      32
+    ],
+    [
+      7,
+      24,
+      2,
+      11,
+      0,
+      1,
+      24
+    ],
+    [
+      7,
+      18,
+      12,
+      21,
+      0,
+      1,
+      16
+    ],
+    [
+      0,
+      4,
+      0,
+      2,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      0,
+      5,
+      5
+    ],
+    [
+      16,
+      40,
+      19,
+      31,
+      5,
+      1,
+      78
+    ]
+  ],
+  "labels": [
+    "adware",
+    "banker",
+    "dropper_downloader",
+    "fraud_sms_phishing",
+    "miner",
+    "ransomware",
+    "spyware"
+  ],
+  "classification_report": {
+    "adware": {
+      "precision": 0.21875,
+      "recall": 0.17073170731707318,
+      "f1-score": 0.1917808219178082,
+      "support": 82.0
+    },
+    "banker": {
+      "precision": 0.4222222222222222,
+      "recall": 0.4634146341463415,
+      "f1-score": 0.4418604651162791,
+      "support": 164.0
+    },
+    "dropper_downloader": {
+      "precision": 0.034482758620689655,
+      "recall": 0.028985507246376812,
+      "f1-score": 0.031496062992125984,
+      "support": 69.0
+    },
+    "fraud_sms_phishing": {
+      "precision": 0.22105263157894736,
+      "recall": 0.28,
+      "f1-score": 0.24705882352941178,
+      "support": 75.0
+    },
+    "miner": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 8.0
+    },
+    "ransomware": {
+      "precision": 0.5555555555555556,
+      "recall": 0.35714285714285715,
+      "f1-score": 0.43478260869565216,
+      "support": 14.0
+    },
+    "spyware": {
+      "precision": 0.4105263157894737,
+      "recall": 0.4105263157894737,
+      "f1-score": 0.4105263157894737,
+      "support": 190.0
+    },
+    "accuracy": 0.32558139534883723,
+    "macro avg": {
+      "precision": 0.26608421196669835,
+      "recall": 0.24440014594887463,
+      "f1-score": 0.2510721568629644,
+      "support": 602.0
+    },
+    "weighted avg": {
+      "precision": 0.31880063112204465,
+      "recall": 0.32558139534883723,
+      "f1-score": 0.32056601380271055,
+      "support": 602.0
+    }
+  },
+  "cv_scheme": "grouped",
+  "n_samples": 602,
+  "input": "RF(table) + LSTM(sequence) soft vote"
+}

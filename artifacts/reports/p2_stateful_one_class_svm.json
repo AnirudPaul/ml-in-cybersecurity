@@ -1,0 +1,54 @@
+{
+  "model": "p2_stateful_one_class_svm",
+  "accuracy": 0.50805,
+  "precision": 0.5778153697438376,
+  "recall": 0.059775,
+  "f1": 0.10834201821559654,
+  "support": 80000,
+  "confusion_matrix": [
+    [
+      38253,
+      1747
+    ],
+    [
+      37609,
+      2391
+    ]
+  ],
+  "labels": [
+    "benign",
+    "exfiltration"
+  ],
+  "false_positive_rate": 0.043675,
+  "false_negative_rate": 0.940225,
+  "roc_auc": 0.3653415434375,
+  "classification_report": {
+    "benign": {
+      "precision": 0.5042445493132266,
+      "recall": 0.956325,
+      "f1-score": 0.6603200359047833,
+      "support": 40000.0
+    },
+    "exfiltration": {
+      "precision": 0.5778153697438376,
+      "recall": 0.059775,
+      "f1-score": 0.10834201821559654,
+      "support": 40000.0
+    },
+    "accuracy": 0.50805,
+    "macro avg": {
+      "precision": 0.5410299595285322,
+      "recall": 0.50805,
+      "f1-score": 0.3843310270601899,
+      "support": 80000.0
+    },
+    "weighted avg": {
+      "precision": 0.5410299595285322,
+      "recall": 0.50805,
+      "f1-score": 0.3843310270601899,
+      "support": 80000.0
+    }
+  },
+  "threshold": -216.30021100108286,
+  "target_fpr": 0.05
+}

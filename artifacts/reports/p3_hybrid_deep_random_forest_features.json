@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "n_permissions",
+    "importance": 0.020132757452424505
+  },
+  {
+    "feature": "deepn_network",
+    "importance": 0.01639713414449185
+  },
+  {
+    "feature": "obf_method_ratio",
+    "importance": 0.015318958381828096
+  },
+  {
+    "feature": "n_dangerous_perms",
+    "importance": 0.014589681322138948
+  },
+  {
+    "feature": "apk_size_kb",
+    "importance": 0.013869107502180853
+  },
+  {
+    "feature": "methods_per_class",
+    "importance": 0.013270901212083623
+  },
+  {
+    "feature": "dex_ratio",
+    "importance": 0.012654130260902502
+  },
+  {
+    "feature": "n_files",
+    "importance": 0.01208947841842525
+  },
+  {
+    "feature": "n_activities",
+    "importance": 0.011906862085410223
+  },
+  {
+    "feature": "dex_entropy",
+    "importance": 0.011823929474846189
+  },
+  {
+    "feature": "n_receivers",
+    "importance": 0.011762574470566807
+  },
+  {
+    "feature": "dex_size_kb",
+    "importance": 0.011529576797371403
+  },
+  {
+    "feature": "n_unique_hosts",
+    "importance": 0.011458200120709432
+  },
+  {
+    "feature": "n_internal_methods",
+    "importance": 0.010866670160537906
+  },
+  {
+    "feature": "n_api_markers",
+    "importance": 0.010795450941250168
+  }
+]

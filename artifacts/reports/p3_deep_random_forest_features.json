@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "obf_method_ratio",
+    "importance": 0.030015014312540757
+  },
+  {
+    "feature": "deepn_network",
+    "importance": 0.026523699415148264
+  },
+  {
+    "feature": "methods_per_class",
+    "importance": 0.025048985828212682
+  },
+  {
+    "feature": "n_internal_methods",
+    "importance": 0.02493118548911966
+  },
+  {
+    "feature": "n_api_calls",
+    "importance": 0.023367935031498074
+  },
+  {
+    "feature": "n_classes",
+    "importance": 0.02327961151323419
+  },
+  {
+    "feature": "n_unique_api",
+    "importance": 0.022781183557822868
+  },
+  {
+    "feature": "deepn_crypto",
+    "importance": 0.020000380464059997
+  },
+  {
+    "feature": "n_sensitive_groups",
+    "importance": 0.019743621196510564
+  },
+  {
+    "feature": "deepn_notification_access",
+    "importance": 0.01928377575936681
+  },
+  {
+    "feature": "deepn_accessibility",
+    "importance": 0.017828653925191052
+  },
+  {
+    "feature": "deepn_filesystem",
+    "importance": 0.017826783770447503
+  },
+  {
+    "feature": "n_undeclared_capabilities",
+    "importance": 0.015295523981034925
+  },
+  {
+    "feature": "deepn_webview",
+    "importance": 0.015251287120225585
+  },
+  {
+    "feature": "deepn_location",
+    "importance": 0.014694967501197526
+  }
+]

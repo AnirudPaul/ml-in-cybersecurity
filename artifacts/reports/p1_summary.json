@@ -1,0 +1,165 @@
+{
+  "practical": "P1 - Intrusion Detection (SSH brute force)",
+  "dataset": "CIC-IDS2017 Tuesday capture",
+  "owner": "Yash",
+  "models": {
+    "random_forest": {
+      "model": "p1_random_forest",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 131392,
+      "confusion_matrix": [
+        [
+          129623,
+          0
+        ],
+        [
+          0,
+          1769
+        ]
+      ],
+      "labels": [
+        "benign",
+        "ssh-bruteforce"
+      ],
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "roc_auc": 1.0,
+      "classification_report": {
+        "benign": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 129623.0
+        },
+        "ssh-bruteforce": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1769.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 131392.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 131392.0
+        }
+      }
+    },
+    "random_forest_flow_only": {
+      "model": "p1_random_forest_flow_only",
+      "accuracy": 0.9999238918655626,
+      "precision": 1.0,
+      "recall": 0.9943470887507067,
+      "f1": 0.9971655328798186,
+      "support": 131392,
+      "confusion_matrix": [
+        [
+          129623,
+          0
+        ],
+        [
+          10,
+          1759
+        ]
+      ],
+      "labels": [
+        "benign",
+        "ssh-bruteforce"
+      ],
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.005652911249293386,
+      "roc_auc": 0.9999992978725141,
+      "classification_report": {
+        "benign": {
+          "precision": 0.9999228591485193,
+          "recall": 1.0,
+          "f1-score": 0.9999614280865246,
+          "support": 129623.0
+        },
+        "ssh-bruteforce": {
+          "precision": 1.0,
+          "recall": 0.9943470887507067,
+          "f1-score": 0.9971655328798186,
+          "support": 1769.0
+        },
+        "accuracy": 0.9999238918655626,
+        "macro avg": {
+          "precision": 0.9999614295742596,
+          "recall": 0.9971735443753533,
+          "f1-score": 0.9985634804831716,
+          "support": 131392.0
+        },
+        "weighted avg": {
+          "precision": 0.999923897736609,
+          "recall": 0.9999238918655626,
+          "f1-score": 0.9999237854703784,
+          "support": 131392.0
+        }
+      }
+    },
+    "lstm": {
+      "model": "p1_lstm",
+      "accuracy": 0.9998394090252127,
+      "precision": 0.9888888888888889,
+      "recall": 1.0,
+      "f1": 0.994413407821229,
+      "support": 12454,
+      "confusion_matrix": [
+        [
+          12274,
+          2
+        ],
+        [
+          0,
+          178
+        ]
+      ],
+      "labels": [
+        "benign",
+        "ssh-bruteforce"
+      ],
+      "false_positive_rate": 0.00016291951775822744,
+      "false_negative_rate": 0.0,
+      "roc_auc": 1.0,
+      "classification_report": {
+        "benign": {
+          "precision": 1.0,
+          "recall": 0.9998370804822417,
+          "f1-score": 0.999918533604888,
+          "support": 12276.0
+        },
+        "ssh-bruteforce": {
+          "precision": 0.9888888888888889,
+          "recall": 1.0,
+          "f1-score": 0.994413407821229,
+          "support": 178.0
+        },
+        "accuracy": 0.9998394090252127,
+        "macro avg": {
+          "precision": 0.9944444444444445,
+          "recall": 0.9999185402411208,
+          "f1-score": 0.9971659707130585,
+          "support": 12454.0
+        },
+        "weighted avg": {
+          "precision": 0.999841193369377,
+          "recall": 0.9998394090252127,
+          "f1-score": 0.9998398510619708,
+          "support": 12454.0
+        }
+      },
+      "sequence_length": 10,
+      "device": "cuda"
+    }
+  }
+}

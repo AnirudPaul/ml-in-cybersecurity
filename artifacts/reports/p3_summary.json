@@ -1,0 +1,2858 @@
+{
+  "practical": "P3/P4 - Malware Classification + Hybrid Fusion",
+  "dataset": "Android malware corpus 2018-2022 (425 APKs, 7 categories)",
+  "owner": "Shivom",
+  "note": "Dynamic features are statically recovered behavioural indicators, not sandbox traces. No sample was executed.",
+  "results": {
+    "static": {
+      "random_forest_random": {
+        "model": "p3_static_random_forest_random",
+        "accuracy": 0.7491694352159468,
+        "precision": 0.7185681313284767,
+        "recall": 0.6847384905906415,
+        "f1": 0.6951626281671833,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            58,
+            4,
+            9,
+            6,
+            0,
+            1,
+            4
+          ],
+          [
+            4,
+            142,
+            4,
+            7,
+            0,
+            0,
+            6
+          ],
+          [
+            11,
+            6,
+            45,
+            4,
+            0,
+            0,
+            4
+          ],
+          [
+            12,
+            11,
+            3,
+            43,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            10,
+            13,
+            4,
+            11,
+            1,
+            2,
+            149
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6105263157894737,
+            "recall": 0.7073170731707317,
+            "f1-score": 0.655367231638418,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7845303867403315,
+            "recall": 0.8711656441717791,
+            "f1-score": 0.8255813953488372,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.6923076923076923,
+            "recall": 0.6428571428571429,
+            "f1-score": 0.6666666666666666,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.589041095890411,
+            "recall": 0.5733333333333334,
+            "f1-score": 0.581081081081081,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.8,
+            "recall": 0.5,
+            "f1-score": 0.6153846153846154,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6896551724137931,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8869047619047619,
+            "recall": 0.7842105263157895,
+            "f1-score": 0.8324022346368715,
+            "support": 190.0
+          },
+          "accuracy": 0.7491694352159468,
+          "macro avg": {
+            "precision": 0.7185681313284767,
+            "recall": 0.6847384905906415,
+            "f1-score": 0.6951626281671833,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7555256971461266,
+            "recall": 0.7491694352159468,
+            "f1-score": 0.7496549868801231,
+            "support": 602.0
+          }
+        },
+        "view": "static",
+        "cv_scheme": "random",
+        "n_features": 136
+      },
+      "random_forest_grouped": {
+        "model": "p3_static_random_forest_grouped",
+        "accuracy": 0.5614617940199336,
+        "precision": 0.4157131016204512,
+        "recall": 0.44263896632627076,
+        "f1": 0.4181890557933658,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            49,
+            5,
+            9,
+            11,
+            0,
+            3,
+            5
+          ],
+          [
+            12,
+            110,
+            8,
+            14,
+            3,
+            3,
+            13
+          ],
+          [
+            30,
+            13,
+            8,
+            7,
+            0,
+            0,
+            12
+          ],
+          [
+            12,
+            18,
+            3,
+            35,
+            1,
+            2,
+            4
+          ],
+          [
+            4,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            15,
+            24,
+            0,
+            20,
+            0,
+            3,
+            128
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.3983739837398374,
+            "recall": 0.5975609756097561,
+            "f1-score": 0.47804878048780486,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6214689265536724,
+            "recall": 0.6748466257668712,
+            "f1-score": 0.6470588235294118,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.2857142857142857,
+            "recall": 0.11428571428571428,
+            "f1-score": 0.16326530612244897,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.39325842696629215,
+            "recall": 0.4666666666666667,
+            "f1-score": 0.4268292682926829,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.42105263157894735,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.48484848484848486,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.7901234567901234,
+            "recall": 0.6736842105263158,
+            "f1-score": 0.7272727272727273,
+            "support": 190.0
+          },
+          "accuracy": 0.5614617940199336,
+          "macro avg": {
+            "precision": 0.4157131016204512,
+            "recall": 0.44263896632627076,
+            "f1-score": 0.4181890557933658,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5639180686870695,
+            "recall": 0.5614617940199336,
+            "f1-score": 0.5532907836470328,
+            "support": 602.0
+          }
+        },
+        "view": "static",
+        "cv_scheme": "grouped",
+        "n_features": 136
+      },
+      "xgboost_random": {
+        "model": "p3_static_xgboost_random",
+        "accuracy": 0.7425249169435216,
+        "precision": 0.6784377977279975,
+        "recall": 0.6561520341222009,
+        "f1": 0.6656409099757034,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            54,
+            1,
+            12,
+            7,
+            0,
+            0,
+            8
+          ],
+          [
+            3,
+            139,
+            5,
+            5,
+            1,
+            0,
+            10
+          ],
+          [
+            8,
+            8,
+            40,
+            3,
+            0,
+            1,
+            10
+          ],
+          [
+            7,
+            11,
+            7,
+            45,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            10,
+            1
+          ],
+          [
+            7,
+            14,
+            3,
+            8,
+            1,
+            1,
+            156
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6835443037974683,
+            "recall": 0.6585365853658537,
+            "f1-score": 0.6708074534161491,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7897727272727273,
+            "recall": 0.852760736196319,
+            "f1-score": 0.8200589970501475,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.5882352941176471,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5797101449275363,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.6521739130434783,
+            "recall": 0.6,
+            "f1-score": 0.625,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.5,
+            "recall": 0.375,
+            "f1-score": 0.42857142857142855,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7142857142857143,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8210526315789474,
+            "recall": 0.8210526315789474,
+            "f1-score": 0.8210526315789474,
+            "support": 190.0
+          },
+          "accuracy": 0.7425249169435216,
+          "macro avg": {
+            "precision": 0.6784377977279975,
+            "recall": 0.6561520341222009,
+            "f1-score": 0.6656409099757034,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7389918629955866,
+            "recall": 0.7425249169435216,
+            "f1-score": 0.7401314107521549,
+            "support": 602.0
+          }
+        },
+        "view": "static",
+        "cv_scheme": "random",
+        "n_features": 136
+      },
+      "xgboost_grouped": {
+        "model": "p3_static_xgboost_grouped",
+        "accuracy": 0.579734219269103,
+        "precision": 0.45599041362793574,
+        "recall": 0.45169978879350314,
+        "f1": 0.45030466412052583,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            42,
+            10,
+            10,
+            9,
+            0,
+            0,
+            11
+          ],
+          [
+            11,
+            111,
+            5,
+            14,
+            1,
+            2,
+            19
+          ],
+          [
+            15,
+            14,
+            13,
+            10,
+            1,
+            0,
+            17
+          ],
+          [
+            7,
+            11,
+            7,
+            36,
+            0,
+            2,
+            12
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            11,
+            20,
+            3,
+            14,
+            2,
+            1,
+            139
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.4827586206896552,
+            "recall": 0.5121951219512195,
+            "f1-score": 0.4970414201183432,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6453488372093024,
+            "recall": 0.6809815950920245,
+            "f1-score": 0.6626865671641791,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.3333333333333333,
+            "recall": 0.18571428571428572,
+            "f1-score": 0.23853211009174313,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.43373493975903615,
+            "recall": 0.48,
+            "f1-score": 0.45569620253164556,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.6153846153846154,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5925925925925926,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.6813725490196079,
+            "recall": 0.7315789473684211,
+            "f1-score": 0.7055837563451777,
+            "support": 190.0
+          },
+          "accuracy": 0.579734219269103,
+          "macro avg": {
+            "precision": 0.45599041362793574,
+            "recall": 0.45169978879350314,
+            "f1-score": 0.45030466412052583,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5626539702758127,
+            "recall": 0.579734219269103,
+            "f1-score": 0.5681179066372771,
+            "support": 602.0
+          }
+        },
+        "view": "static",
+        "cv_scheme": "grouped",
+        "n_features": 136
+      }
+    },
+    "dynamic": {
+      "random_forest_random": {
+        "model": "p3_dynamic_random_forest_random",
+        "accuracy": 0.6411960132890365,
+        "precision": 0.6015482077823092,
+        "recall": 0.6215463266983002,
+        "f1": 0.6097652241117341,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            42,
+            9,
+            8,
+            13,
+            0,
+            1,
+            9
+          ],
+          [
+            5,
+            122,
+            10,
+            10,
+            1,
+            3,
+            12
+          ],
+          [
+            9,
+            5,
+            42,
+            7,
+            0,
+            1,
+            6
+          ],
+          [
+            13,
+            12,
+            6,
+            35,
+            1,
+            1,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            10,
+            2
+          ],
+          [
+            10,
+            20,
+            8,
+            20,
+            1,
+            1,
+            130
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.5316455696202531,
+            "recall": 0.5121951219512195,
+            "f1-score": 0.5217391304347826,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7176470588235294,
+            "recall": 0.7484662576687117,
+            "f1-score": 0.7327327327327328,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.5675675675675675,
+            "recall": 0.6,
+            "f1-score": 0.5833333333333334,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.40229885057471265,
+            "recall": 0.4666666666666667,
+            "f1-score": 0.43209876543209874,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1-score": 0.625,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.5882352941176471,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6451612903225806,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.7784431137724551,
+            "recall": 0.6842105263157895,
+            "f1-score": 0.7282913165266106,
+            "support": 190.0
+          },
+          "accuracy": 0.6411960132890365,
+          "macro avg": {
+            "precision": 0.6015482077823092,
+            "recall": 0.6215463266983002,
+            "f1-score": 0.6097652241117341,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.6505199942763169,
+            "recall": 0.6411960132890365,
+            "f1-score": 0.6442963340139544,
+            "support": 602.0
+          }
+        },
+        "view": "dynamic",
+        "cv_scheme": "random",
+        "n_features": 43
+      },
+      "random_forest_grouped": {
+        "model": "p3_dynamic_random_forest_grouped",
+        "accuracy": 0.4186046511627907,
+        "precision": 0.36687526068725873,
+        "recall": 0.36773250568331,
+        "f1": 0.3540683338875102,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            26,
+            11,
+            17,
+            15,
+            0,
+            1,
+            12
+          ],
+          [
+            10,
+            70,
+            21,
+            26,
+            2,
+            3,
+            31
+          ],
+          [
+            19,
+            5,
+            11,
+            14,
+            0,
+            4,
+            17
+          ],
+          [
+            13,
+            12,
+            8,
+            32,
+            0,
+            1,
+            9
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            18,
+            24,
+            16,
+            23,
+            0,
+            5,
+            104
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.2988505747126437,
+            "recall": 0.3170731707317073,
+            "f1-score": 0.3076923076923077,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.5555555555555556,
+            "recall": 0.4294478527607362,
+            "f1-score": 0.4844290657439446,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.1506849315068493,
+            "recall": 0.15714285714285714,
+            "f1-score": 0.15384615384615385,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.2882882882882883,
+            "recall": 0.4266666666666667,
+            "f1-score": 0.34408602150537637,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.3333333333333333,
+            "recall": 0.125,
+            "f1-score": 0.18181818181818182,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.36363636363636365,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.4444444444444444,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.5777777777777777,
+            "recall": 0.5473684210526316,
+            "f1-score": 0.5621621621621622,
+            "support": 190.0
+          },
+          "accuracy": 0.4186046511627907,
+          "macro avg": {
+            "precision": 0.36687526068725873,
+            "recall": 0.36773250568331,
+            "f1-score": 0.3540683338875102,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.43981100173496174,
+            "recall": 0.4186046511627907,
+            "f1-score": 0.4240132355759879,
+            "support": 602.0
+          }
+        },
+        "view": "dynamic",
+        "cv_scheme": "grouped",
+        "n_features": 43
+      },
+      "xgboost_random": {
+        "model": "p3_dynamic_xgboost_random",
+        "accuracy": 0.6445182724252492,
+        "precision": 0.6251876883565171,
+        "recall": 0.6347083163971149,
+        "f1": 0.6281113679412087,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            37,
+            10,
+            11,
+            12,
+            0,
+            1,
+            11
+          ],
+          [
+            7,
+            124,
+            7,
+            7,
+            2,
+            1,
+            15
+          ],
+          [
+            3,
+            6,
+            45,
+            5,
+            0,
+            1,
+            10
+          ],
+          [
+            7,
+            17,
+            8,
+            31,
+            0,
+            2,
+            10
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            6,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            10,
+            1
+          ],
+          [
+            11,
+            18,
+            6,
+            19,
+            0,
+            1,
+            135
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.5692307692307692,
+            "recall": 0.45121951219512196,
+            "f1-score": 0.5034013605442177,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6966292134831461,
+            "recall": 0.7607361963190185,
+            "f1-score": 0.7272727272727273,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.5844155844155844,
+            "recall": 0.6428571428571429,
+            "f1-score": 0.6122448979591837,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.41333333333333333,
+            "recall": 0.41333333333333333,
+            "f1-score": 0.41333333333333333,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6666666666666666,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.7377049180327869,
+            "recall": 0.7105263157894737,
+            "f1-score": 0.7238605898123325,
+            "support": 190.0
+          },
+          "accuracy": 0.6445182724252492,
+          "macro avg": {
+            "precision": 0.6251876883565171,
+            "recall": 0.6347083163971149,
+            "f1-score": 0.6281113679412087,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.642941046860459,
+            "recall": 0.6445182724252492,
+            "f1-score": 0.6421069009383716,
+            "support": 602.0
+          }
+        },
+        "view": "dynamic",
+        "cv_scheme": "random",
+        "n_features": 43
+      },
+      "xgboost_grouped": {
+        "model": "p3_dynamic_xgboost_grouped",
+        "accuracy": 0.38372093023255816,
+        "precision": 0.36485183202954513,
+        "recall": 0.3391711555346758,
+        "f1": 0.34353749551940105,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            28,
+            11,
+            9,
+            10,
+            1,
+            1,
+            22
+          ],
+          [
+            13,
+            67,
+            21,
+            25,
+            1,
+            2,
+            34
+          ],
+          [
+            21,
+            8,
+            7,
+            15,
+            0,
+            0,
+            19
+          ],
+          [
+            8,
+            19,
+            7,
+            24,
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            22,
+            22,
+            21,
+            27,
+            0,
+            2,
+            96
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.30434782608695654,
+            "recall": 0.34146341463414637,
+            "f1-score": 0.3218390804597701,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.5037593984962406,
+            "recall": 0.4110429447852761,
+            "f1-score": 0.4527027027027027,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.10606060606060606,
+            "recall": 0.1,
+            "f1-score": 0.10294117647058823,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.2376237623762376,
+            "recall": 0.32,
+            "f1-score": 0.2727272727272727,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.3333333333333333,
+            "recall": 0.125,
+            "f1-score": 0.18181818181818182,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.49740932642487046,
+            "recall": 0.5052631578947369,
+            "f1-score": 0.5013054830287206,
+            "support": 190.0
+          },
+          "accuracy": 0.38372093023255816,
+          "macro avg": {
+            "precision": 0.36485183202954513,
+            "recall": 0.3391711555346758,
+            "f1-score": 0.34353749551940105,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.39450127405958463,
+            "recall": 0.38372093023255816,
+            "f1-score": 0.3862863125842702,
+            "support": 602.0
+          }
+        },
+        "view": "dynamic",
+        "cv_scheme": "grouped",
+        "n_features": 43
+      }
+    },
+    "hybrid": {
+      "random_forest_random": {
+        "model": "p3_hybrid_random_forest_random",
+        "accuracy": 0.7425249169435216,
+        "precision": 0.7048048745818364,
+        "recall": 0.6984172354530541,
+        "f1": 0.7001420470767906,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            56,
+            5,
+            7,
+            10,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            139,
+            7,
+            8,
+            2,
+            0,
+            5
+          ],
+          [
+            9,
+            4,
+            46,
+            6,
+            0,
+            0,
+            5
+          ],
+          [
+            12,
+            11,
+            4,
+            42,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            12,
+            13,
+            2,
+            14,
+            1,
+            0,
+            148
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6153846153846154,
+            "recall": 0.6829268292682927,
+            "f1-score": 0.6473988439306358,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7942857142857143,
+            "recall": 0.852760736196319,
+            "f1-score": 0.8224852071005917,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.696969696969697,
+            "recall": 0.6571428571428571,
+            "f1-score": 0.6764705882352942,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.5121951219512195,
+            "recall": 0.56,
+            "f1-score": 0.535031847133758,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1-score": 0.5333333333333333,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8571428571428571,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8862275449101796,
+            "recall": 0.7789473684210526,
+            "f1-score": 0.8291316526610645,
+            "support": 190.0
+          },
+          "accuracy": 0.7425249169435216,
+          "macro avg": {
+            "precision": 0.7048048745818364,
+            "recall": 0.6984172354530541,
+            "f1-score": 0.7001420470767906,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7509755563599548,
+            "recall": 0.7425249169435216,
+            "f1-score": 0.7449066517333554,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid",
+        "cv_scheme": "random",
+        "n_features": 179
+      },
+      "random_forest_grouped": {
+        "model": "p3_hybrid_random_forest_grouped",
+        "accuracy": 0.5897009966777409,
+        "precision": 0.44932092689157355,
+        "recall": 0.47844055024373955,
+        "f1": 0.45726304129590406,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            51,
+            5,
+            10,
+            9,
+            0,
+            3,
+            4
+          ],
+          [
+            7,
+            116,
+            14,
+            12,
+            1,
+            1,
+            12
+          ],
+          [
+            32,
+            12,
+            6,
+            9,
+            0,
+            0,
+            11
+          ],
+          [
+            9,
+            14,
+            3,
+            40,
+            1,
+            3,
+            5
+          ],
+          [
+            3,
+            1,
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            10,
+            20,
+            2,
+            19,
+            3,
+            3,
+            133
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.45132743362831856,
+            "recall": 0.6219512195121951,
+            "f1-score": 0.5230769230769231,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6705202312138728,
+            "recall": 0.7116564417177914,
+            "f1-score": 0.6904761904761905,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.16666666666666666,
+            "recall": 0.08571428571428572,
+            "f1-score": 0.11320754716981132,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.43956043956043955,
+            "recall": 0.5333333333333333,
+            "f1-score": 0.4819277108433735,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.16666666666666666,
+            "recall": 0.125,
+            "f1-score": 0.14285714285714285,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.4444444444444444,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.806060606060606,
+            "recall": 0.7,
+            "f1-score": 0.7492957746478873,
+            "support": 190.0
+          },
+          "accuracy": 0.5897009966777409,
+          "macro avg": {
+            "precision": 0.44932092689157355,
+            "recall": 0.47844055024373955,
+            "f1-score": 0.45726304129590406,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5841269395118833,
+            "recall": 0.5897009966777409,
+            "f1-score": 0.5814253948189739,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid",
+        "cv_scheme": "grouped",
+        "n_features": 179
+      },
+      "xgboost_random": {
+        "model": "p3_hybrid_xgboost_random",
+        "accuracy": 0.7574750830564784,
+        "precision": 0.6972459606678959,
+        "recall": 0.7116013717519897,
+        "f1": 0.7031940788918714,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            54,
+            2,
+            9,
+            9,
+            1,
+            0,
+            7
+          ],
+          [
+            3,
+            139,
+            4,
+            5,
+            2,
+            0,
+            10
+          ],
+          [
+            11,
+            6,
+            43,
+            2,
+            0,
+            1,
+            7
+          ],
+          [
+            8,
+            10,
+            4,
+            46,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            11,
+            1
+          ],
+          [
+            6,
+            13,
+            3,
+            7,
+            1,
+            2,
+            158
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6585365853658537,
+            "recall": 0.6585365853658537,
+            "f1-score": 0.6585365853658537,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.8034682080924855,
+            "recall": 0.852760736196319,
+            "f1-score": 0.8273809523809523,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.6825396825396826,
+            "recall": 0.6142857142857143,
+            "f1-score": 0.6466165413533834,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.6571428571428571,
+            "recall": 0.6133333333333333,
+            "f1-score": 0.6344827586206897,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.5555555555555556,
+            "recall": 0.625,
+            "f1-score": 0.5882352941176471,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.6875,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7333333333333333,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8359788359788359,
+            "recall": 0.8315789473684211,
+            "f1-score": 0.8337730870712401,
+            "support": 190.0
+          },
+          "accuracy": 0.7574750830564784,
+          "macro avg": {
+            "precision": 0.6972459606678959,
+            "recall": 0.7116013717519897,
+            "f1-score": 0.7031940788918714,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7557047064169278,
+            "recall": 0.7574750830564784,
+            "f1-score": 0.7559832152699788,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid",
+        "cv_scheme": "random",
+        "n_features": 179
+      },
+      "xgboost_grouped": {
+        "model": "p3_hybrid_xgboost_grouped",
+        "accuracy": 0.5614617940199336,
+        "precision": 0.4294292845181956,
+        "recall": 0.43505773261524305,
+        "f1": 0.428219104882238,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            43,
+            11,
+            8,
+            8,
+            0,
+            0,
+            12
+          ],
+          [
+            10,
+            105,
+            7,
+            18,
+            1,
+            1,
+            21
+          ],
+          [
+            27,
+            14,
+            9,
+            3,
+            0,
+            2,
+            15
+          ],
+          [
+            9,
+            12,
+            4,
+            33,
+            2,
+            3,
+            12
+          ],
+          [
+            5,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            13,
+            15,
+            8,
+            11,
+            3,
+            0,
+            140
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.40186915887850466,
+            "recall": 0.524390243902439,
+            "f1-score": 0.455026455026455,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6402439024390244,
+            "recall": 0.6441717791411042,
+            "f1-score": 0.6422018348623854,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.25,
+            "recall": 0.12857142857142856,
+            "f1-score": 0.16981132075471697,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.44594594594594594,
+            "recall": 0.44,
+            "f1-score": 0.4429530201342282,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.6965174129353234,
+            "recall": 0.7368421052631579,
+            "f1-score": 0.7161125319693095,
+            "support": 190.0
+          },
+          "accuracy": 0.5614617940199336,
+          "macro avg": {
+            "precision": 0.4294292845181956,
+            "recall": 0.43505773261524305,
+            "f1-score": 0.428219104882238,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5458426603476009,
+            "recall": 0.5614617940199336,
+            "f1-score": 0.550100861182399,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid",
+        "cv_scheme": "grouped",
+        "n_features": 179
+      }
+    },
+    "deep": {
+      "random_forest_random": {
+        "model": "p3_deep_random_forest_random",
+        "accuracy": 0.7009966777408638,
+        "precision": 0.6905691114103468,
+        "recall": 0.6699349796543046,
+        "f1": 0.6765803882325591,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            54,
+            6,
+            6,
+            4,
+            0,
+            1,
+            11
+          ],
+          [
+            9,
+            127,
+            8,
+            5,
+            1,
+            1,
+            12
+          ],
+          [
+            10,
+            5,
+            39,
+            8,
+            0,
+            0,
+            8
+          ],
+          [
+            11,
+            10,
+            4,
+            46,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            5,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            10,
+            2
+          ],
+          [
+            11,
+            15,
+            3,
+            19,
+            0,
+            1,
+            141
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.5567010309278351,
+            "recall": 0.6585365853658537,
+            "f1-score": 0.6033519553072626,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7696969696969697,
+            "recall": 0.7791411042944786,
+            "f1-score": 0.774390243902439,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.65,
+            "recall": 0.5571428571428572,
+            "f1-score": 0.6,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.5609756097560976,
+            "recall": 0.6133333333333333,
+            "f1-score": 0.5859872611464968,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.8333333333333334,
+            "recall": 0.625,
+            "f1-score": 0.7142857142857143,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6896551724137931,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.7966101694915254,
+            "recall": 0.7421052631578947,
+            "f1-score": 0.7683923705722071,
+            "support": 190.0
+          },
+          "accuracy": 0.7009966777408638,
+          "macro avg": {
+            "precision": 0.6905691114103468,
+            "recall": 0.6699349796543046,
+            "f1-score": 0.6765803882325591,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7077063015478168,
+            "recall": 0.7009966777408638,
+            "f1-score": 0.7026802711197317,
+            "support": 602.0
+          }
+        },
+        "view": "deep",
+        "cv_scheme": "random",
+        "n_features": 475
+      },
+      "random_forest_grouped": {
+        "model": "p3_deep_random_forest_grouped",
+        "accuracy": 0.5083056478405316,
+        "precision": 0.4146217193123997,
+        "recall": 0.41925820086652366,
+        "f1": 0.4142780499306336,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            36,
+            11,
+            8,
+            15,
+            0,
+            1,
+            11
+          ],
+          [
+            13,
+            99,
+            16,
+            12,
+            0,
+            2,
+            21
+          ],
+          [
+            22,
+            11,
+            16,
+            8,
+            0,
+            0,
+            13
+          ],
+          [
+            11,
+            9,
+            4,
+            39,
+            0,
+            2,
+            10
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            8,
+            3
+          ],
+          [
+            13,
+            37,
+            9,
+            23,
+            0,
+            0,
+            108
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.375,
+            "recall": 0.43902439024390244,
+            "f1-score": 0.4044943820224719,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.5689655172413793,
+            "recall": 0.6073619631901841,
+            "f1-score": 0.5875370919881305,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.3018867924528302,
+            "recall": 0.22857142857142856,
+            "f1-score": 0.2601626016260163,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.4020618556701031,
+            "recall": 0.52,
+            "f1-score": 0.45348837209302323,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.6153846153846154,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5925925925925926,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.6390532544378699,
+            "recall": 0.5684210526315789,
+            "f1-score": 0.6016713091922006,
+            "support": 190.0
+          },
+          "accuracy": 0.5083056478405316,
+          "macro avg": {
+            "precision": 0.4146217193123997,
+            "recall": 0.41925820086652366,
+            "f1-score": 0.4142780499306336,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5063348785978082,
+            "recall": 0.5083056478405316,
+            "f1-score": 0.5046078743912297,
+            "support": 602.0
+          }
+        },
+        "view": "deep",
+        "cv_scheme": "grouped",
+        "n_features": 475
+      },
+      "xgboost_random": {
+        "model": "p3_deep_xgboost_random",
+        "accuracy": 0.7059800664451827,
+        "precision": 0.6968795929528964,
+        "recall": 0.6685808804412005,
+        "f1": 0.6804620924186792,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            55,
+            3,
+            12,
+            5,
+            0,
+            0,
+            7
+          ],
+          [
+            4,
+            126,
+            4,
+            11,
+            1,
+            2,
+            15
+          ],
+          [
+            9,
+            9,
+            40,
+            4,
+            0,
+            0,
+            8
+          ],
+          [
+            11,
+            12,
+            4,
+            41,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            10,
+            1
+          ],
+          [
+            6,
+            17,
+            7,
+            12,
+            0,
+            0,
+            148
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6470588235294118,
+            "recall": 0.6707317073170732,
+            "f1-score": 0.6586826347305389,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7368421052631579,
+            "recall": 0.7730061349693251,
+            "f1-score": 0.7544910179640718,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.5882352941176471,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5797101449275363,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.5540540540540541,
+            "recall": 0.5466666666666666,
+            "f1-score": 0.5503355704697986,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.8333333333333334,
+            "recall": 0.625,
+            "f1-score": 0.7142857142857143,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7142857142857143,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8043478260869565,
+            "recall": 0.7789473684210526,
+            "f1-score": 0.7914438502673797,
+            "support": 190.0
+          },
+          "accuracy": 0.7059800664451827,
+          "macro avg": {
+            "precision": 0.6968795929528964,
+            "recall": 0.6685808804412005,
+            "f1-score": 0.6804620924186792,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7066235298219008,
+            "recall": 0.7059800664451827,
+            "f1-score": 0.7058762577596316,
+            "support": 602.0
+          }
+        },
+        "view": "deep",
+        "cv_scheme": "random",
+        "n_features": 475
+      },
+      "xgboost_grouped": {
+        "model": "p3_deep_xgboost_grouped",
+        "accuracy": 0.5016611295681063,
+        "precision": 0.4194492844902559,
+        "recall": 0.4045282559340785,
+        "f1": 0.40825131575711415,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            36,
+            10,
+            8,
+            13,
+            1,
+            0,
+            14
+          ],
+          [
+            5,
+            104,
+            12,
+            16,
+            3,
+            1,
+            22
+          ],
+          [
+            16,
+            15,
+            10,
+            11,
+            1,
+            0,
+            17
+          ],
+          [
+            8,
+            11,
+            7,
+            35,
+            3,
+            2,
+            9
+          ],
+          [
+            4,
+            2,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            8,
+            3
+          ],
+          [
+            16,
+            35,
+            8,
+            20,
+            2,
+            0,
+            109
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.4235294117647059,
+            "recall": 0.43902439024390244,
+            "f1-score": 0.4311377245508982,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.5842696629213483,
+            "recall": 0.6380368098159509,
+            "f1-score": 0.6099706744868035,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.21739130434782608,
+            "recall": 0.14285714285714285,
+            "f1-score": 0.1724137931034483,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.36082474226804123,
+            "recall": 0.4666666666666667,
+            "f1-score": 0.4069767441860465,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.7272727272727273,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.64,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.6228571428571429,
+            "recall": 0.5736842105263158,
+            "f1-score": 0.5972602739726027,
+            "support": 190.0
+          },
+          "accuracy": 0.5016611295681063,
+          "macro avg": {
+            "precision": 0.4194492844902559,
+            "recall": 0.4045282559340785,
+            "f1-score": 0.40825131575711415,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.49961675933556793,
+            "recall": 0.5016611295681063,
+            "f1-score": 0.49802356601413955,
+            "support": 602.0
+          }
+        },
+        "view": "deep",
+        "cv_scheme": "grouped",
+        "n_features": 475
+      }
+    },
+    "hybrid_deep": {
+      "random_forest_random": {
+        "model": "p3_hybrid_deep_random_forest_random",
+        "accuracy": 0.7524916943521595,
+        "precision": 0.739568116642003,
+        "recall": 0.7329712692624876,
+        "f1": 0.7338339777648359,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            62,
+            4,
+            8,
+            5,
+            0,
+            0,
+            3
+          ],
+          [
+            6,
+            137,
+            5,
+            6,
+            1,
+            1,
+            7
+          ],
+          [
+            10,
+            3,
+            43,
+            6,
+            0,
+            0,
+            8
+          ],
+          [
+            10,
+            13,
+            3,
+            45,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            9,
+            14,
+            2,
+            15,
+            0,
+            1,
+            149
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6326530612244898,
+            "recall": 0.7560975609756098,
+            "f1-score": 0.6888888888888889,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.7828571428571428,
+            "recall": 0.8404907975460123,
+            "f1-score": 0.8106508875739645,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.7049180327868853,
+            "recall": 0.6142857142857143,
+            "f1-score": 0.6564885496183206,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.5844155844155844,
+            "recall": 0.6,
+            "f1-score": 0.5921052631578947,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1-score": 0.8,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.7333333333333333,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7586206896551724,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8816568047337278,
+            "recall": 0.7842105263157895,
+            "f1-score": 0.83008356545961,
+            "support": 190.0
+          },
+          "accuracy": 0.7524916943521595,
+          "macro avg": {
+            "precision": 0.739568116642003,
+            "recall": 0.7329712692624876,
+            "f1-score": 0.7338339777648359,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.759630064544171,
+            "recall": 0.7524916943521595,
+            "f1-score": 0.7536937605748636,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid_deep",
+        "cv_scheme": "random",
+        "n_features": 654
+      },
+      "random_forest_grouped": {
+        "model": "p3_hybrid_deep_random_forest_grouped",
+        "accuracy": 0.5830564784053156,
+        "precision": 0.46338254095962655,
+        "recall": 0.4604215215150379,
+        "f1": 0.45474059224448177,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            51,
+            7,
+            10,
+            9,
+            0,
+            0,
+            5
+          ],
+          [
+            11,
+            117,
+            8,
+            12,
+            0,
+            1,
+            14
+          ],
+          [
+            22,
+            12,
+            12,
+            10,
+            0,
+            0,
+            14
+          ],
+          [
+            14,
+            14,
+            2,
+            35,
+            0,
+            2,
+            8
+          ],
+          [
+            0,
+            2,
+            4,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            14,
+            28,
+            0,
+            19,
+            0,
+            1,
+            128
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.45132743362831856,
+            "recall": 0.6219512195121951,
+            "f1-score": 0.5230769230769231,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6324324324324324,
+            "recall": 0.7177914110429447,
+            "f1-score": 0.6724137931034483,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.3333333333333333,
+            "recall": 0.17142857142857143,
+            "f1-score": 0.22641509433962265,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.4069767441860465,
+            "recall": 0.4666666666666667,
+            "f1-score": 0.43478260869565216,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.6153846153846154,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.7529411764705882,
+            "recall": 0.6736842105263158,
+            "f1-score": 0.7111111111111111,
+            "support": 190.0
+          },
+          "accuracy": 0.5830564784053156,
+          "macro avg": {
+            "precision": 0.46338254095962655,
+            "recall": 0.4604215215150379,
+            "f1-score": 0.45474059224448177,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5753223954386055,
+            "recall": 0.5830564784053156,
+            "f1-score": 0.5725581460973638,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid_deep",
+        "cv_scheme": "grouped",
+        "n_features": 654
+      },
+      "xgboost_random": {
+        "model": "p3_hybrid_deep_xgboost_random",
+        "accuracy": 0.7508305647840532,
+        "precision": 0.7167642684521464,
+        "recall": 0.7061254869179533,
+        "f1": 0.7101554759998537,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            55,
+            2,
+            10,
+            7,
+            1,
+            0,
+            7
+          ],
+          [
+            2,
+            139,
+            7,
+            4,
+            1,
+            0,
+            10
+          ],
+          [
+            9,
+            6,
+            43,
+            3,
+            0,
+            0,
+            9
+          ],
+          [
+            15,
+            8,
+            2,
+            43,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            11,
+            1
+          ],
+          [
+            8,
+            12,
+            3,
+            8,
+            0,
+            3,
+            156
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.6179775280898876,
+            "recall": 0.6707317073170732,
+            "f1-score": 0.6432748538011696,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.8176470588235294,
+            "recall": 0.852760736196319,
+            "f1-score": 0.8348348348348348,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.6515151515151515,
+            "recall": 0.6142857142857143,
+            "f1-score": 0.6323529411764706,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.6615384615384615,
+            "recall": 0.5733333333333334,
+            "f1-score": 0.6142857142857143,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.7142857142857143,
+            "recall": 0.625,
+            "f1-score": 0.6666666666666666,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.7333333333333333,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7586206896551724,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.8210526315789474,
+            "recall": 0.8210526315789474,
+            "f1-score": 0.8210526315789474,
+            "support": 190.0
+          },
+          "accuracy": 0.7508305647840532,
+          "macro avg": {
+            "precision": 0.7167642684521464,
+            "recall": 0.7061254869179533,
+            "f1-score": 0.7101554759998537,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.7494236303887104,
+            "recall": 0.7508305647840532,
+            "f1-score": 0.7493634111828259,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid_deep",
+        "cv_scheme": "random",
+        "n_features": 654
+      },
+      "xgboost_grouped": {
+        "model": "p3_hybrid_deep_xgboost_grouped",
+        "accuracy": 0.5631229235880398,
+        "precision": 0.4068702573451737,
+        "recall": 0.43071988129619493,
+        "f1": 0.4164171192947322,
+        "support": 602,
+        "confusion_matrix": [
+          [
+            44,
+            7,
+            16,
+            9,
+            0,
+            0,
+            6
+          ],
+          [
+            8,
+            115,
+            8,
+            15,
+            0,
+            1,
+            16
+          ],
+          [
+            28,
+            15,
+            6,
+            6,
+            1,
+            0,
+            14
+          ],
+          [
+            9,
+            18,
+            3,
+            30,
+            0,
+            2,
+            13
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            8,
+            3
+          ],
+          [
+            11,
+            19,
+            6,
+            13,
+            0,
+            5,
+            136
+          ]
+        ],
+        "labels": [
+          "adware",
+          "banker",
+          "dropper_downloader",
+          "fraud_sms_phishing",
+          "miner",
+          "ransomware",
+          "spyware"
+        ],
+        "classification_report": {
+          "adware": {
+            "precision": 0.44,
+            "recall": 0.5365853658536586,
+            "f1-score": 0.4835164835164835,
+            "support": 82.0
+          },
+          "banker": {
+            "precision": 0.6424581005586593,
+            "recall": 0.7055214723926381,
+            "f1-score": 0.672514619883041,
+            "support": 163.0
+          },
+          "dropper_downloader": {
+            "precision": 0.14634146341463414,
+            "recall": 0.08571428571428572,
+            "f1-score": 0.10810810810810811,
+            "support": 70.0
+          },
+          "fraud_sms_phishing": {
+            "precision": 0.410958904109589,
+            "recall": 0.4,
+            "f1-score": 0.40540540540540543,
+            "support": 75.0
+          },
+          "miner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "ransomware": {
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5333333333333333,
+            "support": 14.0
+          },
+          "spyware": {
+            "precision": 0.7083333333333334,
+            "recall": 0.7157894736842105,
+            "f1-score": 0.7120418848167539,
+            "support": 190.0
+          },
+          "accuracy": 0.5631229235880398,
+          "macro avg": {
+            "precision": 0.4068702573451737,
+            "recall": 0.43071988129619493,
+            "f1-score": 0.4164171192947322,
+            "support": 602.0
+          },
+          "weighted avg": {
+            "precision": 0.5372920663980704,
+            "recall": 0.5631229235880398,
+            "f1-score": 0.5481658346247679,
+            "support": 602.0
+          }
+        },
+        "view": "hybrid_deep",
+        "cv_scheme": "grouped",
+        "n_features": 654
+      }
+    }
+  }
+}

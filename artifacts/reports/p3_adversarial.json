@@ -1,0 +1,31 @@
+{
+  "practical": "P3/P4 - evasion challenge: adversarial attack + adversarial training",
+  "threat_model": "white-box, add-only feature perturbation (attacker may set binary flags 0->1 but never 1->0, because malware cannot drop the capabilities it exists to use)",
+  "why_not_gan": "602 samples is far too few to fit a generator, and an unconstrained GAN emits feature vectors no real APK could have",
+  "budget_features_added": 5,
+  "attackable_features": 154,
+  "candidate_shortlist": 60,
+  "undefended": {
+    "clean": {
+      "accuracy": 0.6688741721854304,
+      "macro_f1": 0.4206213644878241
+    },
+    "attacked": {
+      "accuracy": 0.304635761589404,
+      "macro_f1": 0.14017467632214176
+    }
+  },
+  "adversarially_trained": {
+    "clean": {
+      "accuracy": 0.609271523178808,
+      "macro_f1": 0.3938270281856178
+    },
+    "attacked": {
+      "accuracy": 0.44370860927152317,
+      "macro_f1": 0.2548911872441284
+    }
+  },
+  "robustness_gain_macro_f1": 0.11471651092198665,
+  "clean_accuracy_cost_macro_f1": -0.02679433630220629,
+  "mean_features_added": 2.2980132450331126
+}

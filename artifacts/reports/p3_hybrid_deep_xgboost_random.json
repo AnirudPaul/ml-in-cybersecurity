@@ -1,0 +1,142 @@
+{
+  "model": "p3_hybrid_deep_xgboost_random",
+  "accuracy": 0.7508305647840532,
+  "precision": 0.7167642684521464,
+  "recall": 0.7061254869179533,
+  "f1": 0.7101554759998537,
+  "support": 602,
+  "confusion_matrix": [
+    [
+      55,
+      2,
+      10,
+      7,
+      1,
+      0,
+      7
+    ],
+    [
+      2,
+      139,
+      7,
+      4,
+      1,
+      0,
+      10
+    ],
+    [
+      9,
+      6,
+      43,
+      3,
+      0,
+      0,
+      9
+    ],
+    [
+      15,
+      8,
+      2,
+      43,
+      0,
+      1,
+      6
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      5,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      11,
+      1
+    ],
+    [
+      8,
+      12,
+      3,
+      8,
+      0,
+      3,
+      156
+    ]
+  ],
+  "labels": [
+    "adware",
+    "banker",
+    "dropper_downloader",
+    "fraud_sms_phishing",
+    "miner",
+    "ransomware",
+    "spyware"
+  ],
+  "classification_report": {
+    "adware": {
+      "precision": 0.6179775280898876,
+      "recall": 0.6707317073170732,
+      "f1-score": 0.6432748538011696,
+      "support": 82.0
+    },
+    "banker": {
+      "precision": 0.8176470588235294,
+      "recall": 0.852760736196319,
+      "f1-score": 0.8348348348348348,
+      "support": 163.0
+    },
+    "dropper_downloader": {
+      "precision": 0.6515151515151515,
+      "recall": 0.6142857142857143,
+      "f1-score": 0.6323529411764706,
+      "support": 70.0
+    },
+    "fraud_sms_phishing": {
+      "precision": 0.6615384615384615,
+      "recall": 0.5733333333333334,
+      "f1-score": 0.6142857142857143,
+      "support": 75.0
+    },
+    "miner": {
+      "precision": 0.7142857142857143,
+      "recall": 0.625,
+      "f1-score": 0.6666666666666666,
+      "support": 8.0
+    },
+    "ransomware": {
+      "precision": 0.7333333333333333,
+      "recall": 0.7857142857142857,
+      "f1-score": 0.7586206896551724,
+      "support": 14.0
+    },
+    "spyware": {
+      "precision": 0.8210526315789474,
+      "recall": 0.8210526315789474,
+      "f1-score": 0.8210526315789474,
+      "support": 190.0
+    },
+    "accuracy": 0.7508305647840532,
+    "macro avg": {
+      "precision": 0.7167642684521464,
+      "recall": 0.7061254869179533,
+      "f1-score": 0.7101554759998537,
+      "support": 602.0
+    },
+    "weighted avg": {
+      "precision": 0.7494236303887104,
+      "recall": 0.7508305647840532,
+      "f1-score": 0.7493634111828259,
+      "support": 602.0
+    }
+  },
+  "view": "hybrid_deep",
+  "cv_scheme": "random",
+  "n_features": 654
+}

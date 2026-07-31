@@ -1,0 +1,56 @@
+{
+  "model": "p1_streaming_random_forest",
+  "accuracy": 0.9999634679008428,
+  "precision": 0.9998300186979432,
+  "recall": 0.9974563337290148,
+  "f1": 0.9986417657045841,
+  "support": 437971,
+  "confusion_matrix": [
+    [
+      432073,
+      1
+    ],
+    [
+      15,
+      5882
+    ]
+  ],
+  "labels": [
+    "benign",
+    "ssh-bruteforce"
+  ],
+  "false_positive_rate": 2.3144183635210634e-06,
+  "false_negative_rate": 0.002543666270985247,
+  "roc_auc": 0.9999999874408364,
+  "classification_report": {
+    "benign": {
+      "precision": 0.9999652848493825,
+      "recall": 0.9999976855816365,
+      "f1-score": 0.9999814849530528,
+      "support": 432074.0
+    },
+    "ssh-bruteforce": {
+      "precision": 0.9998300186979432,
+      "recall": 0.9974563337290148,
+      "f1-score": 0.9986417657045841,
+      "support": 5897.0
+    },
+    "accuracy": 0.9999634679008428,
+    "macro avg": {
+      "precision": 0.9998976517736629,
+      "recall": 0.9987270096553256,
+      "f1-score": 0.9993116253288185,
+      "support": 437971.0
+    },
+    "weighted avg": {
+      "precision": 0.9999634635769808,
+      "recall": 0.9999634679008428,
+      "f1-score": 0.9999634464883869,
+      "support": 437971.0
+    }
+  },
+  "mode": "streaming, trailing 60s window, past-only features",
+  "throughput_flows_per_sec": 5897.2,
+  "wall_time_seconds": 74.3,
+  "ssh_alerts": 5882
+}

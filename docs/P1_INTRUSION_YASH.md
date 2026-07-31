@@ -1,0 +1,224 @@
+---
+layout: default
+title: P1 — Intrusion Detection
+---
+
+# P1 — Intrusion Detection · **Yash**
+
+> Identify malicious activities in network traffic — detecting SSH brute-force attacks.
+> **Dataset:** CIC-IDS2017 · **Algorithms:** Random Forest, LSTM
+
+---
+
+## 1. The problem
+
+An SSH brute-force attack is an attacker repeatedly guessing credentials against
+port 22. In flow terms it looks like: many short-lived connections to the same
+destination, similar packet sizes, high connection rate, low payload variance.
+
+The CIC-IDS2017 **Tuesday** capture contains the `SSH-Patator` campaign:
+**5,897 attack flows out of 437,971** — 1.35%.
+
+---
+
+## 2. End-to-end pipeline
+
+```mermaid
+flowchart TD
+    A["Tuesday-WorkingHours.pcap_ISCX.csv<br/>445,909 flows · 85 columns"] --> B["Clean headers<br/>(CSVs ship leading spaces)"]
+    B --> C["Filter: BENIGN + SSH-Patator<br/>drop FTP-Patator → 437,971"]
+    C --> D["Drop leaky identifiers<br/>Flow ID, IPs, ports, timestamp"]
+    D --> E["Numeric coercion<br/>Infinity → NaN → median"]
+    E --> F["Drop 10 constant columns<br/>+ 11 per-minute rate features<br/>→ 79 features"]
+    F --> G[("p1_ssh_bruteforce.parquet")]
+
+    G --> H["Stratified 70/30 split"]
+
+    H --> I["RANDOM FOREST<br/>per-flow<br/>200 trees<br/>class_weight=balanced_subsample"]
+    H --> J["LSTM<br/>group by source host,<br/>sort by time,<br/>windows of 10 flows"]
+
+    J --> J1["StandardScaler<br/>fit on TRAIN only"]
+    J1 --> J2["1×64 LSTM → dropout → linear<br/>BCEWithLogitsLoss(pos_weight=73)"]
+
+    I --> K["Evaluate"]
+    J2 --> K
+    K --> L["reports/p1_*.json<br/>+ confusion matrix + ROC"]
+
+    style D fill:#7c2d12,color:#fff
+    style J1 fill:#1e3a8a,color:#fff
+```
+
+**Run it:**
+```bash
+python -m practicals.p1_intrusion.prepare
+python -m practicals.p1_intrusion.train
+python -m practicals.p1_intrusion.detect_stream   # the deploy step
+```
+
+---
+
+## 3. Results
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | FPR |
+|---|---|---|---|---|---|---|
+| **Random Forest** (flow + rates) | 1.0000 | **1.0000** | **1.0000** | **1.0000** | 1.0000 | **0.00000** |
+| Random Forest (flow columns only) | 0.9999 | 1.0000 | 0.9943 | 0.9972 | 1.0000 | 0.00000 |
+| LSTM (seq of 10) | 0.9998 | 0.9889 | 1.0000 | 0.9944 | 1.0000 | 0.00016 |
+
+Random Forest produced **zero false positives and zero false negatives across
+131,392 test flows**.
+
+The middle row is the ablation described in §4: the same model trained *without*
+the per-minute rate features the brief asks for. Those features are worth the
+last 0.57% of recall — the flow-only model misses brute-force flows that the
+rate-aware model catches.
+
+### Is 100% real? Four tests that say yes
+
+A perfect score should be treated as a bug until proven otherwise, so it was.
+Reproduce with `python -m practicals.p1_intrusion.audit_leakage`:
+
+| Test | Result |
+|---|---|
+| Drop exact duplicate flows (799 of 5,897 attack rows are duplicates) | F1 **0.9997** |
+| Remove `src_ssh_per_min` / `src_ssh_share` (the port-22 proxy) | F1 **1.0000** |
+| **Restrict to port 22 only — legitimate SSH vs attacker SSH** | F1 **1.0000** |
+| Same, deduplicated | F1 **1.0000** |
+
+The third row is the decisive one: even against the capture's 2,136 *genuine* SSH
+flows, separation is perfect. **It is not leakage.**
+
+**The reason is variance, not volume.** Patator opens 95.6 SSH connections/minute
+(sd **9.7**) with near-identical session lengths (`src_duration_cv` 1.0 ± 0.2).
+Human SSH averages 4.0/minute (sd 0.6) and human traffic overall is erratic —
+`src_flows_per_min` sd **156.9**, bigger than its own mean. Scripts are regular;
+people are not, and the two distributions barely touch.
+
+**Say the caveat out loud:** one attacker, one tool, default settings, no evasion,
+no rate-limiting, no distribution across hosts. Throttle Patator to 5
+connections/minute and every rate feature stops working. Full analysis in
+[WHY_THESE_SCORES.md](WHY_THESE_SCORES.md).
+
+**Why the LSTM scores lower — and why it is still the more interesting model.**
+The LSTM classifies *windows of 10 consecutive flows from one host*, not single
+flows, so there are only 41,511 sequences and 593 malicious ones. It is solving a
+harder, coarser problem. But it is modelling the thing that actually defines a
+brute force: **one failed login is noise; forty in ninety seconds is an attack.**
+The RF has no concept of sequence at all.
+
+---
+
+## 4. The decision that matters most
+
+**All identifier columns are dropped before training:** `Flow ID`, `Source IP`,
+`Destination IP`, `Source Port`, `Destination Port`, `Timestamp`.
+
+Every SSH-Patator flow in this capture originates from a single attacker address
+(`172.16.0.1`) and targets one victim on port 22. A model that keeps those columns
+scores ~100% by memorising an IP address, and detects nothing on any other
+network. Keeping them would have made the metrics *better* and the model useless.
+
+This is the single most common way intrusion-detection results are overstated,
+and it is worth raising before an examiner asks.
+
+---
+
+## 5. Class imbalance
+
+1.35% attack, a 1:73 ratio. Handled by **cost-sensitive learning, not resampling**:
+
+- **Random Forest:** `class_weight="balanced_subsample"` — reweights per bootstrap.
+- **LSTM:** `BCEWithLogitsLoss(pos_weight = n_negative/n_positive ≈ 73)`.
+- **Stratified split**, so the test set holds the same 1.35% attack rate.
+
+Without this, a model scores 98.65% accuracy by calling everything benign. That
+is why **accuracy is never the headline** — precision, recall, F1 and FPR are.
+
+See `docs/PREPROCESSING.md` §2 for why SMOTE was rejected (synthetic interpolated
+flows do not correspond to any real TCP session).
+
+---
+
+## 6. Deployment — and whether the model survives it
+
+The brief's third workflow step is "deploy the model to flag suspicious SSH
+connections **in real time**". That is a genuinely different test, not a
+presentation detail, and `detect_stream.py` runs it.
+
+**The problem it exposes.** `prepare.py` builds each flow's per-minute features
+with `groupby.transform`, which sees the **entire minute** — including flows that
+had not arrived yet when this one was scored. A live sensor only knows the past.
+A model trained on batch features can therefore lean on information that will
+never exist in production, and the lab score hides it completely.
+
+**What the streaming detector does.** It replays the capture in arrival order,
+keeps a **trailing 60-second buffer** per host, and recomputes all 11 rate
+features from that buffer alone — past flows only — before scoring each flow with
+the same trained Random Forest.
+
+| | Batch (lab) | Streaming (deployed) |
+|---|---|---|
+| Accuracy | 1.0000 | 0.99996 |
+| Precision | 1.0000 | 0.9998 |
+| Recall | 1.0000 | 0.9975 |
+| **F1** | **1.0000** | **0.9986** |
+| False positives | 0 | 1 |
+
+**Confusion matrix over the full 12-hour capture:**
+
+|  | predicted benign | predicted attack |
+|---|---|---|
+| **actual benign** | 432,073 | **1** |
+| **actual attack** | 15 | 5,882 |
+
+**The 15 missed flows are exactly the first 15 flows of the campaign** — attack
+flows ranked 0 through 14, all timestamped 02:09:00, the opening minute. After
+that the detector catches every single one.
+
+This is not a tuning failure, it is arithmetic. The features that identify a brute
+force are *rates* — "how many SSH connections has this host opened in the last
+minute". At the very first connection that count is 1, which is indistinguishable
+from a person logging in. The trailing window needs a few seconds of evidence
+before the pattern exists to be detected.
+
+The batch model "catches" those 15 only because `groupby.transform` let it see the
+whole minute at once, including connections that had not happened yet. **That is
+the cost of not being able to see the future, and it is the honest number.** A
+real SOC loses the first fifteen packets of an attack and stops the other 5,882.
+
+**The detector survives deployment**, giving up 0.0014 F1 and exactly one false
+alarm across a 12-hour capture. It sustains **~8,000 flows/sec** on one core and
+raises 5,882 SSH alerts, every one of them against the real attacker
+(`172.16.0.1`) — the first at 02:09, triggered after 15 SSH flows from that host
+inside the preceding 60 seconds.
+
+Memory is bounded by traffic *rate*, not uptime: events fall out of the front of
+the buffer as the clock advances, so this runs indefinitely.
+
+A production version swaps the parquet replay for a live CICFlowMeter/Zeek feed —
+the feature contract and the model are unchanged. The dashboard
+(`dashboard/app.py`) shows the same model scoring flows interactively.
+
+---
+
+## 7. Files
+
+| Path | Purpose |
+|---|---|
+| `practicals/p1_intrusion/prepare.py` | CSV → cleaned flow features |
+| `practicals/p1_intrusion/detect_stream.py` | Real-time deployment: trailing-window replay |
+| `practicals/p1_intrusion/audit_leakage.py` | The four tests that prove the 100% is not leakage |
+| `practicals/p1_intrusion/train.py` | RF + LSTM training and evaluation |
+| `artifacts/features/p1_ssh_bruteforce.parquet` | 437,971 × 79 features (+ label + context) |
+| `artifacts/models/p1_random_forest.joblib` | Deployed model |
+| `artifacts/models/p1_lstm.pt` | LSTM weights |
+| `artifacts/reports/p1_*.json/.png` | Metrics, confusion matrix, ROC, feature importance |
+| `artifacts/reports/p1_streaming.json` | Real-time replay results |
+
+## 8. Limitations
+
+1. Attacks come from **one source host**; a real deployment sees many.
+2. Only SSH-Patator was modelled. `Wednesday` (DoS/Heartbleed) and `Friday`
+   (DDoS/PortScan) are present in `Raw Datasets/` and are the natural extension.
+3. The LSTM uses **non-overlapping** windows; sliding windows would give more
+   training sequences at the cost of some correlation between them.

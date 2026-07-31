@@ -1,0 +1,53 @@
+{
+  "model": "p4_logistic_regression",
+  "accuracy": 0.9723789362801203,
+  "precision": 0.09415692821368948,
+  "recall": 0.9527027027027027,
+  "f1": 0.17137648131267091,
+  "support": 98729,
+  "confusion_matrix": [
+    [
+      95720,
+      2713
+    ],
+    [
+      14,
+      282
+    ]
+  ],
+  "labels": [
+    "normal",
+    "insider"
+  ],
+  "false_positive_rate": 0.027561894892972887,
+  "false_negative_rate": 0.0472972972972973,
+  "roc_auc": 0.989828329518144,
+  "classification_report": {
+    "normal": {
+      "precision": 0.9998537614640567,
+      "recall": 0.9724381051070271,
+      "f1-score": 0.9859553889177872,
+      "support": 98433.0
+    },
+    "insider": {
+      "precision": 0.09415692821368948,
+      "recall": 0.9527027027027027,
+      "f1-score": 0.17137648131267091,
+      "support": 296.0
+    },
+    "accuracy": 0.9723789362801203,
+    "macro avg": {
+      "precision": 0.5470053448388731,
+      "recall": 0.9625704039048649,
+      "f1-score": 0.578665935115229,
+      "support": 98729.0
+    },
+    "weighted avg": {
+      "precision": 0.9971383864208363,
+      "recall": 0.9723789362801203,
+      "f1-score": 0.9835131950674381,
+      "support": 98729.0
+    }
+  },
+  "alerts_per_day": 18.487654320987655
+}

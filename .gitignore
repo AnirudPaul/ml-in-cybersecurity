@@ -1,0 +1,28 @@
+# ---- Datasets: never committed -------------------------------------------
+# 20 GB of source data, including live Android malware samples. These are
+# obtained from their original publishers, not redistributed from here.
+Raw Datasets/
+*.apk
+*.dex
+
+# ---- Generated artefacts --------------------------------------------------
+# Feature tables and trained models are rebuilt by run_all.py. Metrics,
+# confusion matrices and ROC curves in artifacts/reports/ ARE committed, so the
+# results can be read without running anything.
+artifacts/features/
+artifacts/models/
+
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ---- Editors / OS ---------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp

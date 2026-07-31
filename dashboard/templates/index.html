@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSD6011 - ML in Cybersecurity | SOC Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Security Operations Console</h1>
+      <p>CSD6011 &mdash; ML in Cybersecurity &middot; Dr. Hemraj</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="clock" id="clock">--:--:--</div>
+    <button id="theme" class="ghost" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-view="overview">Overview</button>
+  <button class="tab" data-view="p1">P1 · Intrusion</button>
+  <button class="tab" data-view="p2">P2 · Anomaly</button>
+  <button class="tab" data-view="p3">P3 · Malware</button>
+  <button class="tab" data-view="p4">P4 · Insider</button>
+</nav>
+
+<main>
+  <!-- ---------- OVERVIEW ---------- -->
+  <section class="view active" id="view-overview">
+    <div class="stat-row" id="global-stats"></div>
+    <div class="grid" id="overview-cards"></div>
+    <p class="footnote">
+      Every metric is read from the saved evaluation reports in
+      <code>artifacts/reports/</code>. Nothing here is hard-coded.
+    </p>
+  </section>
+
+  <!-- ---------- PER-PRACTICAL LIVE VIEWS ---------- -->
+  {% for pid in ['p1','p2','p3','p4'] %}
+  <section class="view" id="view-{{ pid }}">
+    <div class="panel-head">
+      <div>
+        <h2 id="{{ pid }}-title">&nbsp;</h2>
+        <p class="muted" id="{{ pid }}-sub">&nbsp;</p>
+      </div>
+      <div class="controls">
+        <label class="speed">
+          Interval
+          <select class="interval" data-pid="{{ pid }}">
+            <option value="2500">slow</option>
+            <option value="1400" selected>normal</option>
+            <option value="700">fast</option>
+          </select>
+        </label>
+        <button class="primary start" data-pid="{{ pid }}">▶ Start simulation</button>
+        <button class="ghost clear" data-pid="{{ pid }}">Clear</button>
+      </div>
+    </div>
+
+    <div class="stat-row" id="{{ pid }}-stats"></div>
+
+    <div class="split">
+      <div class="feed-wrap">
+        <div class="feed-head">
+          <h3>Live detection feed</h3>
+          <span class="badge" id="{{ pid }}-status">idle</span>
+        </div>
+        <div class="feed" id="{{ pid }}-feed">
+          <div class="empty">Press <b>Start simulation</b> to replay real records
+            from the dataset through the trained model.</div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <h3>Model performance</h3>
+        <div id="{{ pid }}-models"></div>
+        <h3>Confusion matrix</h3>
+        <div id="{{ pid }}-cm"></div>
+      </aside>
+    </div>
+  </section>
+  {% endfor %}
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

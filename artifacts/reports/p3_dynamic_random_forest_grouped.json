@@ -1,0 +1,142 @@
+{
+  "model": "p3_dynamic_random_forest_grouped",
+  "accuracy": 0.4186046511627907,
+  "precision": 0.36687526068725873,
+  "recall": 0.36773250568331,
+  "f1": 0.3540683338875102,
+  "support": 602,
+  "confusion_matrix": [
+    [
+      26,
+      11,
+      17,
+      15,
+      0,
+      1,
+      12
+    ],
+    [
+      10,
+      70,
+      21,
+      26,
+      2,
+      3,
+      31
+    ],
+    [
+      19,
+      5,
+      11,
+      14,
+      0,
+      4,
+      17
+    ],
+    [
+      13,
+      12,
+      8,
+      32,
+      0,
+      1,
+      9
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      5
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      0,
+      8,
+      2
+    ],
+    [
+      18,
+      24,
+      16,
+      23,
+      0,
+      5,
+      104
+    ]
+  ],
+  "labels": [
+    "adware",
+    "banker",
+    "dropper_downloader",
+    "fraud_sms_phishing",
+    "miner",
+    "ransomware",
+    "spyware"
+  ],
+  "classification_report": {
+    "adware": {
+      "precision": 0.2988505747126437,
+      "recall": 0.3170731707317073,
+      "f1-score": 0.3076923076923077,
+      "support": 82.0
+    },
+    "banker": {
+      "precision": 0.5555555555555556,
+      "recall": 0.4294478527607362,
+      "f1-score": 0.4844290657439446,
+      "support": 163.0
+    },
+    "dropper_downloader": {
+      "precision": 0.1506849315068493,
+      "recall": 0.15714285714285714,
+      "f1-score": 0.15384615384615385,
+      "support": 70.0
+    },
+    "fraud_sms_phishing": {
+      "precision": 0.2882882882882883,
+      "recall": 0.4266666666666667,
+      "f1-score": 0.34408602150537637,
+      "support": 75.0
+    },
+    "miner": {
+      "precision": 0.3333333333333333,
+      "recall": 0.125,
+      "f1-score": 0.18181818181818182,
+      "support": 8.0
+    },
+    "ransomware": {
+      "precision": 0.36363636363636365,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.4444444444444444,
+      "support": 14.0
+    },
+    "spyware": {
+      "precision": 0.5777777777777777,
+      "recall": 0.5473684210526316,
+      "f1-score": 0.5621621621621622,
+      "support": 190.0
+    },
+    "accuracy": 0.4186046511627907,
+    "macro avg": {
+      "precision": 0.36687526068725873,
+      "recall": 0.36773250568331,
+      "f1-score": 0.3540683338875102,
+      "support": 602.0
+    },
+    "weighted avg": {
+      "precision": 0.43981100173496174,
+      "recall": 0.4186046511627907,
+      "f1-score": 0.4240132355759879,
+      "support": 602.0
+    }
+  },
+  "view": "dynamic",
+  "cv_scheme": "grouped",
+  "n_features": 43
+}

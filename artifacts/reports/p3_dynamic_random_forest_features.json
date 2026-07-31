@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "n_urls",
+    "importance": 0.11026941046907568
+  },
+  {
+    "feature": "n_unique_hosts",
+    "importance": 0.1053953474600456
+  },
+  {
+    "feature": "n_trigger_actions",
+    "importance": 0.07461936338033162
+  },
+  {
+    "feature": "n_ip_literals",
+    "importance": 0.058790456588709634
+  },
+  {
+    "feature": "n_obf_indicators",
+    "importance": 0.050968009942778544
+  },
+  {
+    "feature": "trig_sms",
+    "importance": 0.031903065281911024
+  },
+  {
+    "feature": "beh_emulator_check",
+    "importance": 0.02908199960167995
+  },
+  {
+    "feature": "n_c2_hints",
+    "importance": 0.028396452421259485
+  },
+  {
+    "feature": "has_hardcoded_ip_c2",
+    "importance": 0.027524774027257143
+  },
+  {
+    "feature": "obf_dynamic_load",
+    "importance": 0.027504988266787614
+  },
+  {
+    "feature": "beh_hide_icon",
+    "importance": 0.02737969484993057
+  },
+  {
+    "feature": "beh_alarm",
+    "importance": 0.027373081285675234
+  },
+  {
+    "feature": "obf_native_exec",
+    "importance": 0.023529839895687875
+  },
+  {
+    "feature": "beh_job_scheduler",
+    "importance": 0.023500882966501668
+  },
+  {
+    "feature": "beh_accessibility",
+    "importance": 0.022200697086739385
+  }
+]

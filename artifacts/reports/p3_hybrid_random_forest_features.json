@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "n_permissions",
+    "importance": 0.037681396389991385
+  },
+  {
+    "feature": "n_activities",
+    "importance": 0.02694021824203556
+  },
+  {
+    "feature": "n_files",
+    "importance": 0.02528689409391072
+  },
+  {
+    "feature": "dex_size_kb",
+    "importance": 0.02502818653326553
+  },
+  {
+    "feature": "dex_ratio",
+    "importance": 0.02469210283173419
+  },
+  {
+    "feature": "n_dangerous_perms",
+    "importance": 0.024608077735805464
+  },
+  {
+    "feature": "apk_size_kb",
+    "importance": 0.0241485700047808
+  },
+  {
+    "feature": "n_api_markers",
+    "importance": 0.023697635357898435
+  },
+  {
+    "feature": "n_unique_hosts",
+    "importance": 0.023448012561334938
+  },
+  {
+    "feature": "n_urls",
+    "importance": 0.022286750879944937
+  },
+  {
+    "feature": "target_sdk",
+    "importance": 0.02180786053200623
+  },
+  {
+    "feature": "perm_SET_WALLPAPER",
+    "importance": 0.02120274532807931
+  },
+  {
+    "feature": "dex_entropy",
+    "importance": 0.020869100275408593
+  },
+  {
+    "feature": "n_receivers",
+    "importance": 0.020653982737579065
+  },
+  {
+    "feature": "n_services",
+    "importance": 0.019127921854992513
+  }
+]
