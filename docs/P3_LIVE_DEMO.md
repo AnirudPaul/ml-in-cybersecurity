@@ -157,12 +157,41 @@ gitignored, extension `.apk.quarantined` so a stray double-click does nothing):
 python -m practicals.p3_malware.sandbox.quarantine --sha <first-8-of-id>
 ```
 
-**Suggested sample: `ff8aaf49`** — FinSpy, commercial surveillance, package
-`com.smartapp.donottouch` (the name alone gets a reaction). It ships **149
-embedded URLs**, two known-C2 hosts and all five obfuscation indicators, so it
-has plenty to observe in a 60-second window. Extraction takes under a second:
-the family name in the feature table tells us which archive to decrypt, instead
-of scanning all 317.
+**Suggested sample for detonation: `477b37aa`** — Cerberus, a banking trojan,
+package `com.radiofun.app` (it poses as a radio app). 3 known-C2 hosts, 17
+embedded URLs, autostarts without user interaction and abuses the accessibility
+service — plenty to observe in a 60-second window. Extraction takes under a
+second: the family name in the feature table tells us which archive to decrypt,
+instead of scanning all 317.
+
+> ### Do not pick a detonation sample at random
+>
+> **The emulator is x86_64 and most Android malware ships ARM-only native
+> libraries.** Those samples cannot be installed at all:
+>
+> ```
+> INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113
+> ```
+>
+> **187 of the 648 samples fail this way, including FinSpy `ff8aaf49`** — which
+> is still the right sample for the *static* and *obfuscation* parts, just not
+> for detonation. The 461 pure-dex samples install fine. Pick one with:
+>
+> ```bash
+> python - <<'PY'
+> import pandas as pd
+> from common.paths import FEATURES
+> s = pd.read_parquet(FEATURES / "p3_static.parquet")
+> d = pd.read_parquet(FEATURES / "p3_dynamic.parquet")
+> m = s.merge(d, on="sha256", suffixes=("_s", ""))
+> pure = m[m["has_native"] == 0].sort_values(["n_c2_hints", "n_urls"], ascending=False)
+> print(pure[["sha256", "family", "category", "n_c2_hints", "n_urls"]].head(10).to_string(index=False))
+> PY
+> ```
+>
+> This is a real constraint of the analysis platform, not a flaw in the sample —
+> say so if asked. Running ARM malware would mean a full-emulation arm64 AVD with
+> no KVM, which is roughly an order of magnitude slower to boot and trace.
 
 **Show the manifest.** This is the "analyze the app's code and manifest without
 execution" line of the brief, and it takes two seconds:
@@ -254,6 +283,28 @@ crypto                            1                  1   agree
 device_admin                      1                  0   not triggered in window
 contacted_network                 1                  1   agree
 ```
+
+**Verified dry run — Cerberus `477b37aa`, 60 s, 2026-08-02.** Real numbers from
+an actual contained detonation, so you know what "working" looks like:
+
+| Artefact | Size | What it holds |
+|---|---|---|
+| `frida.jsonl` | 86 KB | 597 events — 548 Java API calls, 47 libc syscalls |
+| `net.jsonl` | 78 KB | 19 DNS queries, 9 domains, 89 connections, 28,619 bytes sent |
+| `run.pcap` | 8.0 MB | the same traffic for Wireshark |
+| `logcat.txt` | 784 KB | guest log |
+
+The line to point at is the C2 resolving into the sinkhole rather than the
+internet:
+
+```
+java.net.Socket.connect  androidradio.life/10.0.2.2:443
+```
+
+`androidradio.life` is Cerberus's real command-and-control domain. It resolved
+to `10.0.2.2` — our fake internet — which is containment doing its job *and*
+the C2 revealing itself in the same line. Static-vs-observed came out 4 agree,
+4 "not triggered in window", 0 runtime-only.
 
 **How to read it, and say this before sir says it:** `static 1 / observed 0` is
 usually *not* a static false positive — it much more often means the trigger
