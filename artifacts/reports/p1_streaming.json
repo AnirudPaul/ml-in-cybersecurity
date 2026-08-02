@@ -2,7 +2,7 @@
   "mode": "streaming (trailing window, past-only features)",
   "window_seconds": 60,
   "flows": 437971,
-  "throughput_flows_per_sec": 5897.2,
+  "throughput_flows_per_sec": 6469.2,
   "ssh_alerts": 5882,
   "accuracy": 0.9999634679008428,
   "precision": 0.9998300186979432,

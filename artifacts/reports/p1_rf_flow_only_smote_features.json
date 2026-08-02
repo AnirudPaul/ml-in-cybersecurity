@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "Init_Win_bytes_backward",
+    "importance": 0.16769303643818761
+  },
+  {
+    "feature": "Init_Win_bytes_forward",
+    "importance": 0.09859105529270913
+  },
+  {
+    "feature": "Bwd Header Length",
+    "importance": 0.057725721774953324
+  },
+  {
+    "feature": "Flow Bytes/s",
+    "importance": 0.04486167450421488
+  },
+  {
+    "feature": "URG Flag Count",
+    "importance": 0.04007653752839042
+  },
+  {
+    "feature": "act_data_pkt_fwd",
+    "importance": 0.039543211629337126
+  },
+  {
+    "feature": "Bwd Packets/s",
+    "importance": 0.038643696135778574
+  },
+  {
+    "feature": "Flow Duration",
+    "importance": 0.03565589906924407
+  },
+  {
+    "feature": "min_seg_size_forward",
+    "importance": 0.03192067432079842
+  },
+  {
+    "feature": "Subflow Bwd Packets",
+    "importance": 0.030878064934300842
+  },
+  {
+    "feature": "Fwd Header Length.1",
+    "importance": 0.030024965620330985
+  },
+  {
+    "feature": "Fwd Header Length",
+    "importance": 0.028129693447722825
+  },
+  {
+    "feature": "Total Backward Packets",
+    "importance": 0.027302928189987002
+  },
+  {
+    "feature": "Flow IAT Max",
+    "importance": 0.02275296460156543
+  },
+  {
+    "feature": "Total Length of Fwd Packets",
+    "importance": 0.019109275594660156
+  }
+]

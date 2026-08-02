@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "src_ssh_share",
+    "importance": 0.24565114789176937
+  },
+  {
+    "feature": "src_ssh_per_min",
+    "importance": 0.22373666156947572
+  },
+  {
+    "feature": "src_std_duration_per_min",
+    "importance": 0.043852336938078246
+  },
+  {
+    "feature": "src_flows_per_min",
+    "importance": 0.03105894489826284
+  },
+  {
+    "feature": "src_mean_duration_per_min",
+    "importance": 0.030288903694925557
+  },
+  {
+    "feature": "src_duration_cv",
+    "importance": 0.02666804271309365
+  },
+  {
+    "feature": "src_distinct_dport_per_min",
+    "importance": 0.02622359534486228
+  },
+  {
+    "feature": "act_data_pkt_fwd",
+    "importance": 0.020910721189386597
+  },
+  {
+    "feature": "src_distinct_dst_per_min",
+    "importance": 0.020796526047821774
+  },
+  {
+    "feature": "Total Length of Bwd Packets",
+    "importance": 0.020438110534992577
+  },
+  {
+    "feature": "Bwd Header Length",
+    "importance": 0.01986933146482239
+  },
+  {
+    "feature": "Packet Length Mean",
+    "importance": 0.016961650158621173
+  },
+  {
+    "feature": "Init_Win_bytes_backward",
+    "importance": 0.015609415753033198
+  },
+  {
+    "feature": "Average Packet Size",
+    "importance": 0.014692728838009919
+  },
+  {
+    "feature": "dst_flows_per_min",
+    "importance": 0.01370391785796268
+  }
+]

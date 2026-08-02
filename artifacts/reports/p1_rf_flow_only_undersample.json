@@ -1,0 +1,54 @@
+{
+  "model": "p1_rf_flow_only_undersample",
+  "accuracy": 0.9997564539698003,
+  "precision": 0.9871003925967471,
+  "recall": 0.994912379875636,
+  "f1": 0.990990990990991,
+  "support": 131392,
+  "confusion_matrix": [
+    [
+      129600,
+      23
+    ],
+    [
+      9,
+      1760
+    ]
+  ],
+  "labels": [
+    "benign",
+    "ssh-bruteforce"
+  ],
+  "false_positive_rate": 0.00017743764609675752,
+  "false_negative_rate": 0.005087620124364048,
+  "roc_auc": 0.9999945225334014,
+  "classification_report": {
+    "benign": {
+      "precision": 0.9999305603777515,
+      "recall": 0.9998225623539032,
+      "f1-score": 0.9998765584495741,
+      "support": 129623.0
+    },
+    "ssh-bruteforce": {
+      "precision": 0.9871003925967471,
+      "recall": 0.994912379875636,
+      "f1-score": 0.990990990990991,
+      "support": 1769.0
+    },
+    "accuracy": 0.9997564539698003,
+    "macro avg": {
+      "precision": 0.9935154764872494,
+      "recall": 0.9973674711147695,
+      "f1-score": 0.9954337747202826,
+      "support": 131392.0
+    },
+    "weighted avg": {
+      "precision": 0.9997578210419883,
+      "recall": 0.9997564539698003,
+      "f1-score": 0.9997569273545742,
+      "support": 131392.0
+    }
+  },
+  "imbalance_strategy": "undersample",
+  "train_rows": 16512
+}

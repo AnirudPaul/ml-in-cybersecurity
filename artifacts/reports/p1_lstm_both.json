@@ -1,0 +1,59 @@
+{
+  "model": "p1_lstm_both",
+  "accuracy": 0.9996788180504256,
+  "precision": 0.9887640449438202,
+  "recall": 0.9887640449438202,
+  "f1": 0.9887640449438202,
+  "support": 12454,
+  "confusion_matrix": [
+    [
+      12274,
+      2
+    ],
+    [
+      2,
+      176
+    ]
+  ],
+  "labels": [
+    "benign",
+    "ssh-bruteforce"
+  ],
+  "false_positive_rate": 0.00016291951775822744,
+  "false_negative_rate": 0.011235955056179775,
+  "roc_auc": 0.9966098095855255,
+  "classification_report": {
+    "benign": {
+      "precision": 0.9998370804822417,
+      "recall": 0.9998370804822417,
+      "f1-score": 0.9998370804822417,
+      "support": 12276.0
+    },
+    "ssh-bruteforce": {
+      "precision": 0.9887640449438202,
+      "recall": 0.9887640449438202,
+      "f1-score": 0.9887640449438202,
+      "support": 178.0
+    },
+    "accuracy": 0.9996788180504256,
+    "macro avg": {
+      "precision": 0.994300562713031,
+      "recall": 0.994300562713031,
+      "f1-score": 0.994300562713031,
+      "support": 12454.0
+    },
+    "weighted avg": {
+      "precision": 0.9996788180504256,
+      "recall": 0.9996788180504256,
+      "f1-score": 0.9996788180504256,
+      "support": 12454.0
+    }
+  },
+  "sequence_length": 10,
+  "device": "cuda",
+  "epochs": 12,
+  "balance": "both",
+  "pos_weight": 69.01686746987951,
+  "train_windows": 29057,
+  "train_attack_windows": 415
+}

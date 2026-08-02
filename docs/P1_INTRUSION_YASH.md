@@ -125,17 +125,51 @@ and it is worth raising before an examiner asks.
 
 ## 5. Class imbalance
 
-1.35% attack, a 1:73 ratio. Handled by **cost-sensitive learning, not resampling**:
+1.35% attack, a 1:73 ratio. Predicting "benign" for every flow scores **98.65%
+accuracy** and catches nothing, which is why **accuracy is never the headline**
+here — precision, recall, F1 and FPR are.
 
-- **Random Forest:** `class_weight="balanced_subsample"` — reweights per bootstrap.
-- **LSTM:** `BCEWithLogitsLoss(pos_weight = n_negative/n_positive ≈ 73)`.
-- **Stratified split**, so the test set holds the same 1.35% attack rate.
+`preprocess.py` implements four strategies and `train_rf.py` trains all four on
+the same split, so the choice is measured rather than asserted. Resampling is
+fitted on the **training split only** — oversampling before the split puts
+synthetic echoes of training rows into the test set and the score becomes
+fiction.
 
-Without this, a model scores 98.65% accuracy by calling everything benign. That
-is why **accuracy is never the headline** — precision, recall, F1 and FPR are.
+**On the full feature set all four tie at F1 = 1.0000.** The engineered
+per-minute rates separate the classes outright, so there is nothing left for
+imbalance handling to fix. Re-running the sweep on the ablation set (raw flow
+columns only), where the problem is still hard, is what makes the strategies
+comparable:
 
-See `docs/PREPROCESSING.md` §2 for why SMOTE was rejected (synthetic interpolated
-flows do not correspond to any real TCP session).
+| Strategy | F1 | Recall | Precision | FPR |
+|---|---|---|---|---|
+| SMOTE (own impl, k=5) | **0.9974** | 0.9949 | 1.0000 | 0.000000 |
+| `class_weight` | 0.9972 | 0.9943 | 1.0000 | 0.000000 |
+| none | 0.9955 | 0.9910 | 1.0000 | 0.000000 |
+| undersample 3:1 | 0.9910 | 0.9949 | 0.9871 | 0.000177 |
+
+Undersampling buys recall by discarding 96% of the benign traffic, and the
+unusual benign flows it throws away are exactly the ones that prevent false
+alarms — 23 of them, versus zero for every other strategy.
+
+**Deployed:** `class_weight="balanced_subsample"`. It ties with SMOTE within
+noise while neither discarding real traffic nor inventing flows that no TCP
+session produced (`docs/PREPROCESSING.md` §2), so ties break toward it.
+
+**LSTM:** loss weighting, `pos_weight = n_neg/n_pos ≈ 69`. `train_lstm.py
+--sweep` compares this against batch resampling and against both together:
+
+| Balance mode | F1 | Recall | Precision |
+|---|---|---|---|
+| `loss` (pos_weight only) | **0.9944** | 1.0000 | 0.9889 |
+| `sampler` (weighted batches) | 0.9916 | 0.9944 | 0.9888 |
+| `both` | 0.9888 | 0.9888 | 0.9888 |
+
+Using both applies the same 69× correction twice and overshoots. SMOTE is not
+an option at this level at all — interpolating between two flow *sequences*
+invents a timeline no host ever generated.
+
+A **stratified split** keeps train and test at the same 1.35% attack rate.
 
 ---
 
@@ -206,9 +240,13 @@ the feature contract and the model are unchanged. The dashboard
 | Path | Purpose |
 |---|---|
 | `practicals/p1_intrusion/prepare.py` | CSV → cleaned flow features |
+| `practicals/p1_intrusion/preprocess.py` | Shared split, class-balance strategies (none / weight / undersample / SMOTE), sequence builder |
+| `practicals/p1_intrusion/train_rf.py` | Random Forest + imbalance sweep + rate-feature ablation |
+| `practicals/p1_intrusion/train_lstm.py` | LSTM over per-host flow sequences + balance-mode sweep |
+| `practicals/p1_intrusion/evaluate.py` | Rescores both saved models, threshold sweep, PR curves, `p1_summary.json` |
+| `practicals/p1_intrusion/train.py` | Orchestrator — runs the four above in order |
 | `practicals/p1_intrusion/detect_stream.py` | Real-time deployment: trailing-window replay |
 | `practicals/p1_intrusion/audit_leakage.py` | The four tests that prove the 100% is not leakage |
-| `practicals/p1_intrusion/train.py` | RF + LSTM training and evaluation |
 | `artifacts/features/p1_ssh_bruteforce.parquet` | 437,971 × 79 features (+ label + context) |
 | `artifacts/models/p1_random_forest.joblib` | Deployed model |
 | `artifacts/models/p1_lstm.pt` | LSTM weights |

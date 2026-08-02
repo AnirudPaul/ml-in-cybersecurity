@@ -1,0 +1,51 @@
+{
+  "feature_set": "flow_only",
+  "note": "All four trained on the same split and scored on the same untouched test set. Compare F1/recall, not accuracy - the majority baseline already scores ~0.9865 accuracy.",
+  "results": {
+    "none": {
+      "accuracy": 0.9998782269849001,
+      "precision": 1.0,
+      "recall": 0.9909553420011306,
+      "f1": 0.9954571266325951,
+      "roc_auc": 0.9999994592310046,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "none",
+      "train_rows": 306579
+    },
+    "class_weight": {
+      "accuracy": 0.9999238918655626,
+      "precision": 1.0,
+      "recall": 0.9943470887507067,
+      "f1": 0.9971655328798186,
+      "roc_auc": 0.9999992978725141,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "class_weight",
+      "train_rows": 306579
+    },
+    "undersample": {
+      "accuracy": 0.9997564539698003,
+      "precision": 0.9871003925967471,
+      "recall": 0.994912379875636,
+      "f1": 0.990990990990991,
+      "roc_auc": 0.9999945225334014,
+      "false_positive_rate": 0.00017743764609675752,
+      "imbalance_strategy": "undersample",
+      "train_rows": 16512
+    },
+    "smote": {
+      "accuracy": 0.9999315026790063,
+      "precision": 1.0,
+      "recall": 0.994912379875636,
+      "f1": 0.9974497024652876,
+      "roc_auc": 0.9999996075063744,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "smote",
+      "train_rows": 453676
+    }
+  },
+  "tied_at_top": [
+    "smote"
+  ],
+  "selected": "smote",
+  "selection_rule": "highest F1; ties broken toward the strategy that neither discards real traffic nor synthesises it"
+}

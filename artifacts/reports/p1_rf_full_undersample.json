@@ -1,0 +1,54 @@
+{
+  "model": "p1_rf_full_undersample",
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "support": 131392,
+  "confusion_matrix": [
+    [
+      129623,
+      0
+    ],
+    [
+      0,
+      1769
+    ]
+  ],
+  "labels": [
+    "benign",
+    "ssh-bruteforce"
+  ],
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0,
+  "roc_auc": 1.0,
+  "classification_report": {
+    "benign": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 129623.0
+    },
+    "ssh-bruteforce": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1769.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 131392.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 131392.0
+    }
+  },
+  "imbalance_strategy": "undersample",
+  "train_rows": 16512
+}

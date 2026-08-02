@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "Init_Win_bytes_backward",
+    "importance": 0.1943883462749027
+  },
+  {
+    "feature": "Init_Win_bytes_forward",
+    "importance": 0.15349228215297908
+  },
+  {
+    "feature": "Average Packet Size",
+    "importance": 0.042480014604193955
+  },
+  {
+    "feature": "Packet Length Mean",
+    "importance": 0.03713088533571222
+  },
+  {
+    "feature": "Packet Length Std",
+    "importance": 0.03640178001985592
+  },
+  {
+    "feature": "Bwd Header Length",
+    "importance": 0.035077590449835015
+  },
+  {
+    "feature": "Bwd Packet Length Mean",
+    "importance": 0.03185218162304572
+  },
+  {
+    "feature": "Subflow Bwd Bytes",
+    "importance": 0.030935350292708032
+  },
+  {
+    "feature": "Total Length of Bwd Packets",
+    "importance": 0.030564804507015167
+  },
+  {
+    "feature": "act_data_pkt_fwd",
+    "importance": 0.026427253016129436
+  },
+  {
+    "feature": "Bwd Packet Length Std",
+    "importance": 0.019738463418172026
+  },
+  {
+    "feature": "Subflow Fwd Bytes",
+    "importance": 0.01923183945684098
+  },
+  {
+    "feature": "Subflow Bwd Packets",
+    "importance": 0.018671491387962244
+  },
+  {
+    "feature": "Avg Bwd Segment Size",
+    "importance": 0.018011549368531943
+  },
+  {
+    "feature": "Bwd Packet Length Max",
+    "importance": 0.016701724576136456
+  }
+]

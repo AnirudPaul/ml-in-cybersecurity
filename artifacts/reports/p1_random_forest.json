@@ -48,5 +48,7 @@
       "f1-score": 1.0,
       "support": 131392.0
     }
-  }
+  },
+  "imbalance_strategy": "class_weight",
+  "train_rows": 306579
 }

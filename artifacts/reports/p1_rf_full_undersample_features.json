@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "src_ssh_share",
+    "importance": 0.18780099315933596
+  },
+  {
+    "feature": "src_ssh_per_min",
+    "importance": 0.17175833658600725
+  },
+  {
+    "feature": "src_distinct_dport_per_min",
+    "importance": 0.09106596305936494
+  },
+  {
+    "feature": "src_duration_cv",
+    "importance": 0.06429520970376087
+  },
+  {
+    "feature": "src_std_duration_per_min",
+    "importance": 0.05093438425785329
+  },
+  {
+    "feature": "Init_Win_bytes_backward",
+    "importance": 0.046650258426501265
+  },
+  {
+    "feature": "src_flows_per_min",
+    "importance": 0.036248325229679315
+  },
+  {
+    "feature": "src_distinct_dst_per_min",
+    "importance": 0.032225142666791655
+  },
+  {
+    "feature": "src_target_concentration",
+    "importance": 0.031120742484978085
+  },
+  {
+    "feature": "act_data_pkt_fwd",
+    "importance": 0.023496126086822056
+  },
+  {
+    "feature": "Init_Win_bytes_forward",
+    "importance": 0.022758006529264154
+  },
+  {
+    "feature": "src_mean_duration_per_min",
+    "importance": 0.0221024514626155
+  },
+  {
+    "feature": "Bwd Header Length",
+    "importance": 0.019976235810288956
+  },
+  {
+    "feature": "dst_flows_per_min",
+    "importance": 0.019690159565477008
+  },
+  {
+    "feature": "Flow Bytes/s",
+    "importance": 0.015937241458023766
+  }
+]

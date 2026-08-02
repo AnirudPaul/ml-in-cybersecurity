@@ -1,0 +1,54 @@
+{
+  "model": "p1_rf_flow_only_none",
+  "accuracy": 0.9998782269849001,
+  "precision": 1.0,
+  "recall": 0.9909553420011306,
+  "f1": 0.9954571266325951,
+  "support": 131392,
+  "confusion_matrix": [
+    [
+      129623,
+      0
+    ],
+    [
+      16,
+      1753
+    ]
+  ],
+  "labels": [
+    "benign",
+    "ssh-bruteforce"
+  ],
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.009044657998869417,
+  "roc_auc": 0.9999994592310046,
+  "classification_report": {
+    "benign": {
+      "precision": 0.999876580350049,
+      "recall": 1.0,
+      "f1-score": 0.999938286366687,
+      "support": 129623.0
+    },
+    "ssh-bruteforce": {
+      "precision": 1.0,
+      "recall": 0.9909553420011306,
+      "f1-score": 0.9954571266325951,
+      "support": 1769.0
+    },
+    "accuracy": 0.9998782269849001,
+    "macro avg": {
+      "precision": 0.9999382901750244,
+      "recall": 0.9954776710005653,
+      "f1-score": 0.9976977064996411,
+      "support": 131392.0
+    },
+    "weighted avg": {
+      "precision": 0.999878242014083,
+      "recall": 0.9998782269849001,
+      "f1-score": 0.9998779541427343,
+      "support": 131392.0
+    }
+  },
+  "imbalance_strategy": "none",
+  "train_rows": 306579
+}

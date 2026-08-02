@@ -1,0 +1,65 @@
+{
+  "dataset": "CIC-IDS2017 Tuesday capture (BENIGN vs SSH-Patator)",
+  "features": 79,
+  "split": {
+    "test_size": 0.3,
+    "seed": 42,
+    "stratified": true
+  },
+  "overall": {
+    "benign": 432074,
+    "bruteforce": 5897,
+    "attack_pct": 1.3464,
+    "imbalance_ratio": 73.27,
+    "majority_baseline_accuracy": 0.986536
+  },
+  "train": {
+    "benign": 302451,
+    "bruteforce": 4128,
+    "attack_pct": 1.3465,
+    "imbalance_ratio": 73.27,
+    "majority_baseline_accuracy": 0.986535
+  },
+  "test": {
+    "benign": 129623,
+    "bruteforce": 1769,
+    "attack_pct": 1.3464,
+    "imbalance_ratio": 73.27,
+    "majority_baseline_accuracy": 0.986536
+  },
+  "strategies": {
+    "none": {
+      "benign": 302451,
+      "bruteforce": 4128,
+      "attack_pct": 1.3465,
+      "imbalance_ratio": 73.27,
+      "majority_baseline_accuracy": 0.986535,
+      "rows": 306579
+    },
+    "class_weight": {
+      "benign": 302451,
+      "bruteforce": 4128,
+      "attack_pct": 1.3465,
+      "imbalance_ratio": 73.27,
+      "majority_baseline_accuracy": 0.986535,
+      "rows": 306579
+    },
+    "undersample": {
+      "benign": 12384,
+      "bruteforce": 4128,
+      "attack_pct": 25.0,
+      "imbalance_ratio": 3.0,
+      "majority_baseline_accuracy": 0.75,
+      "rows": 16512
+    },
+    "smote": {
+      "benign": 302451,
+      "bruteforce": 151225,
+      "attack_pct": 33.3333,
+      "imbalance_ratio": 2.0,
+      "majority_baseline_accuracy": 0.666667,
+      "rows": 453676
+    }
+  },
+  "note": "Resampling is fitted on the training split only; the test split keeps the natural 1.35% attack rate so reported metrics reflect real traffic."
+}

@@ -2,9 +2,10 @@
   "practical": "P1 - Intrusion Detection (SSH brute force)",
   "dataset": "CIC-IDS2017 Tuesday capture",
   "owner": "Yash",
+  "note": "The two models are scored on different units - the forest on individual flows, the LSTM on 10-flow per-host windows - so compare them on recall and alert volume, not raw counts.",
   "models": {
     "random_forest": {
-      "model": "p1_random_forest",
+      "model": "p1_random_forest_eval",
       "accuracy": 1.0,
       "precision": 1.0,
       "recall": 1.0,
@@ -53,62 +54,71 @@
           "f1-score": 1.0,
           "support": 131392.0
         }
-      }
-    },
-    "random_forest_flow_only": {
-      "model": "p1_random_forest_flow_only",
-      "accuracy": 0.9999238918655626,
-      "precision": 1.0,
-      "recall": 0.9943470887507067,
-      "f1": 0.9971655328798186,
-      "support": 131392,
-      "confusion_matrix": [
-        [
-          129623,
-          0
-        ],
-        [
-          10,
-          1759
-        ]
-      ],
-      "labels": [
-        "benign",
-        "ssh-bruteforce"
-      ],
-      "false_positive_rate": 0.0,
-      "false_negative_rate": 0.005652911249293386,
-      "roc_auc": 0.9999992978725141,
-      "classification_report": {
-        "benign": {
-          "precision": 0.9999228591485193,
-          "recall": 1.0,
-          "f1-score": 0.9999614280865246,
-          "support": 129623.0
-        },
-        "ssh-bruteforce": {
+      },
+      "imbalance_strategy": "class_weight",
+      "average_precision": 1.0,
+      "threshold_sweep": [
+        {
+          "threshold": 0.1,
+          "alerts": 1769,
+          "true_positives": 1769,
+          "false_positives": 0,
+          "missed_attacks": 0,
           "precision": 1.0,
-          "recall": 0.9943470887507067,
-          "f1-score": 0.9971655328798186,
-          "support": 1769.0
+          "recall": 1.0,
+          "f1": 1.0
         },
-        "accuracy": 0.9999238918655626,
-        "macro avg": {
-          "precision": 0.9999614295742596,
-          "recall": 0.9971735443753533,
-          "f1-score": 0.9985634804831716,
-          "support": 131392.0
+        {
+          "threshold": 0.25,
+          "alerts": 1769,
+          "true_positives": 1769,
+          "false_positives": 0,
+          "missed_attacks": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
         },
-        "weighted avg": {
-          "precision": 0.999923897736609,
-          "recall": 0.9999238918655626,
-          "f1-score": 0.9999237854703784,
-          "support": 131392.0
+        {
+          "threshold": 0.5,
+          "alerts": 1769,
+          "true_positives": 1769,
+          "false_positives": 0,
+          "missed_attacks": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "threshold": 0.75,
+          "alerts": 1769,
+          "true_positives": 1769,
+          "false_positives": 0,
+          "missed_attacks": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "threshold": 0.9,
+          "alerts": 1763,
+          "true_positives": 1763,
+          "false_positives": 0,
+          "missed_attacks": 6,
+          "precision": 1.0,
+          "recall": 0.9966,
+          "f1": 0.9983
         }
-      }
+      ],
+      "best_f1_threshold": {
+        "threshold": 0.8196814536092226,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "majority_baseline_accuracy": 0.9865364710180224
     },
     "lstm": {
-      "model": "p1_lstm",
+      "model": "p1_lstm_eval",
       "accuracy": 0.9998394090252127,
       "precision": 0.9888888888888889,
       "recall": 1.0,
@@ -158,8 +168,174 @@
           "support": 12454.0
         }
       },
-      "sequence_length": 10,
-      "device": "cuda"
+      "average_precision": 1.0,
+      "threshold_sweep": [
+        {
+          "threshold": 0.1,
+          "alerts": 180,
+          "true_positives": 178,
+          "false_positives": 2,
+          "missed_attacks": 0,
+          "precision": 0.9889,
+          "recall": 1.0,
+          "f1": 0.9944
+        },
+        {
+          "threshold": 0.25,
+          "alerts": 180,
+          "true_positives": 178,
+          "false_positives": 2,
+          "missed_attacks": 0,
+          "precision": 0.9889,
+          "recall": 1.0,
+          "f1": 0.9944
+        },
+        {
+          "threshold": 0.5,
+          "alerts": 180,
+          "true_positives": 178,
+          "false_positives": 2,
+          "missed_attacks": 0,
+          "precision": 0.9889,
+          "recall": 1.0,
+          "f1": 0.9944
+        },
+        {
+          "threshold": 0.75,
+          "alerts": 179,
+          "true_positives": 178,
+          "false_positives": 1,
+          "missed_attacks": 0,
+          "precision": 0.9944,
+          "recall": 1.0,
+          "f1": 0.9972
+        },
+        {
+          "threshold": 0.9,
+          "alerts": 179,
+          "true_positives": 178,
+          "false_positives": 1,
+          "missed_attacks": 0,
+          "precision": 0.9944,
+          "recall": 1.0,
+          "f1": 0.9972
+        }
+      ],
+      "best_f1_threshold": {
+        "threshold": 0.9902161359786987,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "majority_baseline_accuracy": 0.9857074032439377
+    },
+    "random_forest_flow_only": {
+      "model": "p1_random_forest_flow_only",
+      "accuracy": 0.9999315026790063,
+      "precision": 1.0,
+      "recall": 0.994912379875636,
+      "f1": 0.9974497024652876,
+      "support": 131392,
+      "confusion_matrix": [
+        [
+          129623,
+          0
+        ],
+        [
+          9,
+          1760
+        ]
+      ],
+      "labels": [
+        "benign",
+        "ssh-bruteforce"
+      ],
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.005087620124364048,
+      "roc_auc": 0.9999996075063744,
+      "classification_report": {
+        "benign": {
+          "precision": 0.9999305726980993,
+          "recall": 1.0,
+          "f1-score": 0.9999652851439702,
+          "support": 129623.0
+        },
+        "ssh-bruteforce": {
+          "precision": 1.0,
+          "recall": 0.994912379875636,
+          "f1-score": 0.9974497024652876,
+          "support": 1769.0
+        },
+        "accuracy": 0.9999315026790063,
+        "macro avg": {
+          "precision": 0.9999652863490496,
+          "recall": 0.997456189937818,
+          "f1-score": 0.998707493804629,
+          "support": 131392.0
+        },
+        "weighted avg": {
+          "precision": 0.9999315074345907,
+          "recall": 0.9999315026790063,
+          "f1-score": 0.9999314165236692,
+          "support": 131392.0
+        }
+      },
+      "imbalance_strategy": "smote",
+      "train_rows": 453676
+    },
+    "imbalance_sweep": {
+      "feature_set": "full (flow columns + engineered per-minute rates)",
+      "note": "All four trained on the same split and scored on the same untouched test set. Compare F1/recall, not accuracy - the majority baseline already scores ~0.9865 accuracy.",
+      "results": {
+        "none": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0,
+          "false_positive_rate": 0.0,
+          "imbalance_strategy": "none",
+          "train_rows": 306579
+        },
+        "class_weight": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0,
+          "false_positive_rate": 0.0,
+          "imbalance_strategy": "class_weight",
+          "train_rows": 306579
+        },
+        "undersample": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0,
+          "false_positive_rate": 0.0,
+          "imbalance_strategy": "undersample",
+          "train_rows": 16512
+        },
+        "smote": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0,
+          "false_positive_rate": 0.0,
+          "imbalance_strategy": "smote",
+          "train_rows": 453676
+        }
+      },
+      "tied_at_top": [
+        "none",
+        "class_weight",
+        "undersample",
+        "smote"
+      ],
+      "selected": "class_weight",
+      "selection_rule": "highest F1; ties broken toward the strategy that neither discards real traffic nor synthesises it"
     }
   }
 }

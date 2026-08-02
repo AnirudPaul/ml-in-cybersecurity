@@ -50,7 +50,7 @@
     }
   },
   "mode": "streaming, trailing 60s window, past-only features",
-  "throughput_flows_per_sec": 5897.2,
-  "wall_time_seconds": 74.3,
+  "throughput_flows_per_sec": 6469.2,
+  "wall_time_seconds": 67.7,
   "ssh_alerts": 5882
 }

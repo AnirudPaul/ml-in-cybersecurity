@@ -1,0 +1,54 @@
+{
+  "feature_set": "full (flow columns + engineered per-minute rates)",
+  "note": "All four trained on the same split and scored on the same untouched test set. Compare F1/recall, not accuracy - the majority baseline already scores ~0.9865 accuracy.",
+  "results": {
+    "none": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "none",
+      "train_rows": 306579
+    },
+    "class_weight": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "class_weight",
+      "train_rows": 306579
+    },
+    "undersample": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "undersample",
+      "train_rows": 16512
+    },
+    "smote": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "false_positive_rate": 0.0,
+      "imbalance_strategy": "smote",
+      "train_rows": 453676
+    }
+  },
+  "tied_at_top": [
+    "none",
+    "class_weight",
+    "undersample",
+    "smote"
+  ],
+  "selected": "class_weight",
+  "selection_rule": "highest F1; ties broken toward the strategy that neither discards real traffic nor synthesises it"
+}

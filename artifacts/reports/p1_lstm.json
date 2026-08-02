@@ -50,5 +50,10 @@
     }
   },
   "sequence_length": 10,
-  "device": "cuda"
+  "device": "cuda",
+  "epochs": 12,
+  "balance": "loss",
+  "pos_weight": 69.01686746987951,
+  "train_windows": 29057,
+  "train_attack_windows": 415
 }
