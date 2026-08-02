@@ -6,6 +6,7 @@ either read from the APK or recorded during a real contained detonation on
 
 | | |
 |---|---|
+| **Catalogue entry** | **APK 256** — see [P3_APK_CATALOGUE.md](P3_APK_CATALOGUE.md) |
 | **Sample ID** | `477b37aa15058e1ac8167de3260a2400` |
 | **Family** | Cerberus |
 | **Category** | Banking trojan |

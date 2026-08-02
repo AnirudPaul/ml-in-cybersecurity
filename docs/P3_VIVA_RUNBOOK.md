@@ -4,7 +4,7 @@
 using **one APK, start to finish**. Commands in order, what each one proves, and
 what the output should look like.
 
-The sample is **Cerberus `477b37aa`** — a banking trojan that poses as a radio
+The sample is **APK 256 — Cerberus `477b37aa`** — a banking trojan that poses as a radio
 app (`com.radiofun.app`). Every number below came from an actual contained run,
 not from an expectation.
 
@@ -305,4 +305,5 @@ walk through.
 - [P3_LIVE_DEMO.md](P3_LIVE_DEMO.md) — the fuller runbook, all samples and options
 - [P3_SAMPLE_CERBERUS.md](P3_SAMPLE_CERBERUS.md) — deep dive on this sample
 - [P3_MALWARE_SHIVOM.md](P3_MALWARE_SHIVOM.md) — the practical write-up
-- `artifacts/reports/p3_sample_catalogue.xlsx` — all 648 samples
+- [P3_APK_CATALOGUE.md](P3_APK_CATALOGUE.md) — all 648 APKs numbered, with what each one does
+- `artifacts/reports/p3_sample_catalogue.xlsx` — the same as a spreadsheet

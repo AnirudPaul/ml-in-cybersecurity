@@ -14,6 +14,7 @@ title: Documentation Index
 | **[P4_INSIDER_ANIRUD.md](P4_INSIDER_ANIRUD.md)** | Insider threat · CERT r4.2 · Logistic Regression |
 | **[P3_LIVE_DEMO.md](P3_LIVE_DEMO.md)** | **Runbook for demoing P3a + P3b live** · sandbox, Frida, Wireshark, JADX · every command in order |
 | **[P3_VIVA_RUNBOOK.md](P3_VIVA_RUNBOOK.md)** | **One-sample follow-along flow chart** · the full P3a/P3b demo on a single APK in ~6 min |
+| **[P3_APK_CATALOGUE.md](P3_APK_CATALOGUE.md)** | **All 648 APKs, numbered APK 1–648** · family, type, and measured capabilities per sample |
 | **[P3_SAMPLE_CERBERUS.md](P3_SAMPLE_CERBERUS.md)** | Deep dive on the detonated sample · manifest, C2, full 60-second event timeline |
 | **[SANDBOX_METHODOLOGY.md](SANDBOX_METHODOLOGY.md)** | Dynamic analysis: what is observed vs statically recovered, and why |
 | **[MEMORY_AND_RUNNING.md](MEMORY_AND_RUNNING.md)** | How to run everything on 15 GB of RAM without the machine dying — and why it used to |
