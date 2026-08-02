@@ -1,0 +1,56 @@
+{
+  "note": "nu selected on the small labelled tune slice, never on the test set. Test columns are reported for transparency only.",
+  "grid": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "results": {
+    "0.01": {
+      "tune_f1": 0.818489289740699,
+      "tune_roc_auc": 0.9636440000000001,
+      "test_f1": 0.8385537103216313,
+      "test_roc_auc": 0.9633361487402524,
+      "support_vectors": 60
+    },
+    "0.05": {
+      "tune_f1": 0.7307692307692307,
+      "tune_roc_auc": 0.95234,
+      "test_f1": 0.7481313703284258,
+      "test_roc_auc": 0.9550699016279649,
+      "support_vectors": 240
+    },
+    "0.1": {
+      "tune_f1": 0.8977035490605428,
+      "tune_roc_auc": 0.972652,
+      "test_f1": 0.9145332808192201,
+      "test_roc_auc": 0.9743708717909785,
+      "support_vectors": 469
+    },
+    "0.2": {
+      "tune_f1": 0.9717073170731707,
+      "tune_roc_auc": 0.9822559999999999,
+      "test_f1": 0.9845246868091379,
+      "test_roc_auc": 0.9838938162275898,
+      "support_vectors": 932
+    },
+    "0.3": {
+      "tune_f1": 0.9727095516569201,
+      "tune_roc_auc": 0.98378,
+      "test_f1": 0.986669118323067,
+      "test_roc_auc": 0.9852015569245454,
+      "support_vectors": 1393
+    },
+    "0.5": {
+      "tune_f1": 0.9457831325301205,
+      "tune_roc_auc": 0.982176,
+      "test_f1": 0.962509419743783,
+      "test_roc_auc": 0.9836207036800035,
+      "support_vectors": 2317
+    }
+  },
+  "selected_nu": 0.3
+}

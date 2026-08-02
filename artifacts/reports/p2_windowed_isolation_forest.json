@@ -1,54 +1,57 @@
 {
   "model": "p2_windowed_isolation_forest",
-  "accuracy": 0.9732573432704954,
-  "precision": 0.9734721289456011,
-  "recall": 0.9853840924541128,
-  "f1": 0.9793918918918919,
-  "support": 9124,
+  "accuracy": 0.9778434268833087,
+  "precision": 0.9779573842762674,
+  "recall": 0.9888558692421991,
+  "f1": 0.9833764314739564,
+  "support": 8124,
   "confusion_matrix": [
     [
-      3082,
-      158
+      2620,
+      120
     ],
     [
-      86,
-      5798
+      60,
+      5324
     ]
   ],
   "labels": [
     "benign",
     "exfiltration"
   ],
-  "false_positive_rate": 0.04876543209876543,
-  "false_negative_rate": 0.014615907545887152,
-  "roc_auc": 0.9860597057515255,
+  "false_positive_rate": 0.043795620437956206,
+  "false_negative_rate": 0.011144130757800892,
+  "roc_auc": 0.9846113043784775,
   "classification_report": {
     "benign": {
-      "precision": 0.9728535353535354,
-      "recall": 0.9512345679012346,
-      "f1-score": 0.9619225967540574,
-      "support": 3240.0
+      "precision": 0.9776119402985075,
+      "recall": 0.9562043795620438,
+      "f1-score": 0.966789667896679,
+      "support": 2740.0
     },
     "exfiltration": {
-      "precision": 0.9734721289456011,
-      "recall": 0.9853840924541128,
-      "f1-score": 0.9793918918918919,
-      "support": 5884.0
+      "precision": 0.9779573842762674,
+      "recall": 0.9888558692421991,
+      "f1-score": 0.9833764314739564,
+      "support": 5384.0
     },
-    "accuracy": 0.9732573432704954,
+    "accuracy": 0.9778434268833087,
     "macro avg": {
-      "precision": 0.9731628321495682,
-      "recall": 0.9683093301776737,
-      "f1-score": 0.9706572443229746,
-      "support": 9124.0
+      "precision": 0.9777846622873875,
+      "recall": 0.9725301244021215,
+      "f1-score": 0.9750830496853177,
+      "support": 8124.0
     },
     "weighted avg": {
-      "precision": 0.9732524617778794,
-      "recall": 0.9732573432704954,
-      "f1-score": 0.9731884157578954,
-      "support": 9124.0
+      "precision": 0.9778408755983917,
+      "recall": 0.9778434268833087,
+      "f1-score": 0.9777821759099805,
+      "support": 8124.0
     }
   },
-  "threshold": 0.5410500188273457,
-  "target_fpr": 0.05
+  "threshold": 0.5336338316833269,
+  "target_fpr": 0.05,
+  "n_estimators": 300,
+  "max_samples": 512,
+  "train_benign": 4628
 }

@@ -1,0 +1,19 @@
+{
+  "windowed": {
+    "without_brief_features": {
+      "n_features": 40,
+      "f1": 0.9865734780209674,
+      "roc_auc": 0.987355648257611
+    },
+    "with_brief_features": {
+      "n_features": 43,
+      "f1": 0.9807727860972454,
+      "roc_auc": 0.9862676380950315
+    },
+    "features_tested": [
+      "domain_diversity",
+      "domains_unique",
+      "queries_per_domain"
+    ]
+  }
+}

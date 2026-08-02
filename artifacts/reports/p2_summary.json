@@ -2,601 +2,1269 @@
   "practical": "P2 - Anomaly Identification (DNS exfiltration)",
   "dataset": "CIC-Bell-DNS-EXF-2021",
   "owner": "Liza",
-  "views": {
-    "windowed": {
-      "isolation_forest": {
-        "model": "p2_windowed_isolation_forest",
-        "accuracy": 0.9732573432704954,
-        "precision": 0.9734721289456011,
-        "recall": 0.9853840924541128,
-        "f1": 0.9793918918918919,
-        "support": 9124,
-        "confusion_matrix": [
-          [
-            3082,
-            158
-          ],
-          [
-            86,
-            5798
-          ]
-        ],
-        "labels": [
-          "benign",
-          "exfiltration"
-        ],
-        "false_positive_rate": 0.04876543209876543,
-        "false_negative_rate": 0.014615907545887152,
-        "roc_auc": 0.9860597057515255,
-        "classification_report": {
-          "benign": {
-            "precision": 0.9728535353535354,
-            "recall": 0.9512345679012346,
-            "f1-score": 0.9619225967540574,
-            "support": 3240.0
-          },
-          "exfiltration": {
-            "precision": 0.9734721289456011,
-            "recall": 0.9853840924541128,
-            "f1-score": 0.9793918918918919,
-            "support": 5884.0
-          },
-          "accuracy": 0.9732573432704954,
-          "macro avg": {
-            "precision": 0.9731628321495682,
-            "recall": 0.9683093301776737,
-            "f1-score": 0.9706572443229746,
-            "support": 9124.0
-          },
-          "weighted avg": {
-            "precision": 0.9732524617778794,
-            "recall": 0.9732573432704954,
-            "f1-score": 0.9731884157578954,
-            "support": 9124.0
-          }
-        },
-        "threshold": 0.5410500188273457,
-        "target_fpr": 0.05
-      },
-      "one_class_svm": {
-        "model": "p2_windowed_one_class_svm",
-        "accuracy": 0.7316966242875932,
-        "precision": 0.9547379565907887,
-        "recall": 0.613018354860639,
-        "f1": 0.7466363071827778,
-        "support": 9124,
-        "confusion_matrix": [
-          [
-            3069,
-            171
-          ],
-          [
-            2277,
-            3607
-          ]
-        ],
-        "labels": [
-          "benign",
-          "exfiltration"
-        ],
-        "false_positive_rate": 0.05277777777777778,
-        "false_negative_rate": 0.38698164513936095,
-        "roc_auc": 0.9546828708949148,
-        "classification_report": {
-          "benign": {
-            "precision": 0.5740740740740741,
-            "recall": 0.9472222222222222,
-            "f1-score": 0.7148846960167715,
-            "support": 3240.0
-          },
-          "exfiltration": {
-            "precision": 0.9547379565907887,
-            "recall": 0.613018354860639,
-            "f1-score": 0.7466363071827778,
-            "support": 5884.0
-          },
-          "accuracy": 0.7316966242875932,
-          "macro avg": {
-            "precision": 0.7644060153324315,
-            "recall": 0.7801202885414307,
-            "f1-score": 0.7307605015997747,
-            "support": 9124.0
-          },
-          "weighted avg": {
-            "precision": 0.819561391558549,
-            "recall": 0.7316966242875932,
-            "f1-score": 0.7353610748090537,
-            "support": 9124.0
-          }
-        },
-        "threshold": -46.689470911905595,
-        "target_fpr": 0.05
-      },
-      "breakdown": [
-        {
-          "scenario": "heavy",
-          "exfil_type": "audio",
-          "detection_rate": 0.9860335195530726,
-          "samples": 716
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "compressed",
-          "detection_rate": 0.9832167832167832,
-          "samples": 715
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "exe",
-          "detection_rate": 0.9913294797687862,
-          "samples": 692
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "image",
-          "detection_rate": 0.9793672627235214,
-          "samples": 727
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "text",
-          "detection_rate": 0.980309423347398,
-          "samples": 1422
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "video",
-          "detection_rate": 0.9855263157894737,
-          "samples": 760
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "audio",
-          "detection_rate": 1.0,
-          "samples": 352
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "compressed",
-          "detection_rate": 0.9853658536585366,
-          "samples": 205
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "exe",
-          "detection_rate": 0.9922480620155039,
-          "samples": 129
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "image",
-          "detection_rate": 1.0,
-          "samples": 10
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "text",
-          "detection_rate": 1.0,
-          "samples": 69
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "video",
-          "detection_rate": 1.0,
-          "samples": 87
-        }
-      ],
-      "best_model": "isolation_forest"
+  "approach": "one-class: trained on benign traffic only, no attack labels",
+  "comparison": [
+    {
+      "view": "windowed",
+      "algorithm": "isolation_forest",
+      "f1": 0.9833764314739564,
+      "accuracy": 0.9778434268833087,
+      "precision": 0.9779573842762674,
+      "recall": 0.9888558692421991,
+      "roc_auc": 0.9846113043784775,
+      "TN": 2620,
+      "FP": 120,
+      "FN": 60,
+      "TP": 5324
     },
-    "stateless": {
-      "isolation_forest": {
-        "model": "p2_stateless_isolation_forest",
-        "accuracy": 0.50665,
-        "precision": 0.558693733451015,
-        "recall": 0.0633,
-        "f1": 0.11371597952034491,
-        "support": 80000,
-        "confusion_matrix": [
-          [
-            38000,
-            2000
-          ],
-          [
-            37468,
-            2532
-          ]
-        ],
-        "labels": [
-          "benign",
-          "exfiltration"
-        ],
-        "false_positive_rate": 0.05,
-        "false_negative_rate": 0.9367,
-        "roc_auc": 0.533077616875,
-        "classification_report": {
-          "benign": {
-            "precision": 0.5035246727089627,
-            "recall": 0.95,
-            "f1-score": 0.6581910139605778,
-            "support": 40000.0
-          },
-          "exfiltration": {
-            "precision": 0.558693733451015,
-            "recall": 0.0633,
-            "f1-score": 0.11371597952034491,
-            "support": 40000.0
-          },
-          "accuracy": 0.50665,
-          "macro avg": {
-            "precision": 0.5311092030799889,
-            "recall": 0.5066499999999999,
-            "f1-score": 0.38595349674046137,
-            "support": 80000.0
-          },
-          "weighted avg": {
-            "precision": 0.531109203079989,
-            "recall": 0.50665,
-            "f1-score": 0.3859534967404613,
-            "support": 80000.0
-          }
-        },
-        "threshold": 0.5681313000365867,
-        "target_fpr": 0.05
-      },
-      "one_class_svm": {
-        "model": "p2_stateless_one_class_svm",
-        "accuracy": 0.5079125,
-        "precision": 0.5701929474384564,
-        "recall": 0.064275,
-        "f1": 0.11552719674672537,
-        "support": 80000,
-        "confusion_matrix": [
-          [
-            38062,
-            1938
-          ],
-          [
-            37429,
-            2571
-          ]
-        ],
-        "labels": [
-          "benign",
-          "exfiltration"
-        ],
-        "false_positive_rate": 0.04845,
-        "false_negative_rate": 0.935725,
-        "roc_auc": 0.7735910349999999,
-        "classification_report": {
-          "benign": {
-            "precision": 0.504192552754633,
-            "recall": 0.95155,
-            "f1-score": 0.6591336121429375,
-            "support": 40000.0
-          },
-          "exfiltration": {
-            "precision": 0.5701929474384564,
-            "recall": 0.064275,
-            "f1-score": 0.11552719674672537,
-            "support": 40000.0
-          },
-          "accuracy": 0.5079125,
-          "macro avg": {
-            "precision": 0.5371927500965448,
-            "recall": 0.5079125,
-            "f1-score": 0.38733040444483147,
-            "support": 80000.0
-          },
-          "weighted avg": {
-            "precision": 0.5371927500965447,
-            "recall": 0.5079125,
-            "f1-score": 0.38733040444483147,
-            "support": 80000.0
-          }
-        },
-        "threshold": -184.23264606202923,
-        "target_fpr": 0.05
-      },
-      "breakdown": [
-        {
-          "scenario": "heavy",
-          "exfil_type": "audio",
-          "detection_rate": 0.05969217970049917,
-          "samples": 4808
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "compressed",
-          "detection_rate": 0.06174358974358975,
-          "samples": 4875
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "exe",
-          "detection_rate": 0.06909090909090909,
-          "samples": 4675
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "image",
-          "detection_rate": 0.0635686984510159,
-          "samples": 4971
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "text",
-          "detection_rate": 0.06650782140267275,
-          "samples": 9653
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "video",
-          "detection_rate": 0.06470137825421134,
-          "samples": 5224
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "audio",
-          "detection_rate": 0.05964467005076142,
-          "samples": 2364
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "compressed",
-          "detection_rate": 0.0772005772005772,
-          "samples": 1386
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "exe",
-          "detection_rate": 0.05686695278969957,
-          "samples": 932
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "image",
-          "detection_rate": 0.09230769230769231,
-          "samples": 65
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "text",
-          "detection_rate": 0.0611353711790393,
-          "samples": 458
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "video",
-          "detection_rate": 0.04923599320882852,
-          "samples": 589
-        }
-      ],
-      "best_model": "one_class_svm"
+    {
+      "view": "windowed",
+      "algorithm": "one_class_svm",
+      "f1": 0.986669118323067,
+      "accuracy": 0.9821516494337764,
+      "precision": 0.9768796650282178,
+      "recall": 0.9966567607726597,
+      "roc_auc": 0.9852015569245454,
+      "TN": 2613,
+      "FP": 127,
+      "FN": 18,
+      "TP": 5366
     },
-    "stateful": {
-      "isolation_forest": {
-        "model": "p2_stateful_isolation_forest",
-        "accuracy": 0.504075,
-        "precision": 0.5372827081427265,
-        "recall": 0.058725,
-        "f1": 0.10587758045614351,
-        "support": 80000,
-        "confusion_matrix": [
-          [
-            37977,
-            2023
-          ],
-          [
-            37651,
-            2349
-          ]
+    {
+      "view": "stateless",
+      "algorithm": "isolation_forest",
+      "f1": 0.11576962786730709,
+      "accuracy": 0.50755,
+      "precision": 0.5663153271848924,
+      "recall": 0.064475,
+      "roc_auc": 0.5346489390625,
+      "TN": 38025,
+      "FP": 1975,
+      "FN": 37421,
+      "TP": 2579
+    },
+    {
+      "view": "stateless",
+      "algorithm": "one_class_svm",
+      "f1": 0.11817323684092237,
+      "accuracy": 0.50955,
+      "precision": 0.585002225189141,
+      "recall": 0.065725,
+      "roc_auc": 0.7753770865625002,
+      "TN": 38135,
+      "FP": 1865,
+      "FN": 37371,
+      "TP": 2629
+    },
+    {
+      "view": "stateful",
+      "algorithm": "isolation_forest",
+      "f1": 0.11693259232699893,
+      "accuracy": 0.507425,
+      "precision": 0.5642301038062284,
+      "recall": 0.065225,
+      "roc_auc": 0.6192001096875,
+      "TN": 37985,
+      "FP": 2015,
+      "FN": 37391,
+      "TP": 2609
+    },
+    {
+      "view": "stateful",
+      "algorithm": "one_class_svm",
+      "f1": 0.15798489107519326,
+      "accuracy": 0.520725,
+      "precision": 0.6497471098265896,
+      "recall": 0.089925,
+      "roc_auc": 0.45129244406249996,
+      "TN": 38061,
+      "FP": 1939,
+      "FN": 36403,
+      "TP": 3597
+    }
+  ],
+  "best": "windowed_one_class_svm",
+  "detectors": {
+    "windowed_isolation_forest": {
+      "model": "p2_windowed_isolation_forest_eval",
+      "accuracy": 0.9778434268833087,
+      "precision": 0.9779573842762674,
+      "recall": 0.9888558692421991,
+      "f1": 0.9833764314739564,
+      "support": 8124,
+      "confusion_matrix": [
+        [
+          2620,
+          120
         ],
-        "labels": [
-          "benign",
-          "exfiltration"
-        ],
-        "false_positive_rate": 0.050575,
-        "false_negative_rate": 0.941275,
-        "roc_auc": 0.5586593178125,
-        "classification_report": {
-          "benign": {
-            "precision": 0.5021552864018617,
-            "recall": 0.949425,
-            "f1-score": 0.6568824160238005,
-            "support": 40000.0
-          },
-          "exfiltration": {
-            "precision": 0.5372827081427265,
-            "recall": 0.058725,
-            "f1-score": 0.10587758045614351,
-            "support": 40000.0
-          },
-          "accuracy": 0.504075,
-          "macro avg": {
-            "precision": 0.5197189972722941,
-            "recall": 0.5040749999999999,
-            "f1-score": 0.381379998239972,
-            "support": 80000.0
-          },
-          "weighted avg": {
-            "precision": 0.5197189972722941,
-            "recall": 0.504075,
-            "f1-score": 0.381379998239972,
-            "support": 80000.0
-          }
+        [
+          60,
+          5324
+        ]
+      ],
+      "labels": [
+        "benign",
+        "exfiltration"
+      ],
+      "false_positive_rate": 0.043795620437956206,
+      "false_negative_rate": 0.011144130757800892,
+      "roc_auc": 0.9846113043784775,
+      "classification_report": {
+        "benign": {
+          "precision": 0.9776119402985075,
+          "recall": 0.9562043795620438,
+          "f1-score": 0.966789667896679,
+          "support": 2740.0
         },
-        "threshold": 0.6119588173290731,
-        "target_fpr": 0.05
+        "exfiltration": {
+          "precision": 0.9779573842762674,
+          "recall": 0.9888558692421991,
+          "f1-score": 0.9833764314739564,
+          "support": 5384.0
+        },
+        "accuracy": 0.9778434268833087,
+        "macro avg": {
+          "precision": 0.9777846622873875,
+          "recall": 0.9725301244021215,
+          "f1-score": 0.9750830496853177,
+          "support": 8124.0
+        },
+        "weighted avg": {
+          "precision": 0.9778408755983917,
+          "recall": 0.9778434268833087,
+          "f1-score": 0.9777821759099805,
+          "support": 8124.0
+        }
       },
-      "one_class_svm": {
-        "model": "p2_stateful_one_class_svm",
-        "accuracy": 0.50805,
-        "precision": 0.5778153697438376,
-        "recall": 0.059775,
-        "f1": 0.10834201821559654,
-        "support": 80000,
-        "confusion_matrix": [
-          [
-            38253,
-            1747
-          ],
-          [
-            37609,
-            2391
-          ]
-        ],
-        "labels": [
-          "benign",
-          "exfiltration"
-        ],
-        "false_positive_rate": 0.043675,
-        "false_negative_rate": 0.940225,
-        "roc_auc": 0.3653415434375,
-        "classification_report": {
-          "benign": {
-            "precision": 0.5042445493132266,
-            "recall": 0.956325,
-            "f1-score": 0.6603200359047833,
-            "support": 40000.0
-          },
-          "exfiltration": {
-            "precision": 0.5778153697438376,
-            "recall": 0.059775,
-            "f1-score": 0.10834201821559654,
-            "support": 40000.0
-          },
-          "accuracy": 0.50805,
-          "macro avg": {
-            "precision": 0.5410299595285322,
-            "recall": 0.50805,
-            "f1-score": 0.3843310270601899,
-            "support": 80000.0
-          },
-          "weighted avg": {
-            "precision": 0.5410299595285322,
-            "recall": 0.50805,
-            "f1-score": 0.3843310270601899,
-            "support": 80000.0
-          }
-        },
-        "threshold": -216.30021100108286,
-        "target_fpr": 0.05
-      },
-      "breakdown": [
+      "average_precision": 0.9870817898702321,
+      "budget_sweep": [
         {
-          "scenario": "heavy",
-          "exfil_type": "audio",
-          "detection_rate": 0.05132743362831858,
-          "samples": 5085
+          "alert_budget_fpr": 0.01,
+          "threshold": 0.5918810633090302,
+          "alerts": 2236,
+          "true_positives": 2215,
+          "false_positives": 21,
+          "false_negatives": 3169,
+          "true_negatives": 2719,
+          "actual_fpr": 0.00766,
+          "precision": 0.9906,
+          "recall": 0.4114,
+          "f1": 0.5814
         },
         {
-          "scenario": "heavy",
-          "exfil_type": "compressed",
-          "detection_rate": 0.054625199362041466,
-          "samples": 5016
+          "alert_budget_fpr": 0.02,
+          "threshold": 0.5711165770488987,
+          "alerts": 3464,
+          "true_positives": 3409,
+          "false_positives": 55,
+          "false_negatives": 1975,
+          "true_negatives": 2685,
+          "actual_fpr": 0.02007,
+          "precision": 0.9841,
+          "recall": 0.6332,
+          "f1": 0.7706
         },
         {
-          "scenario": "heavy",
-          "exfil_type": "exe",
-          "detection_rate": 0.05065590312815338,
-          "samples": 4955
+          "alert_budget_fpr": 0.05,
+          "threshold": 0.5336338316833269,
+          "alerts": 5444,
+          "true_positives": 5324,
+          "false_positives": 120,
+          "false_negatives": 60,
+          "true_negatives": 2620,
+          "actual_fpr": 0.0438,
+          "precision": 0.978,
+          "recall": 0.9889,
+          "f1": 0.9834
         },
         {
-          "scenario": "heavy",
-          "exfil_type": "image",
-          "detection_rate": 0.04149219642177389,
-          "samples": 5254
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "text",
-          "detection_rate": 0.08189372403236388,
-          "samples": 9146
-        },
-        {
-          "scenario": "heavy",
-          "exfil_type": "video",
-          "detection_rate": 0.04345318208036916,
-          "samples": 5201
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "audio",
-          "detection_rate": 0.1146089522872602,
-          "samples": 2033
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "compressed",
-          "detection_rate": 0.05604075691411936,
-          "samples": 1374
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "exe",
-          "detection_rate": 0.060571428571428575,
-          "samples": 875
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "image",
-          "detection_rate": 0.041666666666666664,
-          "samples": 72
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "text",
-          "detection_rate": 0.05868544600938967,
-          "samples": 426
-        },
-        {
-          "scenario": "light",
-          "exfil_type": "video",
-          "detection_rate": 0.037300177619893425,
-          "samples": 563
+          "alert_budget_fpr": 0.1,
+          "threshold": 0.4948001386135584,
+          "alerts": 5648,
+          "true_positives": 5384,
+          "false_positives": 264,
+          "false_negatives": 0,
+          "true_negatives": 2476,
+          "actual_fpr": 0.09635,
+          "precision": 0.9533,
+          "recall": 1.0,
+          "f1": 0.9761
         }
       ],
-      "best_model": "one_class_svm"
+      "payload_breakdown": [
+        {
+          "scenario": "heavy",
+          "exfil_type": "audio",
+          "detection_rate": 0.9876923076923076,
+          "samples": 650
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "compressed",
+          "detection_rate": 0.9908675799086758,
+          "samples": 657
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "exe",
+          "detection_rate": 0.9968,
+          "samples": 625
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "image",
+          "detection_rate": 0.9894419306184012,
+          "samples": 663
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "text",
+          "detection_rate": 0.9808868501529052,
+          "samples": 1308
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "video",
+          "detection_rate": 0.9856733524355301,
+          "samples": 698
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "audio",
+          "detection_rate": 1.0,
+          "samples": 329
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "compressed",
+          "detection_rate": 0.9945945945945946,
+          "samples": 185
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "exe",
+          "detection_rate": 0.9915254237288136,
+          "samples": 118
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "image",
+          "detection_rate": 1.0,
+          "samples": 9
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "text",
+          "detection_rate": 1.0,
+          "samples": 64
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "video",
+          "detection_rate": 1.0,
+          "samples": 78
+        }
+      ]
+    },
+    "windowed_one_class_svm": {
+      "model": "p2_windowed_one_class_svm_eval",
+      "accuracy": 0.9821516494337764,
+      "precision": 0.9768796650282178,
+      "recall": 0.9966567607726597,
+      "f1": 0.986669118323067,
+      "support": 8124,
+      "confusion_matrix": [
+        [
+          2613,
+          127
+        ],
+        [
+          18,
+          5366
+        ]
+      ],
+      "labels": [
+        "benign",
+        "exfiltration"
+      ],
+      "false_positive_rate": 0.04635036496350365,
+      "false_negative_rate": 0.0033432392273402673,
+      "roc_auc": 0.9852015569245454,
+      "classification_report": {
+        "benign": {
+          "precision": 0.9931584948688712,
+          "recall": 0.9536496350364964,
+          "f1-score": 0.9730031651461553,
+          "support": 2740.0
+        },
+        "exfiltration": {
+          "precision": 0.9768796650282178,
+          "recall": 0.9966567607726597,
+          "f1-score": 0.986669118323067,
+          "support": 5384.0
+        },
+        "accuracy": 0.9821516494337764,
+        "macro avg": {
+          "precision": 0.9850190799485445,
+          "recall": 0.975153197904578,
+          "f1-score": 0.9798361417346111,
+          "support": 8124.0
+        },
+        "weighted avg": {
+          "precision": 0.9823700630788567,
+          "recall": 0.9821516494337764,
+          "f1-score": 0.9820599711412923,
+          "support": 8124.0
+        }
+      },
+      "average_precision": 0.987460776311969,
+      "budget_sweep": [
+        {
+          "alert_budget_fpr": 0.01,
+          "threshold": -266.70677867335223,
+          "alerts": 2701,
+          "true_positives": 2666,
+          "false_positives": 35,
+          "false_negatives": 2718,
+          "true_negatives": 2705,
+          "actual_fpr": 0.01277,
+          "precision": 0.987,
+          "recall": 0.4952,
+          "f1": 0.6595
+        },
+        {
+          "alert_budget_fpr": 0.02,
+          "threshold": -299.7301596934296,
+          "alerts": 3807,
+          "true_positives": 3748,
+          "false_positives": 59,
+          "false_negatives": 1636,
+          "true_negatives": 2681,
+          "actual_fpr": 0.02153,
+          "precision": 0.9845,
+          "recall": 0.6961,
+          "f1": 0.8156
+        },
+        {
+          "alert_budget_fpr": 0.05,
+          "threshold": -383.57378818480817,
+          "alerts": 5493,
+          "true_positives": 5366,
+          "false_positives": 127,
+          "false_negatives": 18,
+          "true_negatives": 2613,
+          "actual_fpr": 0.04635,
+          "precision": 0.9769,
+          "recall": 0.9967,
+          "f1": 0.9867
+        },
+        {
+          "alert_budget_fpr": 0.1,
+          "threshold": -434.27656911271765,
+          "alerts": 5654,
+          "true_positives": 5384,
+          "false_positives": 270,
+          "false_negatives": 0,
+          "true_negatives": 2470,
+          "actual_fpr": 0.09854,
+          "precision": 0.9522,
+          "recall": 1.0,
+          "f1": 0.9755
+        }
+      ],
+      "payload_breakdown": [
+        {
+          "scenario": "heavy",
+          "exfil_type": "audio",
+          "detection_rate": 0.9969230769230769,
+          "samples": 650
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "compressed",
+          "detection_rate": 1.0,
+          "samples": 657
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "exe",
+          "detection_rate": 0.9984,
+          "samples": 625
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "image",
+          "detection_rate": 0.9969834087481146,
+          "samples": 663
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "text",
+          "detection_rate": 0.9931192660550459,
+          "samples": 1308
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "video",
+          "detection_rate": 0.997134670487106,
+          "samples": 698
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "audio",
+          "detection_rate": 0.9969604863221885,
+          "samples": 329
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "compressed",
+          "detection_rate": 1.0,
+          "samples": 185
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "exe",
+          "detection_rate": 0.9915254237288136,
+          "samples": 118
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "image",
+          "detection_rate": 1.0,
+          "samples": 9
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "text",
+          "detection_rate": 1.0,
+          "samples": 64
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "video",
+          "detection_rate": 1.0,
+          "samples": 78
+        }
+      ]
+    },
+    "stateless_isolation_forest": {
+      "model": "p2_stateless_isolation_forest_eval",
+      "accuracy": 0.50755,
+      "precision": 0.5663153271848924,
+      "recall": 0.064475,
+      "f1": 0.11576962786730709,
+      "support": 80000,
+      "confusion_matrix": [
+        [
+          38025,
+          1975
+        ],
+        [
+          37421,
+          2579
+        ]
+      ],
+      "labels": [
+        "benign",
+        "exfiltration"
+      ],
+      "false_positive_rate": 0.049375,
+      "false_negative_rate": 0.935525,
+      "roc_auc": 0.5346489390625,
+      "classification_report": {
+        "benign": {
+          "precision": 0.504002862974843,
+          "recall": 0.950625,
+          "f1-score": 0.6587495452419313,
+          "support": 40000.0
+        },
+        "exfiltration": {
+          "precision": 0.5663153271848924,
+          "recall": 0.064475,
+          "f1-score": 0.11576962786730709,
+          "support": 40000.0
+        },
+        "accuracy": 0.50755,
+        "macro avg": {
+          "precision": 0.5351590950798677,
+          "recall": 0.5075500000000001,
+          "f1-score": 0.3872595865546192,
+          "support": 80000.0
+        },
+        "weighted avg": {
+          "precision": 0.5351590950798677,
+          "recall": 0.50755,
+          "f1-score": 0.3872595865546192,
+          "support": 80000.0
+        }
+      },
+      "average_precision": 0.5322052219457616,
+      "budget_sweep": [
+        {
+          "alert_budget_fpr": 0.01,
+          "threshold": 0.7249166704553505,
+          "alerts": 843,
+          "true_positives": 604,
+          "false_positives": 239,
+          "false_negatives": 39396,
+          "true_negatives": 39761,
+          "actual_fpr": 0.00598,
+          "precision": 0.7165,
+          "recall": 0.0151,
+          "f1": 0.0296
+        },
+        {
+          "alert_budget_fpr": 0.02,
+          "threshold": 0.6698808264117087,
+          "alerts": 2727,
+          "true_positives": 1938,
+          "false_positives": 789,
+          "false_negatives": 38062,
+          "true_negatives": 39211,
+          "actual_fpr": 0.01972,
+          "precision": 0.7107,
+          "recall": 0.0485,
+          "f1": 0.0907
+        },
+        {
+          "alert_budget_fpr": 0.05,
+          "threshold": 0.5681313000365867,
+          "alerts": 4554,
+          "true_positives": 2579,
+          "false_positives": 1975,
+          "false_negatives": 37421,
+          "true_negatives": 38025,
+          "actual_fpr": 0.04938,
+          "precision": 0.5663,
+          "recall": 0.0645,
+          "f1": 0.1158
+        },
+        {
+          "alert_budget_fpr": 0.1,
+          "threshold": 0.5246724175194837,
+          "alerts": 6891,
+          "true_positives": 2913,
+          "false_positives": 3978,
+          "false_negatives": 37087,
+          "true_negatives": 36022,
+          "actual_fpr": 0.09945,
+          "precision": 0.4227,
+          "recall": 0.0728,
+          "f1": 0.1242
+        }
+      ],
+      "payload_breakdown": [
+        {
+          "scenario": "heavy",
+          "exfil_type": "audio",
+          "detection_rate": 0.06748971193415639,
+          "samples": 4860
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "compressed",
+          "detection_rate": 0.06479393069509945,
+          "samples": 4877
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "exe",
+          "detection_rate": 0.06915570640644887,
+          "samples": 4714
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "image",
+          "detection_rate": 0.06691146470828234,
+          "samples": 4902
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "text",
+          "detection_rate": 0.06238933444432872,
+          "samples": 9601
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "video",
+          "detection_rate": 0.05750859763087505,
+          "samples": 5234
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "audio",
+          "detection_rate": 0.05909666525960321,
+          "samples": 2369
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "compressed",
+          "detection_rate": 0.07276657060518732,
+          "samples": 1388
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "exe",
+          "detection_rate": 0.06451612903225806,
+          "samples": 930
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "image",
+          "detection_rate": 0.13432835820895522,
+          "samples": 67
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "text",
+          "detection_rate": 0.06911447084233262,
+          "samples": 463
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "video",
+          "detection_rate": 0.06554621848739496,
+          "samples": 595
+        }
+      ]
+    },
+    "stateless_one_class_svm": {
+      "model": "p2_stateless_one_class_svm_eval",
+      "accuracy": 0.50955,
+      "precision": 0.585002225189141,
+      "recall": 0.065725,
+      "f1": 0.11817323684092237,
+      "support": 80000,
+      "confusion_matrix": [
+        [
+          38135,
+          1865
+        ],
+        [
+          37371,
+          2629
+        ]
+      ],
+      "labels": [
+        "benign",
+        "exfiltration"
+      ],
+      "false_positive_rate": 0.046625,
+      "false_negative_rate": 0.934275,
+      "roc_auc": 0.7753770865625002,
+      "classification_report": {
+        "benign": {
+          "precision": 0.5050592005933303,
+          "recall": 0.953375,
+          "f1-score": 0.6603120184232854,
+          "support": 40000.0
+        },
+        "exfiltration": {
+          "precision": 0.585002225189141,
+          "recall": 0.065725,
+          "f1-score": 0.11817323684092237,
+          "support": 40000.0
+        },
+        "accuracy": 0.50955,
+        "macro avg": {
+          "precision": 0.5450307128912357,
+          "recall": 0.50955,
+          "f1-score": 0.3892426276321039,
+          "support": 80000.0
+        },
+        "weighted avg": {
+          "precision": 0.5450307128912356,
+          "recall": 0.50955,
+          "f1-score": 0.3892426276321039,
+          "support": 80000.0
+        }
+      },
+      "average_precision": 0.6840641357009549,
+      "budget_sweep": [
+        {
+          "alert_budget_fpr": 0.01,
+          "threshold": -153.5661467684935,
+          "alerts": 1021,
+          "true_positives": 626,
+          "false_positives": 395,
+          "false_negatives": 39374,
+          "true_negatives": 39605,
+          "actual_fpr": 0.00988,
+          "precision": 0.6131,
+          "recall": 0.0157,
+          "f1": 0.0305
+        },
+        {
+          "alert_budget_fpr": 0.02,
+          "threshold": -177.15202963495614,
+          "alerts": 1695,
+          "true_positives": 892,
+          "false_positives": 803,
+          "false_negatives": 39108,
+          "true_negatives": 39197,
+          "actual_fpr": 0.02007,
+          "precision": 0.5263,
+          "recall": 0.0223,
+          "f1": 0.0428
+        },
+        {
+          "alert_budget_fpr": 0.05,
+          "threshold": -184.23264606202923,
+          "alerts": 4494,
+          "true_positives": 2629,
+          "false_positives": 1865,
+          "false_negatives": 37371,
+          "true_negatives": 38135,
+          "actual_fpr": 0.04662,
+          "precision": 0.585,
+          "recall": 0.0657,
+          "f1": 0.1182
+        },
+        {
+          "alert_budget_fpr": 0.1,
+          "threshold": -184.23268286074006,
+          "alerts": 11183,
+          "true_positives": 7337,
+          "false_positives": 3846,
+          "false_negatives": 32663,
+          "true_negatives": 36154,
+          "actual_fpr": 0.09615,
+          "precision": 0.6561,
+          "recall": 0.1834,
+          "f1": 0.2867
+        }
+      ],
+      "payload_breakdown": [
+        {
+          "scenario": "heavy",
+          "exfil_type": "audio",
+          "detection_rate": 0.06872427983539095,
+          "samples": 4860
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "compressed",
+          "detection_rate": 0.06643428337092475,
+          "samples": 4877
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "exe",
+          "detection_rate": 0.06979210861264319,
+          "samples": 4714
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "image",
+          "detection_rate": 0.06772745818033456,
+          "samples": 4902
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "text",
+          "detection_rate": 0.06405582751796687,
+          "samples": 9601
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "video",
+          "detection_rate": 0.05903706534199465,
+          "samples": 5234
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "audio",
+          "detection_rate": 0.0599409033347404,
+          "samples": 2369
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "compressed",
+          "detection_rate": 0.07492795389048991,
+          "samples": 1388
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "exe",
+          "detection_rate": 0.06451612903225806,
+          "samples": 930
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "image",
+          "detection_rate": 0.13432835820895522,
+          "samples": 67
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "text",
+          "detection_rate": 0.06911447084233262,
+          "samples": 463
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "video",
+          "detection_rate": 0.06554621848739496,
+          "samples": 595
+        }
+      ]
+    },
+    "stateful_isolation_forest": {
+      "model": "p2_stateful_isolation_forest_eval",
+      "accuracy": 0.507425,
+      "precision": 0.5642301038062284,
+      "recall": 0.065225,
+      "f1": 0.11693259232699893,
+      "support": 80000,
+      "confusion_matrix": [
+        [
+          37985,
+          2015
+        ],
+        [
+          37391,
+          2609
+        ]
+      ],
+      "labels": [
+        "benign",
+        "exfiltration"
+      ],
+      "false_positive_rate": 0.050375,
+      "false_negative_rate": 0.934775,
+      "roc_auc": 0.6192001096875,
+      "classification_report": {
+        "benign": {
+          "precision": 0.5039402462322224,
+          "recall": 0.949625,
+          "f1-score": 0.6584558313687422,
+          "support": 40000.0
+        },
+        "exfiltration": {
+          "precision": 0.5642301038062284,
+          "recall": 0.065225,
+          "f1-score": 0.11693259232699893,
+          "support": 40000.0
+        },
+        "accuracy": 0.507425,
+        "macro avg": {
+          "precision": 0.5340851750192255,
+          "recall": 0.507425,
+          "f1-score": 0.38769421184787056,
+          "support": 80000.0
+        },
+        "weighted avg": {
+          "precision": 0.5340851750192255,
+          "recall": 0.507425,
+          "f1-score": 0.38769421184787056,
+          "support": 80000.0
+        }
+      },
+      "average_precision": 0.5796888748442829,
+      "budget_sweep": [
+        {
+          "alert_budget_fpr": 0.01,
+          "threshold": 0.6578997413207182,
+          "alerts": 679,
+          "true_positives": 291,
+          "false_positives": 388,
+          "false_negatives": 39709,
+          "true_negatives": 39612,
+          "actual_fpr": 0.0097,
+          "precision": 0.4286,
+          "recall": 0.0073,
+          "f1": 0.0143
+        },
+        {
+          "alert_budget_fpr": 0.02,
+          "threshold": 0.6417239599933244,
+          "alerts": 1709,
+          "true_positives": 947,
+          "false_positives": 762,
+          "false_negatives": 39053,
+          "true_negatives": 39238,
+          "actual_fpr": 0.01905,
+          "precision": 0.5541,
+          "recall": 0.0237,
+          "f1": 0.0454
+        },
+        {
+          "alert_budget_fpr": 0.05,
+          "threshold": 0.5922698459574046,
+          "alerts": 4624,
+          "true_positives": 2609,
+          "false_positives": 2015,
+          "false_negatives": 37391,
+          "true_negatives": 37985,
+          "actual_fpr": 0.05038,
+          "precision": 0.5642,
+          "recall": 0.0652,
+          "f1": 0.1169
+        },
+        {
+          "alert_budget_fpr": 0.1,
+          "threshold": 0.5427180426360204,
+          "alerts": 9720,
+          "true_positives": 5787,
+          "false_positives": 3933,
+          "false_negatives": 34213,
+          "true_negatives": 36067,
+          "actual_fpr": 0.09832,
+          "precision": 0.5954,
+          "recall": 0.1447,
+          "f1": 0.2328
+        }
+      ],
+      "payload_breakdown": [
+        {
+          "scenario": "heavy",
+          "exfil_type": "audio",
+          "detection_rate": 0.05777601899485556,
+          "samples": 5054
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "compressed",
+          "detection_rate": 0.06208824116590138,
+          "samples": 5009
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "exe",
+          "detection_rate": 0.05821917808219178,
+          "samples": 4964
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "image",
+          "detection_rate": 0.05721345751758221,
+          "samples": 5261
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "text",
+          "detection_rate": 0.07135076252723312,
+          "samples": 9180
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "video",
+          "detection_rate": 0.05468900442903909,
+          "samples": 5193
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "audio",
+          "detection_rate": 0.10332836562344759,
+          "samples": 2013
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "compressed",
+          "detection_rate": 0.08478260869565217,
+          "samples": 1380
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "exe",
+          "detection_rate": 0.0871559633027523,
+          "samples": 872
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "image",
+          "detection_rate": 0.09411764705882353,
+          "samples": 85
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "text",
+          "detection_rate": 0.07971014492753623,
+          "samples": 414
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "video",
+          "detection_rate": 0.06086956521739131,
+          "samples": 575
+        }
+      ]
+    },
+    "stateful_one_class_svm": {
+      "model": "p2_stateful_one_class_svm_eval",
+      "accuracy": 0.520725,
+      "precision": 0.6497471098265896,
+      "recall": 0.089925,
+      "f1": 0.15798489107519326,
+      "support": 80000,
+      "confusion_matrix": [
+        [
+          38061,
+          1939
+        ],
+        [
+          36403,
+          3597
+        ]
+      ],
+      "labels": [
+        "benign",
+        "exfiltration"
+      ],
+      "false_positive_rate": 0.048475,
+      "false_negative_rate": 0.910075,
+      "roc_auc": 0.45129244406249996,
+      "classification_report": {
+        "benign": {
+          "precision": 0.5111328964331757,
+          "recall": 0.951525,
+          "f1-score": 0.6650300531171373,
+          "support": 40000.0
+        },
+        "exfiltration": {
+          "precision": 0.6497471098265896,
+          "recall": 0.089925,
+          "f1-score": 0.15798489107519326,
+          "support": 40000.0
+        },
+        "accuracy": 0.520725,
+        "macro avg": {
+          "precision": 0.5804400031298826,
+          "recall": 0.520725,
+          "f1-score": 0.4115074720961652,
+          "support": 80000.0
+        },
+        "weighted avg": {
+          "precision": 0.5804400031298826,
+          "recall": 0.520725,
+          "f1-score": 0.4115074720961653,
+          "support": 80000.0
+        }
+      },
+      "average_precision": 0.4947052777627394,
+      "budget_sweep": [
+        {
+          "alert_budget_fpr": 0.01,
+          "threshold": -36.740815378836146,
+          "alerts": 878,
+          "true_positives": 502,
+          "false_positives": 376,
+          "false_negatives": 39498,
+          "true_negatives": 39624,
+          "actual_fpr": 0.0094,
+          "precision": 0.5718,
+          "recall": 0.0126,
+          "f1": 0.0246
+        },
+        {
+          "alert_budget_fpr": 0.02,
+          "threshold": -36.795311655589586,
+          "alerts": 2678,
+          "true_positives": 1855,
+          "false_positives": 823,
+          "false_negatives": 38145,
+          "true_negatives": 39177,
+          "actual_fpr": 0.02057,
+          "precision": 0.6927,
+          "recall": 0.0464,
+          "f1": 0.0869
+        },
+        {
+          "alert_budget_fpr": 0.05,
+          "threshold": -38.00533092509245,
+          "alerts": 5536,
+          "true_positives": 3597,
+          "false_positives": 1939,
+          "false_negatives": 36403,
+          "true_negatives": 38061,
+          "actual_fpr": 0.04847,
+          "precision": 0.6497,
+          "recall": 0.0899,
+          "f1": 0.158
+        },
+        {
+          "alert_budget_fpr": 0.1,
+          "threshold": -39.30458486678763,
+          "alerts": 9563,
+          "true_positives": 5527,
+          "false_positives": 4036,
+          "false_negatives": 34473,
+          "true_negatives": 35964,
+          "actual_fpr": 0.1009,
+          "precision": 0.578,
+          "recall": 0.1382,
+          "f1": 0.223
+        }
+      ],
+      "payload_breakdown": [
+        {
+          "scenario": "heavy",
+          "exfil_type": "audio",
+          "detection_rate": 0.08646616541353383,
+          "samples": 5054
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "compressed",
+          "detection_rate": 0.08824116590137752,
+          "samples": 5009
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "exe",
+          "detection_rate": 0.0789685737308622,
+          "samples": 4964
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "image",
+          "detection_rate": 0.08268390039916365,
+          "samples": 5261
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "text",
+          "detection_rate": 0.10631808278867103,
+          "samples": 9180
+        },
+        {
+          "scenario": "heavy",
+          "exfil_type": "video",
+          "detection_rate": 0.0779896013864818,
+          "samples": 5193
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "audio",
+          "detection_rate": 0.12121212121212122,
+          "samples": 2013
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "compressed",
+          "detection_rate": 0.08188405797101449,
+          "samples": 1380
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "exe",
+          "detection_rate": 0.0871559633027523,
+          "samples": 872
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "image",
+          "detection_rate": 0.11764705882352941,
+          "samples": 85
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "text",
+          "detection_rate": 0.07971014492753623,
+          "samples": 414
+        },
+        {
+          "scenario": "light",
+          "exfil_type": "video",
+          "detection_rate": 0.059130434782608696,
+          "samples": 575
+        }
+      ]
     }
   },
   "brief_feature_ablation": {
     "windowed": {
       "without_brief_features": {
         "n_features": 40,
-        "f1": 0.9856266285618223,
-        "roc_auc": 0.9875554705793489
+        "f1": 0.9865734780209674,
+        "roc_auc": 0.987355648257611
       },
       "with_brief_features": {
         "n_features": 43,
-        "f1": 0.9793918918918919,
-        "roc_auc": 0.9860597057515255
+        "f1": 0.9807727860972454,
+        "roc_auc": 0.9862676380950315
       },
       "features_tested": [
         "domain_diversity",
         "domains_unique",
         "queries_per_domain"
       ]
+    }
+  },
+  "ocsvm_nu_sweep": {
+    "note": "nu selected on the small labelled tune slice, never on the test set. Test columns are reported for transparency only.",
+    "grid": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "results": {
+      "0.01": {
+        "tune_f1": 0.818489289740699,
+        "tune_roc_auc": 0.9636440000000001,
+        "test_f1": 0.8385537103216313,
+        "test_roc_auc": 0.9633361487402524,
+        "support_vectors": 60
+      },
+      "0.05": {
+        "tune_f1": 0.7307692307692307,
+        "tune_roc_auc": 0.95234,
+        "test_f1": 0.7481313703284258,
+        "test_roc_auc": 0.9550699016279649,
+        "support_vectors": 240
+      },
+      "0.1": {
+        "tune_f1": 0.8977035490605428,
+        "tune_roc_auc": 0.972652,
+        "test_f1": 0.9145332808192201,
+        "test_roc_auc": 0.9743708717909785,
+        "support_vectors": 469
+      },
+      "0.2": {
+        "tune_f1": 0.9717073170731707,
+        "tune_roc_auc": 0.9822559999999999,
+        "test_f1": 0.9845246868091379,
+        "test_roc_auc": 0.9838938162275898,
+        "support_vectors": 932
+      },
+      "0.3": {
+        "tune_f1": 0.9727095516569201,
+        "tune_roc_auc": 0.98378,
+        "test_f1": 0.986669118323067,
+        "test_roc_auc": 0.9852015569245454,
+        "support_vectors": 1393
+      },
+      "0.5": {
+        "tune_f1": 0.9457831325301205,
+        "tune_roc_auc": 0.982176,
+        "test_f1": 0.962509419743783,
+        "test_roc_auc": 0.9836207036800035,
+        "support_vectors": 2317
+      }
+    },
+    "selected_nu": 0.3
+  },
+  "supervised_ceiling": {
+    "windowed": {
+      "view": "windowed",
+      "roc_auc": 0.9861856957341824,
+      "rows": 15140,
+      "features": 43
+    },
+    "stateless": {
+      "view": "stateless",
+      "roc_auc": 0.8013273641320926,
+      "rows": 60000,
+      "features": 13
     },
     "stateful": {
-      "without_brief_features": {
-        "n_features": 8,
-        "f1": 0.14900545678577715,
-        "roc_auc": 0.649220098125
-      },
-      "with_brief_features": {
-        "n_features": 15,
-        "f1": 0.10587758045614351,
-        "roc_auc": 0.5586593178125
-      },
-      "features_tested": [
-        "n_distinct_domains",
-        "n_domains_resolved",
-        "n_unique_asn",
-        "n_unique_country",
-        "n_unique_ttl",
-        "ttl_mean",
-        "ttl_variance"
-      ]
+      "view": "stateful",
+      "roc_auc": 0.8647024528830629,
+      "rows": 60000,
+      "features": 15
     }
   }
 }

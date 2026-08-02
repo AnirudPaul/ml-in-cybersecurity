@@ -1,54 +1,59 @@
 {
   "model": "p2_windowed_one_class_svm",
-  "accuracy": 0.7316966242875932,
-  "precision": 0.9547379565907887,
-  "recall": 0.613018354860639,
-  "f1": 0.7466363071827778,
-  "support": 9124,
+  "accuracy": 0.9821516494337764,
+  "precision": 0.9768796650282178,
+  "recall": 0.9966567607726597,
+  "f1": 0.986669118323067,
+  "support": 8124,
   "confusion_matrix": [
     [
-      3069,
-      171
+      2613,
+      127
     ],
     [
-      2277,
-      3607
+      18,
+      5366
     ]
   ],
   "labels": [
     "benign",
     "exfiltration"
   ],
-  "false_positive_rate": 0.05277777777777778,
-  "false_negative_rate": 0.38698164513936095,
-  "roc_auc": 0.9546828708949148,
+  "false_positive_rate": 0.04635036496350365,
+  "false_negative_rate": 0.0033432392273402673,
+  "roc_auc": 0.9852015569245454,
   "classification_report": {
     "benign": {
-      "precision": 0.5740740740740741,
-      "recall": 0.9472222222222222,
-      "f1-score": 0.7148846960167715,
-      "support": 3240.0
+      "precision": 0.9931584948688712,
+      "recall": 0.9536496350364964,
+      "f1-score": 0.9730031651461553,
+      "support": 2740.0
     },
     "exfiltration": {
-      "precision": 0.9547379565907887,
-      "recall": 0.613018354860639,
-      "f1-score": 0.7466363071827778,
-      "support": 5884.0
+      "precision": 0.9768796650282178,
+      "recall": 0.9966567607726597,
+      "f1-score": 0.986669118323067,
+      "support": 5384.0
     },
-    "accuracy": 0.7316966242875932,
+    "accuracy": 0.9821516494337764,
     "macro avg": {
-      "precision": 0.7644060153324315,
-      "recall": 0.7801202885414307,
-      "f1-score": 0.7307605015997747,
-      "support": 9124.0
+      "precision": 0.9850190799485445,
+      "recall": 0.975153197904578,
+      "f1-score": 0.9798361417346111,
+      "support": 8124.0
     },
     "weighted avg": {
-      "precision": 0.819561391558549,
-      "recall": 0.7316966242875932,
-      "f1-score": 0.7353610748090537,
-      "support": 9124.0
+      "precision": 0.9823700630788567,
+      "recall": 0.9821516494337764,
+      "f1-score": 0.9820599711412923,
+      "support": 8124.0
     }
   },
-  "threshold": -46.689470911905595,
-  "target_fpr": 0.05
+  "threshold": -383.57378818480817,
+  "target_fpr": 0.05,
+  "nu": 0.3,
+  "gamma": "scale",
+  "train_benign": 4628,
+  "support_vectors": 1393,
+  "fit_seconds": 0.28
 }

@@ -1,54 +1,57 @@
 {
   "model": "p2_stateful_isolation_forest",
-  "accuracy": 0.504075,
-  "precision": 0.5372827081427265,
-  "recall": 0.058725,
-  "f1": 0.10587758045614351,
+  "accuracy": 0.507425,
+  "precision": 0.5642301038062284,
+  "recall": 0.065225,
+  "f1": 0.11693259232699893,
   "support": 80000,
   "confusion_matrix": [
     [
-      37977,
-      2023
+      37985,
+      2015
     ],
     [
-      37651,
-      2349
+      37391,
+      2609
     ]
   ],
   "labels": [
     "benign",
     "exfiltration"
   ],
-  "false_positive_rate": 0.050575,
-  "false_negative_rate": 0.941275,
-  "roc_auc": 0.5586593178125,
+  "false_positive_rate": 0.050375,
+  "false_negative_rate": 0.934775,
+  "roc_auc": 0.6192001096875,
   "classification_report": {
     "benign": {
-      "precision": 0.5021552864018617,
-      "recall": 0.949425,
-      "f1-score": 0.6568824160238005,
+      "precision": 0.5039402462322224,
+      "recall": 0.949625,
+      "f1-score": 0.6584558313687422,
       "support": 40000.0
     },
     "exfiltration": {
-      "precision": 0.5372827081427265,
-      "recall": 0.058725,
-      "f1-score": 0.10587758045614351,
+      "precision": 0.5642301038062284,
+      "recall": 0.065225,
+      "f1-score": 0.11693259232699893,
       "support": 40000.0
     },
-    "accuracy": 0.504075,
+    "accuracy": 0.507425,
     "macro avg": {
-      "precision": 0.5197189972722941,
-      "recall": 0.5040749999999999,
-      "f1-score": 0.381379998239972,
+      "precision": 0.5340851750192255,
+      "recall": 0.507425,
+      "f1-score": 0.38769421184787056,
       "support": 80000.0
     },
     "weighted avg": {
-      "precision": 0.5197189972722941,
-      "recall": 0.504075,
-      "f1-score": 0.381379998239972,
+      "precision": 0.5340851750192255,
+      "recall": 0.507425,
+      "f1-score": 0.38769421184787056,
       "support": 80000.0
     }
   },
-  "threshold": 0.6119588173290731,
-  "target_fpr": 0.05
+  "threshold": 0.5922698459574046,
+  "target_fpr": 0.05,
+  "n_estimators": 300,
+  "max_samples": 1024,
+  "train_benign": 40000
 }

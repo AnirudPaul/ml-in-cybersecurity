@@ -1,0 +1,46 @@
+{
+  "dataset": "CIC-Bell-DNS-EXF-2021",
+  "approach": "one-class / unsupervised - trained on benign traffic only, so no attack label is used during training and no class imbalance handling applies",
+  "alert_budget_fpr": 0.05,
+  "views": {
+    "windowed": {
+      "train_benign": 4628,
+      "calibrate_benign": 1388,
+      "tune_mixed": 1000,
+      "test_benign": 2740,
+      "test_exfil": 5384,
+      "features": 43,
+      "brief_features_present": [
+        "domain_diversity",
+        "domains_unique",
+        "queries_per_domain"
+      ]
+    },
+    "stateless": {
+      "train_benign": 40000,
+      "calibrate_benign": 126857,
+      "tune_mixed": 1000,
+      "test_benign": 40000,
+      "test_exfil": 40000,
+      "features": 13,
+      "brief_features_present": []
+    },
+    "stateful": {
+      "train_benign": 40000,
+      "calibrate_benign": 41634,
+      "tune_mixed": 1000,
+      "test_benign": 40000,
+      "test_exfil": 40000,
+      "features": 15,
+      "brief_features_present": [
+        "n_distinct_domains",
+        "n_domains_resolved",
+        "n_unique_asn",
+        "n_unique_country",
+        "n_unique_ttl",
+        "ttl_mean",
+        "ttl_variance"
+      ]
+    }
+  }
+}

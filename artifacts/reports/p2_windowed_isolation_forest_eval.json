@@ -1,0 +1,52 @@
+{
+  "model": "p2_windowed_isolation_forest_eval",
+  "accuracy": 0.9778434268833087,
+  "precision": 0.9779573842762674,
+  "recall": 0.9888558692421991,
+  "f1": 0.9833764314739564,
+  "support": 8124,
+  "confusion_matrix": [
+    [
+      2620,
+      120
+    ],
+    [
+      60,
+      5324
+    ]
+  ],
+  "labels": [
+    "benign",
+    "exfiltration"
+  ],
+  "false_positive_rate": 0.043795620437956206,
+  "false_negative_rate": 0.011144130757800892,
+  "roc_auc": 0.9846113043784775,
+  "classification_report": {
+    "benign": {
+      "precision": 0.9776119402985075,
+      "recall": 0.9562043795620438,
+      "f1-score": 0.966789667896679,
+      "support": 2740.0
+    },
+    "exfiltration": {
+      "precision": 0.9779573842762674,
+      "recall": 0.9888558692421991,
+      "f1-score": 0.9833764314739564,
+      "support": 5384.0
+    },
+    "accuracy": 0.9778434268833087,
+    "macro avg": {
+      "precision": 0.9777846622873875,
+      "recall": 0.9725301244021215,
+      "f1-score": 0.9750830496853177,
+      "support": 8124.0
+    },
+    "weighted avg": {
+      "precision": 0.9778408755983917,
+      "recall": 0.9778434268833087,
+      "f1-score": 0.9777821759099805,
+      "support": 8124.0
+    }
+  }
+}

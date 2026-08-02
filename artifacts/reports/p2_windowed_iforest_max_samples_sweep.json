@@ -1,0 +1,43 @@
+{
+  "note": "max_samples selected on the small labelled tune slice, never on the test set. Test columns reported for transparency only.",
+  "grid": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "results": {
+    "64": {
+      "tune_f1": 0.9727095516569201,
+      "tune_roc_auc": 0.985432,
+      "test_f1": 0.9845389287686361,
+      "test_roc_auc": 0.9869582488259346
+    },
+    "128": {
+      "tune_f1": 0.9727095516569201,
+      "tune_roc_auc": 0.985854,
+      "test_f1": 0.9849014914380408,
+      "test_roc_auc": 0.987308672085986
+    },
+    "256": {
+      "tune_f1": 0.9647749510763209,
+      "tune_roc_auc": 0.984938,
+      "test_f1": 0.9807727860972454,
+      "test_roc_auc": 0.9862676380950315
+    },
+    "512": {
+      "tune_f1": 0.974559686888454,
+      "tune_roc_auc": 0.9845039999999999,
+      "test_f1": 0.9833764314739564,
+      "test_roc_auc": 0.9846113043784775
+    },
+    "1024": {
+      "tune_f1": 0.942713567839196,
+      "tune_roc_auc": 0.9820599999999999,
+      "test_f1": 0.9586089586089586,
+      "test_roc_auc": 0.982023649418119
+    }
+  },
+  "selected_max_samples": 512
+}
