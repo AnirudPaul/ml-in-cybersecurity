@@ -12,7 +12,8 @@ title: Documentation Index
 | **[P2_ANOMALY_LIZA.md](P2_ANOMALY_LIZA.md)** | DNS exfiltration · CIC-Bell-DNS-EXF-2021 · Isolation Forest + One-Class SVM |
 | **[P3_MALWARE_SHIVOM.md](P3_MALWARE_SHIVOM.md)** | Android malware + **hybrid fusion** · RF + XGBoost |
 | **[P4_INSIDER_ANIRUD.md](P4_INSIDER_ANIRUD.md)** | Insider threat · CERT r4.2 · Logistic Regression |
-| **[SANDBOX_METHODOLOGY.md](SANDBOX_METHODOLOGY.md)** | Dynamic analysis: what was and wasn't done, and the full procedure to do it properly |
+| **[P3_LIVE_DEMO.md](P3_LIVE_DEMO.md)** | **Runbook for demoing P3a + P3b live** · sandbox, Frida, Wireshark, JADX · every command in order |
+| **[SANDBOX_METHODOLOGY.md](SANDBOX_METHODOLOGY.md)** | Dynamic analysis: what is observed vs statically recovered, and why |
 | **[MEMORY_AND_RUNNING.md](MEMORY_AND_RUNNING.md)** | How to run everything on 15 GB of RAM without the machine dying — and why it used to |
 | **[WHY_THESE_SCORES.md](WHY_THESE_SCORES.md)** | **Why P1 scores 100%, P3 scores 59%, and P4's 97% accuracy is worse than doing nothing.** Read before defending any number |
 
@@ -33,7 +34,7 @@ flowchart TD
     R --> P4["P4 · Insider Threat<br/><b>Anirud</b><br/>CERT r4.2"]
 
     P1 --> M1["RF F1 1.0000<br/>LSTM F1 0.9944"]
-    P2 --> M2["IF F1 0.9794<br/>OCSVM F1 0.7466"]
+    P2 --> M2["OCSVM F1 0.9867<br/>IF F1 0.9834"]
     P3 --> M3["Hybrid F1 0.7338 random<br/>0.4573 grouped"]
     P4 --> M4["96% of insiders caught<br/>AUC 0.990"]
 
@@ -99,9 +100,9 @@ Accuracy is reported everywhere but is deliberately never the headline: at P4's
 | P1 Random Forest | **1.0000** | 1.0000 | `[[129623, 0], [0, 1769]]` — perfect |
 | P1 LSTM | 0.9998 | 0.9944 | `[[12274, 2], [0, 178]]` |
 | P1 streaming (deployed) | 1.0000 | 0.9986 | `[[432073, 1], [15, 5882]]` |
-| P2 windowed Isolation Forest | 0.9733 | 0.9794 | `[[3082, 158], [86, 5798]]` |
-| P2 windowed One-Class SVM | 0.7317 | 0.7466 | `[[3069, 171], [2277, 3607]]` |
-| P2 stateless IF (fails) | 0.5067 | 0.1137 | `[[38000, 2000], [37468, 2532]]` |
+| P2 windowed One-Class SVM | 0.9822 | 0.9867 | `[[2613, 127], [18, 5366]]` |
+| P2 windowed Isolation Forest | 0.9778 | 0.9834 | `[[2620, 120], [60, 5324]]` |
+| P2 stateless IF (fails) | 0.5075 | 0.1158 | `[[38025, 1975], [37421, 2579]]` |
 | P3 hybrid RF (grouped CV) | 0.5897 | 0.4573 | 7×7 — see `p3_hybrid_random_forest_grouped_confusion.png` |
 | P4 Logistic Regression | 0.9724 | 0.1714 | `[[95720, 2713], [14, 282]]` |
 | P4 Random Forest | 0.9995 | 0.9121 | `[[98432, 1], [47, 249]]` |
@@ -123,6 +124,6 @@ class balance does.
 | Practical | Best model | Key metric | Honest caveat |
 |---|---|---|---|
 | P1 | Random Forest | F1 **1.0000**, 0 false positives | Attacks come from one source IP; identifier columns had to be dropped |
-| P2 | Isolation Forest (windowed) | F1 **0.9794**, 98–99% recall/payload | Per-query views genuinely fail (F1 ≈ 0.11) — reported, not hidden |
+| P2 | One-Class SVM (windowed) | F1 **0.9867**, 99%+ recall/payload | Per-query views genuinely fail (F1 ≈ 0.12) — reported, not hidden |
 | P3 | RF hybrid | F1 0.7338 random / **0.4573 grouped** | Quote the grouped number; no sandbox execution |
 | P4 | Logistic Regression | **24/25 insiders (96%)**, AUC 0.990 | 9.4% precision at 0.3% base rate — see threshold sweep |

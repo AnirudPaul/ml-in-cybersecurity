@@ -15,8 +15,8 @@ The rule this page follows: **always compare a score to what you get for free.**
 | Practical | Model accuracy | Predict-the-majority baseline | Verdict |
 |---|---|---|---|
 | P1 intrusion | **1.0000** | 0.9865 | real, but a very easy problem |
-| P2 anomaly (windowed) | **0.9733** | 0.5000 (balanced test set) | real and hard-won |
-| P2 anomaly (per-query) | 0.5067 | 0.5000 | **the data has no signal at this unit** |
+| P2 anomaly (windowed) | **0.9822** | 0.5000 (balanced test set) | real and hard-won |
+| P2 anomaly (per-query) | 0.5075 | 0.5000 | **the data has no signal at this unit** |
 | P3 malware (grouped CV) | **0.5897** | 0.3140 | genuinely difficult, honestly reported |
 | P4 insider | 0.9724 | **0.9970** | **worse than the baseline — read F1 instead** |
 
@@ -118,9 +118,9 @@ with full label access reaches only AUC 0.80 on the same features. A single DNS
 lookup is genuinely weak evidence — CDN, cloud-storage and telemetry hostnames are
 also long, random-looking and high-entropy.
 
-**Per 50-query window (0.9733).** Exfiltration is only visible in aggregate:
+**Per 50-query window (0.9822).** Exfiltration is only visible in aggregate:
 *sustained* runs of long, numeric-heavy subdomains at an elevated query rate, all
-pointed at a handful of domains. Windowing raised F1 from 0.11 to 0.9794.
+pointed at a handful of domains. Windowing raised F1 from 0.12 to 0.9867.
 
 That contrast **is** the experimental result, which is why the failing views are
 kept in the report rather than deleted.

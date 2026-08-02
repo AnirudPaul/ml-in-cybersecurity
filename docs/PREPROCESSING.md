@@ -26,9 +26,15 @@ problem where imbalance is structurally irrelevant (explained below).
 
 ## 2. The strategy: cost-sensitive learning, not resampling
 
-**Every model that needs it is trained with inverse-frequency class weights.
-No SMOTE, no random oversampling, no undersampling.** This was a deliberate
-choice, and it is worth being able to defend it:
+**Every deployed model that needs it is trained with inverse-frequency class
+weights rather than resampled data.** This was a deliberate choice, and in P1 it
+is no longer only an argument — `preprocess.py` implements SMOTE and
+undersampling too, and `train_rf.py` trains all four on the same split so the
+reasoning below can be checked against numbers (see
+`P1_INTRUSION_YASH.md` §5, and `artifacts/reports/p1_rf_imbalance_sweep*.json`).
+The measured outcome: SMOTE and class weighting are within 0.0002 F1 of each
+other, undersampling is the only strategy that produces false positives, and the
+tie breaks toward weighting for the reasons that follow.
 
 ```mermaid
 flowchart TD
@@ -187,7 +193,7 @@ the test set, which would be scoring on the answers.
 **Four preprocessing decisions did all the work:**
 
 1. **Windowing** (the single biggest gain in the whole project): per-query F1
-   0.11 → windowed F1 0.9794. A single DNS query is weak evidence; sustained runs
+   0.12 → windowed F1 0.9867. A single DNS query is weak evidence; sustained runs
    of long, numeric-heavy subdomains at high query rate are not.
 2. **QuantileTransformer instead of StandardScaler.** These are heavy-tailed count
    features. Mean/std scaling leaves outliers that dominate the RBF kernel and
@@ -213,10 +219,10 @@ the test set, which would be scoring on the answers.
    | distinct domains / 50-query window | 12.5 | 3.5 |
 
    `distinct_ip` is the one genuine casualty — it is `set()` in every row.
-   An ablation in `train.py` then measures what they are worth: **slightly
-   negative** (windowed 0.9856 → 0.9794), because exfiltration sits *below*
-   normal on all of them and a one-class detector scores distance from normal.
-   They are kept because the brief names them; the cost is 0.006 F1.
+   An ablation in `train_iforest.py` then measures what they are worth:
+   **slightly negative** (windowed 0.9866 → 0.9808), because exfiltration sits
+   *below* normal on all of them and a one-class detector scores distance from
+   normal. They are kept because the brief names them; the cost is 0.006 F1.
 
 ---
 
@@ -348,7 +354,7 @@ flowchart TD
 |---|---|---|---|---|
 | Rows in → out | 445,909 → 437,971 | 757,211 → 15,140 windows | 620 APK → 602 | 28.4M events → 330,285 |
 | Features built | 79 (incl. 11 per-minute rates) | 43 windowed / 15 stateful | 136 static + 43 dynamic + 475 deep | 40 (incl. 8 self + 10 peer z-scores) |
-| Headline accuracy | 1.0000 (RF) | 0.9733 (windowed IF) | 0.5897 (hybrid RF, grouped CV) | 0.9724 (LogReg) |
+| Headline accuracy | 1.0000 (RF) | 0.9822 (windowed OCSVM) | 0.5897 (hybrid RF, grouped CV) | 0.9724 (LogReg) |
 | Leakage control | drop identifier cols | threshold on held-out benign | group-by-family CV | chronological split |
 | Missing values | median impute | median impute + clip | zero-fill | zero = no activity |
 | Scaling | StandardScaler (LSTM) | QuantileTransformer | none (trees) | StandardScaler (LogReg) |

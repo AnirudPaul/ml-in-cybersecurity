@@ -15,7 +15,7 @@ Flask SOC dashboard that replays real records through the trained models.
 | # | Practical | Dataset | Models | Headline result |
 |---|---|---|---|---|
 | P1 | Intrusion detection (SSH brute force) | CIC-IDS2017 | Random Forest, LSTM | F1 **1.0000** (and 0.9986 deployed live) |
-| P2 | Anomaly identification (DNS exfiltration) | CIC-Bell-DNS-EXF-2021 | Isolation Forest, One-Class SVM | F1 **0.9794** windowed |
+| P2 | Anomaly identification (DNS exfiltration) | CIC-Bell-DNS-EXF-2021 | Isolation Forest, One-Class SVM | F1 **0.9867** windowed |
 | P3 | Malware classification + hybrid fusion | Android Malware 2018–2022 | RF, XGBoost, CNN, LSTM, SVM | F1 0.734 random / **0.457** grouped |
 | P4 | Insider threat detection | CERT r4.2 | Logistic Regression | **96%** of insiders caught, AUC 0.990 |
 
@@ -35,8 +35,11 @@ the tests that back it.
 | Document | Contents |
 |---|---|
 | **[P1 — Intrusion Detection](P1_INTRUSION_YASH.md)** | SSH brute force · CIC-IDS2017 · Random Forest + LSTM · real-time streaming deployment |
+| ↳ **[P1 Viva prep (Yash)](VIVA_P1_YASH.md)** | The twelve viva questions answered, with the Kali demo command sheet |
 | **[P2 — Anomaly Identification](P2_ANOMALY_LIZA.md)** | DNS exfiltration · one-class learning · why per-query fails and windowing works |
+| ↳ **[P2 Viva prep (Liza)](VIVA_P2_LIZA.md)** | The twelve viva questions answered, with the Kali demo command sheet |
 | **[P3 — Malware Classification](P3_MALWARE_SHIVOM.md)** | Static + dynamic + deep bytecode views · feature fusion · zero-day and evasion experiments |
+| ↳ **[P3 Live demo runbook](P3_LIVE_DEMO.md)** | Every command for the P3a/P3b demo: contained Android sandbox, Frida hooks, Wireshark, JADX |
 | **[P4 — Insider Threat](P4_INSIDER_ANIRUD.md)** | CERT r4.2 · 16 GB of logs → user-days · peer-group baselines · interpretable alerts |
 
 ## Method and engineering

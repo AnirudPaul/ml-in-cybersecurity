@@ -6,7 +6,7 @@ plus a Flask dashboard that replays real records through the trained models.
 | # | Practical | Owner | Dataset | Primary model | Headline result |
 |---|-----------|-------|---------|---------------|-----------------|
 | P1 | Intrusion Detection | Yash | CIC-IDS2017 | Random Forest + LSTM | **F1 1.0000**, 0 false positives |
-| P2 | Anomaly Identification | Liza | CIC-Bell-DNS-EXF-2021 | Isolation Forest + One-Class SVM | **F1 0.9794** (windowed) |
+| P2 | Anomaly Identification | Liza | CIC-Bell-DNS-EXF-2021 | Isolation Forest + One-Class SVM | **F1 0.9867** (windowed) |
 | P3 | Malware Classification + Hybrid | Shivom | Android Malware 2018–2022 | RF / XGBoost + CNN / LSTM / SVM | **F1 0.734** random / **0.457** grouped |
 | P4 | Insider Threat Detection | Anirud | CERT r4.2 | Logistic Regression | **96% of insiders caught**, AUC 0.990 |
 
@@ -46,8 +46,10 @@ Generated files land in `artifacts/` (`features/`, `models/`, `reports/`).
 ```
 common/            paths + shared evaluation/reporting
 practicals/
-  p1_intrusion/    prepare.py  train.py  detect_stream.py  audit_leakage.py
-  p2_anomaly/      prepare.py  train.py
+  p1_intrusion/    prepare.py  preprocess.py  train_rf.py  train_lstm.py
+                   evaluate.py  train.py  detect_stream.py  audit_leakage.py
+  p2_anomaly/      prepare.py  preprocess.py  train_iforest.py  train_ocsvm.py
+                   evaluate.py  train.py
   p3_malware/      prepare.py  extract_static.py  extract_dynamic.py
                    extract_deep.py  train.py  train_deep.py  taxonomy.py
                    online.py  adversarial.py
@@ -139,21 +141,23 @@ outlier.
 
 | View | Unit | IF accuracy | IF F1 | OCSVM F1 |
 |------|------|-------------|-------|----------|
-| stateless (per query) | one DNS query | 0.507 | 0.114 | 0.116 |
-| stateful (per record) | one resolver record | 0.504 | 0.106 | 0.108 |
-| **windowed (50 queries)** | **behavioural window** | **0.973** | **0.9794** | 0.7466 |
+| stateless (per query) | one DNS query | 0.508 | 0.116 | 0.118 |
+| stateful (per record) | one resolver record | 0.507 | 0.117 | 0.158 |
+| **windowed (50 queries)** | **behavioural window** | **0.978** | **0.9834** | **0.9867** |
 
 The per-query views sit at ~0.50 accuracy on a balanced test set — coin-flip.
 
 A single DNS query is genuinely weak evidence — a supervised Random Forest with
-full label access only reaches AUC 0.80 on per-query features, so the one-class
-models were never going to do better. Legitimate CDN and cloud hostnames are also
+full label access only reaches AUC 0.8013 on per-query features, so the one-class
+models were never going to do better. On the windowed view that same ceiling is
+0.9862 and the one-class detector reaches 0.9852 — within 0.001 of a model that
+saw every label. Legitimate CDN and cloud hostnames are also
 long and random-looking. Exfiltration only becomes obvious **in aggregate**:
 sustained runs of long, numeric-heavy subdomains at high query rate. Windowing
 also produces exactly the "average and variance" features the brief asks for.
 
-Windowed Isolation Forest detects **97.9–100% of every payload type** at a 4.9%
-false-positive rate.
+The windowed One-Class SVM detects **99.2–100% of every payload type** at a 4.6%
+false-positive rate; the Isolation Forest is 0.003 F1 behind it.
 
 **Two other decisions that mattered:**
 - `sld` is the second-level domain — an identifier, not a measurement — so it is
@@ -187,8 +191,8 @@ reported to `p2_summary.json`) shows they make the detector slightly *worse*:
 
 | View | Without brief features | With them |
 |---|---|---|
-| windowed | F1 0.9856 | 0.9794 |
-| stateful | F1 0.1490 | 0.1059 |
+| windowed | F1 0.9866 | 0.9808 |
+| stateful | F1 0.1506 | 0.1069 |
 
 **Why:** exfiltration sits *below* normal on all of them — fewer domains, lower
 TTL, no resolving ASN. A one-class detector scores **distance from the normal
@@ -226,17 +230,20 @@ also emits the two inputs no table can carry — the API calls **in invocation
 order** (for the LSTM) and the dex rendered as a **64×64 grayscale image** (for
 the CNN).
 
-> ### The samples were never executed
-> The brief specifies CuckooDroid / Frida / strace. **No sandbox was used and
-> nothing was detonated** — these are live banking trojans and surveillance
-> implants, and running them on a workstation with a real network is not
-> acceptable lab practice. The "dynamic" features are *statically recovered
+> ### No sample was executed to build these features
+> The brief specifies CuckooDroid / Frida / strace. **Nothing was detonated to
+> produce the 602-row table** — the "dynamic" columns are *statically recovered
 > behavioural indicators*: what each app is wired to do the moment it runs.
-> This is behaviour-**predictive**, not behaviour-**observed**. Present it that way.
-> Swapping in real CuckooDroid traces would not require changing the fusion code.
+> That is behaviour-**predictive**, not behaviour-**observed**. Present it that way.
+> Every APK is decrypted **into memory** and parsed there; no malware is written
+> to disk by the extraction passes.
 >
-> Every APK is decrypted **into memory** and parsed there. No malware is ever
-> written to disk.
+> A **contained sandbox does exist** for individual samples —
+> `practicals/p3_malware/sandbox/`: a wiped-every-run Android emulator, Frida
+> hooks on Java APIs and libc syscalls, all egress redirected to a fake internet
+> on the host, and a pcap for Wireshark. It runs one APK at a time (~3 min), so
+> it validates the static recovery rather than replacing it. Runbook:
+> [docs/P3_LIVE_DEMO.md](docs/P3_LIVE_DEMO.md).
 
 **The feature-fusion result (Practical 4's actual question):**
 
@@ -422,12 +429,16 @@ Full method write-ups with flowcharts live in **[`docs/`](docs/)**:
 | [docs/P2_ANOMALY_LIZA.md](docs/P2_ANOMALY_LIZA.md) | Liza — DNS exfiltration |
 | [docs/P3_MALWARE_SHIVOM.md](docs/P3_MALWARE_SHIVOM.md) | Shivom — malware + hybrid fusion |
 | [docs/P4_INSIDER_ANIRUD.md](docs/P4_INSIDER_ANIRUD.md) | Anirud — insider threat |
-| [docs/SANDBOX_METHODOLOGY.md](docs/SANDBOX_METHODOLOGY.md) | Dynamic analysis: what was/wasn't done + full procedure |
+| [docs/P3_LIVE_DEMO.md](docs/P3_LIVE_DEMO.md) | **Runbook for demoing P3a + P3b live** — sandbox, Frida, Wireshark, JADX |
+| [docs/SANDBOX_METHODOLOGY.md](docs/SANDBOX_METHODOLOGY.md) | Dynamic analysis: observed vs statically recovered |
 
 ## Honest limitations
 
-1. **No malware was executed.** P3's dynamic features are statically recovered
-   (see above). Real sandbox traces would need CuckooDroid in an isolated VM.
+1. **No malware was executed to build the feature tables.** P3's corpus-wide
+   dynamic features are statically recovered (see above). A contained sandbox
+   (`practicals/p3_malware/sandbox/`) does detonate *individual* samples to
+   validate that recovery — see [docs/P3_LIVE_DEMO.md](docs/P3_LIVE_DEMO.md) —
+   but it did not produce the 602-row table.
 2. **P3 labels are weak** — derived from family names via a keyword taxonomy.
 3. **P3 has only 602 samples** across 7 categories; `miner` (8) and `ransomware`
    (12) are badly under-supported, and their per-class scores are unreliable.
