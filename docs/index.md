@@ -40,6 +40,8 @@ the tests that back it.
 | ↳ **[P2 Viva prep (Liza)](VIVA_P2_LIZA.md)** | The twelve viva questions answered, with the Kali demo command sheet |
 | **[P3 — Malware Classification](P3_MALWARE_SHIVOM.md)** | Static + dynamic + deep bytecode views · feature fusion · zero-day and evasion experiments |
 | ↳ **[P3 Live demo runbook](P3_LIVE_DEMO.md)** | Every command for the P3a/P3b demo: contained Android sandbox, Frida hooks, Wireshark, JADX |
+| ↳ **[P3 One-sample viva runbook](P3_VIVA_RUNBOOK.md)** | **Follow-along flow chart** — the whole P3a/P3b demo on a single APK, ~6 minutes |
+| ↳ **[P3 Sample deep dive: Cerberus](P3_SAMPLE_CERBERUS.md)** | What the detonated sample is, and every event it produced in 60 seconds |
 | **[P4 — Insider Threat](P4_INSIDER_ANIRUD.md)** | CERT r4.2 · 16 GB of logs → user-days · peer-group baselines · interpretable alerts |
 
 ## Method and engineering
