@@ -128,5 +128,5 @@ class balance does.
 |---|---|---|---|
 | P1 | Random Forest | F1 **1.0000**, 0 false positives | Attacks come from one source IP; identifier columns had to be dropped |
 | P2 | One-Class SVM (windowed) | F1 **0.9867**, 99%+ recall/payload | Per-query views genuinely fail (F1 ≈ 0.12) — reported, not hidden |
-| P3 | RF hybrid | F1 0.7338 random / **0.4573 grouped** | Quote the grouped number; no sandbox execution |
+| P3 | RF hybrid | F1 0.7338 random / **0.4573 grouped** | Quote the grouped number; the 648-row table is static recovery, validated by live detonation one sample at a time |
 | P4 | Logistic Regression | **24/25 insiders (96%)**, AUC 0.990 | 9.4% precision at 0.3% base rate — see threshold sweep |
