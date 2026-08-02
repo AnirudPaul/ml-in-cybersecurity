@@ -4,6 +4,20 @@
 Raw Datasets/
 *.apk
 *.dex
+*.apk.quarantined
+
+# ---- Live samples and sandbox output --------------------------------------
+# artifacts/quarantine/ holds an APK unpacked from the corpus so `adb install`
+# has a path to work with - it is the only place in this project a sample is
+# written to disk. artifacts/sandbox/ holds the traces from detonating it,
+# including a pcap of its C2 traffic. Neither belongs in a public repository.
+artifacts/quarantine/
+artifacts/sandbox/
+
+# ---- Downloaded tooling ---------------------------------------------------
+# JADX, the Frida venv and frida-server are fetched by docs/P3_LIVE_DEMO.md
+# step 0. ~300 MB of third-party binaries; get them from their publishers.
+tools/
 
 # ---- Generated artefacts --------------------------------------------------
 # Feature tables and trained models are rebuilt by run_all.py. Metrics,

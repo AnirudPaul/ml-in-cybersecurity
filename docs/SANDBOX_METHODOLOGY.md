@@ -8,31 +8,37 @@ title: Sandbox Methodology
 Supporting document for **P3 / Hybrid Approach**. It states plainly what was and
 was not done, and gives the full procedure for doing the dynamic half properly.
 
+> **Update — a working sandbox now exists.** Section 4 of this document used to
+> be purely hypothetical. It has since been built: `practicals/p3_malware/sandbox/`
+> boots a contained Android 9 emulator, hooks a sample with Frida and captures
+> its traffic. **[P3_LIVE_DEMO.md](P3_LIVE_DEMO.md)** is the runbook.
+> What has *not* changed is the scope: the 602-row feature table the models
+> train on is still built by static recovery. The sandbox runs one sample at a
+> time, which is enough to *validate* that shortcut, not to replace it.
+
 ---
 
 ## 1. What the brief asks for vs what was done
 
 | Brief | Status |
 |---|---|
-| Run APK in Sandbox (CuckooDroid) | ❌ **not done** |
-| Log behaviour (syscalls, network traffic) | ❌ **not done** |
-| Frida — dynamic API tracing | ❌ **not done** |
-| strace — syscall monitoring | ❌ **not done** |
-| Wireshark — traffic capture | ❌ **not done** |
+| Run APK in Sandbox (CuckooDroid) | ⚠️ **rebuilt** — emulator + `iptables` containment (`sandbox/avd.py`); CuckooDroid itself is Python 2 and unmaintained |
+| Log behaviour (syscalls, network traffic) | ✅ **done, per sample** — `sandbox/detonate.py` |
+| Frida — dynamic API tracing | ✅ **done** — `sandbox/hooks.js`, Java + libc layers |
+| strace — syscall monitoring | ⚠️ **equivalent** — the libc layer of the same Frida agent |
+| Wireshark — traffic capture | ✅ **done** — emulator `-tcpdump` → `run.pcap` |
 | Androguard / MobSF — static analysis | ✅ **done** (Androguard) |
-| Extract & vectorize features | ✅ **done** |
+| Extract & vectorize features | ✅ **done** — corpus-wide, plus `sandbox/features.py` per run |
 | Feature fusion (static + dynamic) | ✅ **done**, with predicted dynamic features |
-| Train ensemble model | ✅ **done** (RF + XGBoost) |
+| Train ensemble model | ✅ **done** (RF + XGBoost, plus CNN / LSTM / SVM) |
 
-## 2. Why no sample was executed
+## 2. Why the corpus was not executed wholesale
 
 The corpus contains live, fully functional Android malware: Anubis and Cerberus
 (banking trojans with credential-overlay and SMS-interception capability),
 FinSpy and Monokle (commercial surveillance implants), FluBot (SMS worm),
-ransomware families, and RATs with active command-and-control code.
-
-Executing these requires either a physical device or an emulator with network
-access. The realistic outcomes are:
+ransomware families, and RATs with active command-and-control code. Executing
+these carelessly means:
 
 - **Host compromise** — several samples include root exploits and dropper stages.
 - **Joining a live botnet** — C2 infrastructure for some families is still active;
@@ -42,11 +48,15 @@ access. The realistic outcomes are:
 - **Contacting attacker infrastructure from a university network**, which is both
   a security-policy violation and a way to get an IP range blacklisted.
 
-No isolated, network-controlled sandbox was available in this environment. Running
-malware without one is not a shortcut — it is a materially unsafe act. The analysis
-was therefore designed to be **complete without execution**.
+The sandbox added later addresses every item on that list — all egress is
+redirected to a fake internet on the host, so no packet reaches real C2
+infrastructure, and the guest disk is wiped between runs. What it does *not*
+change is the arithmetic: a run is ~3 minutes, so 602 samples is roughly 30
+hours of babysitting, and each one needs a human to notice when a sample sits
+inert waiting for a trigger. Bulk extraction therefore stays static, and the
+sandbox is used to check that decision on individual samples.
 
-## 3. What was done instead
+## 3. What was done instead, corpus-wide
 
 Runtime behaviour was **recovered statically** — read out of the manifest and dex
 rather than observed during execution.
@@ -103,7 +113,10 @@ flowchart LR
 
 ## 4. How to do it properly — full procedure
 
-For anyone extending this practical with real dynamic analysis.
+This section was written as a specification before anything was built. It is
+kept as written because it is the reasoning; **the implementation now exists**
+and follows it closely, with the deviations noted at 4.6. To run it, use
+[P3_LIVE_DEMO.md](P3_LIVE_DEMO.md).
 
 ### 4.1 Isolation requirements (non-negotiable)
 
@@ -183,21 +196,41 @@ The categories that should gain most are the ones static analysis handles worst:
 - **`miner`** — sustained CPU and stratum-protocol traffic are unmistakable
   dynamically and nearly invisible statically.
 
+### 4.6 Where the built sandbox deviates from 4.1–4.4
+
+Four honest differences between the specification above and
+`practicals/p3_malware/sandbox/`:
+
+| Spec said | Built instead | Why |
+|---|---|---|
+| Dedicated analysis host, nested VM | the developer's Kali machine, emulator only | The containment is at the network and disk layer, not a second hypervisor. The residual risk is a QEMU escape — real, rare, and worth stating rather than hiding. |
+| INetSim / FakeNet-NG | `sandbox/inetsim_lite.py`, ~180 lines | We need A records and byte streams for thirty seconds. A full service emulator is a large dependency for that. |
+| snapshot-restore between samples | `-wipe-data -no-snapshot-save` every boot | Same guarantee, one flag: the disk never survives a run in the first place. |
+| 10–15 minute runs | 60 seconds by default (`--seconds`) | Long enough for a live demo, and short enough that a sleeping sample is obvious. Raise it for real analysis — many samples deliberately idle to outlast a sandbox. |
+
+The last row is the one that most affects results, and it shows up directly in
+the `--compare` output as "not triggered in window".
+
 ---
 
 ## 5. Handling the challenges from the brief
 
 | Challenge | Brief's solution | Status |
 |---|---|---|
-| Obfuscation | JADX, Frida deobfuscation | ⚠️ **partial** — see below. JADX/Frida are not used, but `extract_deep.py` sidesteps the problem they solve. |
+| Obfuscation | JADX, Frida deobfuscation | ✅ **both** — JADX 1.5.6 and Frida are now installed and used in the live demo, *and* `extract_deep.py` sidesteps the problem they solve. See below. |
 | Zero-day malware | continual retraining / online learning | ✅ **implemented** — `online.py`. Retraining is worth **+0.049 macro-F1** over a frozen model across the 2018→2022 timeline. |
 | Evasion techniques | adversarial training, GANs | ✅ **implemented** — `adversarial.py`. Attack costs the undefended model **−0.28 macro-F1**; adversarial training recovers **+0.115**. GAN deliberately not used — reason below. |
 
-### Obfuscation — why the honest answer is "partly, by another route"
+### Obfuscation — the tools, and the reason the features do not depend on them
 
-JADX decompiles to Java and Frida instruments a running app. The first is a
-readability tool for humans; the second needs execution, which is off the table
-here. Neither is what a classifier consumes.
+JADX decompiles to Java and Frida instruments a running app. Both are now
+available (`tools/jadx`, `tools/frida-venv`) and both appear in the live demo:
+JADX to *show* the mangled class names, Frida to show the real API call
+happening behind them at runtime.
+
+Neither, though, is what a classifier consumes — JADX produces Java source for a
+human to read, one app at a time. So the argument below still stands, and it is
+the one to make in the viva:
 
 What obfuscation actually breaks is **string matching** — `extract_static.py`
 asking "does `sendTextMessage` appear in the dex?" fails the moment names are
@@ -234,7 +267,10 @@ feature-space attack is both more realistic and a stricter test.
 ## 6. One-line summary for the presentation
 
 > Static analysis was performed with Androguard on 620 real APKs, entirely in
-> memory. The dynamic half was **recovered statically rather than observed**,
-> because executing live banking trojans and surveillance implants without a
-> properly isolated sandbox is unsafe. The fusion pipeline is built so that real
-> CuckooDroid traces drop straight in.
+> memory. The dynamic half of the **corpus-wide** feature table is **recovered
+> statically rather than observed**, because detonating 602 live banking trojans
+> and surveillance implants is ~30 hours of supervised runtime, not a shortcut
+> worth taking. A contained sandbox — emulator, Frida hooks, sinkholed network,
+> packet capture — is built and used on **individual** samples to validate that
+> recovery: see [P3_LIVE_DEMO.md](P3_LIVE_DEMO.md). The fusion pipeline joins on
+> `sha256`, so observed traces drop straight in alongside the predicted ones.
