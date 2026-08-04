@@ -53,6 +53,7 @@ explained, with the tests that back it.
 |---|---|
 | **[Preprocessing & class imbalance](PREPROCESSING.md)** | All four datasets: cleaning, feature engineering, imbalance strategy, leakage control |
 | **[Sandbox methodology](SANDBOX_METHODOLOGY.md)** | What dynamic analysis was and was not done, and how to do it properly |
+| **[Codebase structure](CODEBASE_STRUCTURE.md)** | **New here?** The whole repository mapped — every directory, the pattern all four practicals share, and where to change things |
 | **[Memory & running](MEMORY_AND_RUNNING.md)** | Processing ~20 GB of data on a 15 GB machine without the OOM killer |
 | **[Why these scores](WHY_THESE_SCORES.md)** | The honest reading of every headline number |
 
