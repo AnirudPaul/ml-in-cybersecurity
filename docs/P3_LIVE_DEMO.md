@@ -173,9 +173,9 @@ instead of scanning all 317.
 > INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113
 > ```
 >
-> **187 of the 648 samples fail this way, including FinSpy `ff8aaf49`** — which
+> **175 of the 606 samples fail this way, including FinSpy `ff8aaf49`** — which
 > is still the right sample for the *static* and *obfuscation* parts, just not
-> for detonation. The 461 pure-dex samples install fine. Pick one with:
+> for detonation. The 431 pure-dex samples install fine. Pick one with:
 >
 > ```bash
 > python - <<'PY'

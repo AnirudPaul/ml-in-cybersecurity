@@ -1,0 +1,9 @@
+behaviour,agree,not triggered in window,RUNTIME ONLY - missed statically,n,agreement_rate
+base64,3,1,0,4,0.75
+contacted_network,4,0,0,4,1.0
+crypto,1,3,0,4,0.25
+device_admin,4,0,0,4,1.0
+dynamic_dexload,2,2,0,4,0.5
+hide_icon,1,3,0,4,0.25
+native_exec,2,2,0,4,0.5
+reflection,4,0,0,4,1.0

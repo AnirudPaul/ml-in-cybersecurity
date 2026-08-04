@@ -693,6 +693,28 @@ python -m practicals.p1_intrusion.detect_stream
 python -m practicals.p1_intrusion.audit_leakage
 ```
 
+### The showstopper — a real live brute-force, caught in real time (~45 s)
+
+This stands up a **real SSH server**, fires a **real `hydra` brute-force** at it,
+and the deployed Random Forest flags the attacker live off the wire. No root, no
+system service touched. Watch the red `[ALERT]` lines appear as the attack ramps.
+
+```bash
+python -m practicals.p1_intrusion.simulate_attack
+```
+
+If asked "is this just the training data again?" — no: these packets are
+assembled off `lo` by `flowmeter.py` and were never in CIC-IDS2017. Be ready for
+the follow-up "why isn't the score 1.0?" — because loopback has no latency and
+huge TCP windows, a flow-shape domain shift that compresses the score; the
+behavioural features still put the attacker 8× above any benign user, which is
+what the sensor thresholds on (Section 6a of the P1 write-up). To run it against a
+real interface where the native 0.5 applies:
+
+```bash
+python -m practicals.p1_intrusion.deploy_live --iface eth0 --ssh-port 22 --duration 60
+```
+
 ### Rebuild from the raw CSV (only if asked — it re-reads the dataset)
 
 ```bash

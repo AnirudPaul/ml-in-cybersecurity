@@ -17,16 +17,16 @@ Flask SOC dashboard that replays real records through the trained models.
 | P1 | Intrusion detection (SSH brute force) | CIC-IDS2017 | Random Forest, LSTM | F1 **1.0000** (and 0.9986 deployed live) |
 | P2 | Anomaly identification (DNS exfiltration) | CIC-Bell-DNS-EXF-2021 | Isolation Forest, One-Class SVM | F1 **0.9867** windowed |
 | P3 | Malware classification + hybrid fusion | Android Malware 2018–2022 | RF, XGBoost, CNN, LSTM, SVM | F1 0.734 random / **0.457** grouped |
-| P4 | Insider threat detection | CERT r4.2 | Logistic Regression | **96%** of insiders caught, AUC 0.990 |
+| P4 | Insider threat detection | CERT r4.2 | Logistic Regression | **92%** of insiders caught at 3.2 alerts/day, AUC 0.980 |
 
 ---
 
 ## Start here
 
 **[Why the scores are what they are](WHY_THESE_SCORES.md)** — read this before
-quoting any number. P1 scores 100%, P3 scores 59%, and P4's 97% accuracy is
-*worse than predicting "nobody is an insider"* (99.70%). Each is explained, with
-the tests that back it.
+quoting any number. P1 scores 100%, P3 scores 59%, and P4's 99.70% accuracy is
+*identical to predicting "nobody is an insider"* — which catches nobody. Each is
+explained, with the tests that back it.
 
 ---
 
@@ -39,11 +39,13 @@ the tests that back it.
 | **[P2 — Anomaly Identification](P2_ANOMALY_LIZA.md)** | DNS exfiltration · one-class learning · why per-query fails and windowing works |
 | ↳ **[P2 Viva prep (Liza)](VIVA_P2_LIZA.md)** | The twelve viva questions answered, with the Kali demo command sheet |
 | **[P3 — Malware Classification](P3_MALWARE_SHIVOM.md)** | Static + dynamic + deep bytecode views · feature fusion · zero-day and evasion experiments |
+| ↳ **[P3 Start here](P3_START_HERE_SOUMYA.md)** | **New to P3?** Read first — safety rules, what exists already, and the batch runner for several APKs |
 | ↳ **[P3 Live demo runbook](P3_LIVE_DEMO.md)** | Every command for the P3a/P3b demo: contained Android sandbox, Frida hooks, Wireshark, JADX |
 | ↳ **[P3 One-sample viva runbook](P3_VIVA_RUNBOOK.md)** | **Follow-along flow chart** — the whole P3a/P3b demo on a single APK, ~6 minutes |
-| ↳ **[P3 APK catalogue](P3_APK_CATALOGUE.md)** | **All 648 APKs numbered** — what each one is and what it does |
+| ↳ **[P3 APK catalogue](P3_APK_CATALOGUE.md)** | **All 606 APKs numbered** — what each one is and what it does |
 | ↳ **[P3 Sample deep dive: Cerberus](P3_SAMPLE_CERBERUS.md)** | What the detonated sample is, and every event it produced in 60 seconds |
 | **[P4 — Insider Threat](P4_INSIDER_ANIRUD.md)** | CERT r4.2 · 16 GB of logs → user-days · peer-group baselines · interpretable alerts |
+| ↳ **[P4 Viva prep (Anirud)](VIVA_P4_ANIRUD.md)** | The twelve viva questions answered, with the Kali demo command sheet |
 
 ## Method and engineering
 

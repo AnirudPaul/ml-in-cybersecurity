@@ -8,7 +8,7 @@ plus a Flask dashboard that replays real records through the trained models.
 | P1 | Intrusion Detection | Yash | CIC-IDS2017 | Random Forest + LSTM | **F1 1.0000**, 0 false positives |
 | P2 | Anomaly Identification | Liza | CIC-Bell-DNS-EXF-2021 | Isolation Forest + One-Class SVM | **F1 0.9867** (windowed) |
 | P3 | Malware Classification + Hybrid | Shivom | Android Malware 2018–2022 | RF / XGBoost + CNN / LSTM / SVM | **F1 0.734** random / **0.457** grouped |
-| P4 | Insider Threat Detection | Anirud | CERT r4.2 | Logistic Regression | **96% of insiders caught**, AUC 0.990 |
+| P4 | Insider Threat Detection | Anirud | CERT r4.2 | Logistic Regression | **92% of insiders caught** at 3.2 alerts/day, AUC 0.980 |
 
 ---
 
@@ -53,7 +53,8 @@ practicals/
   p3_malware/      prepare.py  extract_static.py  extract_dynamic.py
                    extract_deep.py  train.py  train_deep.py  taxonomy.py
                    online.py  adversarial.py
-  p4_insider/      prepare.py  train.py
+  p4_insider/      prepare.py  preprocess.py  train_logreg.py  train_rf.py
+                   evaluate.py  train.py
 dashboard/         Flask app + single-page SOC console
 artifacts/         features (parquet), models (joblib), reports (json + png)
 ```
@@ -351,41 +352,52 @@ with the same job title does**. So every behaviour is z-scored twice: against th
 user's own past (`z_*`) and against their **role peer group** (`zrole_*`), plus
 `role_drift`, how far this person's habits sit from their colleagues'.
 
-It works — insiders average `role_drift` 0.51 vs 0.31 for everyone else — and
-`zrole_file_events` and `zrole_logon_after_hours` land in the model's top
-coefficients. Adding the peer-group view took the Logistic Regression from AUC
-0.971 to **0.990**, precision from 5.2% to **9.4%**, and **halved the alert volume
-from 34.9 to 18.5 per day at higher recall**.
+It works — insiders average `role_drift` 0.51 vs 0.31 for everyone else, and
+`role_drift` is the **strongest coefficient in the deployed model (+3.18)**.
 
-**The split is chronological** (first 70% of the calendar trains). Insider
-campaigns unfold over months, so a random split would train on the end of an
-incident and test on its beginning.
+**The split is chronological and three-way** (60% train / 10% validation / 30%
+test). Insider campaigns unfold over weeks, so a random split would train on day 3
+of an incident and test on day 2. The validation slice exists because every
+choice — imbalance strategy, `C`, and above all the **alert threshold** — has to
+be made without looking at the test set.
 
-**Results:**
+**Results** on the untouched test window (98,729 user-days, 296 malicious,
+25 insiders), at **3.2 alerts/day**:
 
-| Model | Accuracy | Recall | Precision | AUC |
-|-------|----------|--------|-----------|-----|
-| Logistic Regression | 0.9724 | **0.9527** | 0.0942 | 0.9898 |
-| Random Forest | 0.9995 | 0.8412 | **0.9960** | 0.9896 |
+| Model | Accuracy | Recall | Precision | F1 | AUC | Insiders |
+|-------|----------|--------|-----------|-----|-----|----------|
+| Logistic Regression | 0.9970 | 0.8682 | 0.4971 | **0.6322** | **0.9800** | **23/25** |
+| Random Forest *(ceiling)* | 0.9981 | 0.9764 | 0.6188 | 0.7575 | 0.9930 | 25/25 |
+| *predict-nobody-is-an-insider* | **0.9970** | 0 | 0 | 0 | 0.5000 | **0/25** |
+
+**Read the third row first.** Predicting that nobody is ever an insider scores
+*the same accuracy to four decimal places* and catches nobody. That is why
+`evaluate.py` scores it as a competitor, and why P4 is judged on per-user recall
+and the alert-budget curve rather than accuracy.
 
 **Logistic Regression is the deliverable, on purpose.** An insider alert lands in
 front of HR and Legal, where "the model said so" is not an acceptable answer. The
 linear model gives a signed weight per behaviour, so the dashboard explains every
-alert as *"USB use 6σ above this user's baseline, 40 documents copied after
-midnight"*. The dashboard shows those per-alert contributions live.
+alert as *"a USB stick on a machine this person never touches, file copying 1.9σ
+above their own baseline"*. The Random Forest is better — F1 0.76 vs 0.63, 25/25
+insiders — and that gap is the documented price of interpretability, not a
+result hidden away.
 
-**Read precision correctly.** At 0.30% base rate, 9.4% precision is not a broken
-model — it is what this class balance costs. The operational framing:
+**The threshold is an alert budget, not 0.5.** It is set on validation so the
+model emits ~5 alerts a day, one analyst's morning:
 
-| Threshold | Alerts/day | Recall | Precision |
-|-----------|-----------|--------|-----------|
-| 0.50 | 18.5 | 0.953 | 0.094 |
-| 0.80 | 7.5 | 0.865 | 0.211 |
-| 0.95 | 3.5 | 0.666 | 0.351 |
-| 0.99 | 2.3 | 0.520 | 0.411 |
+| Budget/day | Actual | Precision | Recall | F1 | Insiders |
+|-----------|--------|-----------|--------|-----|----------|
+| 1 | 0.6 | **0.8350** | 0.2905 | 0.4311 | 20/25 |
+| **5 ← deployed** | **3.2** | 0.4971 | 0.8682 | **0.6322** | **23/25** |
+| 10 | 7.0 | 0.2393 | 0.9223 | 0.3800 | 23/25 |
+| 50 | 42.3 | 0.0415 | **0.9595** | 0.0795 | 23/25 |
 
-**24 of 25 insiders in the test window (96%) were flagged at least once.** That is
-the metric that matters — you need to catch the *person*, not every single day.
+**13× the analyst workload buys zero additional insiders.** That is the argument
+for the operating point. Two self-audits back the result up: bootstrap
+**coefficient stability** (~100% sign agreement, so the explanation can be read
+out in an investigation) and a **leakage audit** showing the full-period z-score
+baselines were worth only ~0.04 recall over strictly past-only ones.
 
 ---
 
@@ -412,9 +424,9 @@ detections; the API returns that ratio in a `sampling_note` rather than hiding i
 
 ## Why the scores look like this
 
-P1 scores 100%, P3 scores 59%, and P4's 97% accuracy is *worse than predicting
-"nobody is an insider"* (99.70%). All three are explained, with the tests that
-back them, in **[docs/WHY_THESE_SCORES.md](docs/WHY_THESE_SCORES.md)**.
+P1 scores 100%, P3 scores 59%, and P4's 99.70% accuracy is *identical to
+predicting "nobody is an insider"* — which catches nobody. All three are
+explained, with the tests that back them, in **[docs/WHY_THESE_SCORES.md](docs/WHY_THESE_SCORES.md)**.
 
 ---
 
@@ -429,6 +441,7 @@ Full method write-ups with flowcharts live in **[`docs/`](docs/)**:
 | [docs/P2_ANOMALY_LIZA.md](docs/P2_ANOMALY_LIZA.md) | Liza — DNS exfiltration |
 | [docs/P3_MALWARE_SHIVOM.md](docs/P3_MALWARE_SHIVOM.md) | Shivom — malware + hybrid fusion |
 | [docs/P4_INSIDER_ANIRUD.md](docs/P4_INSIDER_ANIRUD.md) | Anirud — insider threat |
+| [docs/VIVA_P4_ANIRUD.md](docs/VIVA_P4_ANIRUD.md) | **P4 viva script** — twelve questions + Kali command sheet |
 | [docs/P3_LIVE_DEMO.md](docs/P3_LIVE_DEMO.md) | **Runbook for demoing P3a + P3b live** — sandbox, Frida, Wireshark, JADX |
 | [docs/SANDBOX_METHODOLOGY.md](docs/SANDBOX_METHODOLOGY.md) | Dynamic analysis: observed vs statically recovered |
 

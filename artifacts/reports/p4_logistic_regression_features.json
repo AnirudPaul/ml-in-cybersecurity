@@ -1,62 +1,62 @@
 [
   {
     "feature": "role_drift",
-    "importance": 4.74967953188391
+    "importance": 3.182082753120422
   },
   {
     "feature": "role_drift_max",
-    "importance": 3.0975583258018653
+    "importance": 2.4047160668137355
   },
   {
     "feature": "email_count",
-    "importance": 2.6227711064355845
-  },
-  {
-    "feature": "zrole_file_events",
-    "importance": 2.1309658988141336
-  },
-  {
-    "feature": "zrole_logon_after_hours",
-    "importance": 2.0193530751911877
-  },
-  {
-    "feature": "http_visits",
-    "importance": 1.8643770071835766
-  },
-  {
-    "feature": "z_logon_after_hours",
-    "importance": 1.8428557782819974
+    "importance": 2.0590646545808977
   },
   {
     "feature": "usb_distinct_pcs",
-    "importance": 1.5700340376894528
-  },
-  {
-    "feature": "file_events",
-    "importance": 1.3047991955747857
+    "importance": 1.8752928153399064
   },
   {
     "feature": "email_ext_recipients",
-    "importance": 1.3013306644628149
+    "importance": 1.650843550173236
   },
   {
-    "feature": "usb_connects",
-    "importance": 1.062233321140518
+    "feature": "http_visits",
+    "importance": 1.5501685725859307
   },
   {
-    "feature": "logon_after_hours",
-    "importance": 0.9377587742252016
-  },
-  {
-    "feature": "z_file_events",
-    "importance": 0.8190211290827561
-  },
-  {
-    "feature": "email_bytes",
-    "importance": 0.7950520852001954
+    "feature": "zrole_file_events",
+    "importance": 1.3405629374653445
   },
   {
     "feature": "z_http_visits",
-    "importance": 0.7811189678824515
+    "importance": 1.3138616347024064
+  },
+  {
+    "feature": "usb_off_own_pc",
+    "importance": 0.9769963456723496
+  },
+  {
+    "feature": "email_external",
+    "importance": 0.9301423543022541
+  },
+  {
+    "feature": "is_weekend",
+    "importance": 0.9004355448477452
+  },
+  {
+    "feature": "zrole_logon_off_own_pc",
+    "importance": 0.7555177726571743
+  },
+  {
+    "feature": "z_logon_after_hours",
+    "importance": 0.7062490929723295
+  },
+  {
+    "feature": "email_bytes",
+    "importance": 0.6958830190931993
+  },
+  {
+    "feature": "zrole_logon_after_hours",
+    "importance": 0.679774021749992
   }
 ]

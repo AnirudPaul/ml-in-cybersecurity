@@ -1,0 +1,385 @@
+{
+  "model": "logistic_regression",
+  "selected": {
+    "strategy": "undersample",
+    "C": 1.0,
+    "average_precision": 0.6609438544505197,
+    "roc_auc": 0.9772772406475929,
+    "recall_at_budget": 0.8181818181818182,
+    "precision_at_budget": 0.5433962264150943,
+    "threshold_at_budget": 0.4823946016769984
+  },
+  "sweep": [
+    {
+      "strategy": "none",
+      "C": 0.01,
+      "average_precision": 0.7560217085116411,
+      "roc_auc": 0.9513381809293944,
+      "recall_at_budget": 0.7556818181818182,
+      "precision_at_budget": 0.5018867924528302,
+      "threshold_at_budget": 0.018519300045155784
+    },
+    {
+      "strategy": "none",
+      "C": 0.1,
+      "average_precision": 0.7840117392006581,
+      "roc_auc": 0.9503929760777245,
+      "recall_at_budget": 0.7840909090909091,
+      "precision_at_budget": 0.5207547169811321,
+      "threshold_at_budget": 0.025459692675503465
+    },
+    {
+      "strategy": "none",
+      "C": 1.0,
+      "average_precision": 0.791491841841512,
+      "roc_auc": 0.943999086215181,
+      "recall_at_budget": 0.7954545454545454,
+      "precision_at_budget": 0.5283018867924528,
+      "threshold_at_budget": 0.028533889361583225
+    },
+    {
+      "strategy": "class_weight",
+      "C": 0.01,
+      "average_precision": 0.4260337457667203,
+      "roc_auc": 0.9662534961296074,
+      "recall_at_budget": 0.6534090909090909,
+      "precision_at_budget": 0.4339622641509434,
+      "threshold_at_budget": 0.9429537511025062
+    },
+    {
+      "strategy": "class_weight",
+      "C": 0.1,
+      "average_precision": 0.40423928749215493,
+      "roc_auc": 0.9612025088809331,
+      "recall_at_budget": 0.625,
+      "precision_at_budget": 0.41509433962264153,
+      "threshold_at_budget": 0.959340986299757
+    },
+    {
+      "strategy": "class_weight",
+      "C": 1.0,
+      "average_precision": 0.40158014284827315,
+      "roc_auc": 0.9605331406700902,
+      "recall_at_budget": 0.6079545454545454,
+      "precision_at_budget": 0.4037735849056604,
+      "threshold_at_budget": 0.963825524316745
+    },
+    {
+      "strategy": "undersample",
+      "C": 0.01,
+      "average_precision": 0.6449320695174886,
+      "roc_auc": 0.9648356020564324,
+      "recall_at_budget": 0.7670454545454546,
+      "precision_at_budget": 0.5094339622641509,
+      "threshold_at_budget": 0.3372460206842309
+    },
+    {
+      "strategy": "undersample",
+      "C": 0.1,
+      "average_precision": 0.6764508733095449,
+      "roc_auc": 0.9742414752764269,
+      "recall_at_budget": 0.8011363636363636,
+      "precision_at_budget": 0.5320754716981132,
+      "threshold_at_budget": 0.3945451518080148
+    },
+    {
+      "strategy": "undersample",
+      "C": 1.0,
+      "average_precision": 0.6609438544505197,
+      "roc_auc": 0.9772772406475929,
+      "recall_at_budget": 0.8181818181818182,
+      "precision_at_budget": 0.5433962264150943,
+      "threshold_at_budget": 0.4823946016769984
+    },
+    {
+      "strategy": "smote",
+      "C": 0.01,
+      "average_precision": 0.5449186273935047,
+      "roc_auc": 0.9680486909824161,
+      "recall_at_budget": 0.7159090909090909,
+      "precision_at_budget": 0.47547169811320755,
+      "threshold_at_budget": 0.9086761575975258
+    },
+    {
+      "strategy": "smote",
+      "C": 0.1,
+      "average_precision": 0.5367403342158772,
+      "roc_auc": 0.9596820223252351,
+      "recall_at_budget": 0.7329545454545454,
+      "precision_at_budget": 0.4867924528301887,
+      "threshold_at_budget": 0.9310328795134527
+    },
+    {
+      "strategy": "smote",
+      "C": 1.0,
+      "average_precision": 0.535203459374504,
+      "roc_auc": 0.9590154315758483,
+      "recall_at_budget": 0.7272727272727273,
+      "precision_at_budget": 0.4830188679245283,
+      "threshold_at_budget": 0.9346715216890444
+    }
+  ],
+  "threshold": 0.4823946016769984,
+  "alert_budget_per_day": 5.0,
+  "validation_budget_curve": [
+    {
+      "alert_budget_per_day": 1,
+      "threshold": 0.99992012245703,
+      "true_positives": 39,
+      "false_positives": 14,
+      "false_negatives": 137,
+      "precision": 0.7358,
+      "recall": 0.2216,
+      "f1": 0.3406,
+      "insider_users_detected": 14,
+      "insider_users": 19
+    },
+    {
+      "alert_budget_per_day": 2,
+      "threshold": 0.9824288137775897,
+      "true_positives": 89,
+      "false_positives": 17,
+      "false_negatives": 87,
+      "precision": 0.8396,
+      "recall": 0.5057,
+      "f1": 0.6312,
+      "insider_users_detected": 16,
+      "insider_users": 19
+    },
+    {
+      "alert_budget_per_day": 5,
+      "threshold": 0.4823946016769984,
+      "true_positives": 144,
+      "false_positives": 121,
+      "false_negatives": 32,
+      "precision": 0.5434,
+      "recall": 0.8182,
+      "f1": 0.6531,
+      "insider_users_detected": 18,
+      "insider_users": 19
+    },
+    {
+      "alert_budget_per_day": 10,
+      "threshold": 0.23456331140308714,
+      "true_positives": 157,
+      "false_positives": 373,
+      "false_negatives": 19,
+      "precision": 0.2962,
+      "recall": 0.892,
+      "f1": 0.4448,
+      "insider_users_detected": 18,
+      "insider_users": 19
+    },
+    {
+      "alert_budget_per_day": 20,
+      "threshold": 0.1073233563788173,
+      "true_positives": 165,
+      "false_positives": 895,
+      "false_negatives": 11,
+      "precision": 0.1557,
+      "recall": 0.9375,
+      "f1": 0.267,
+      "insider_users_detected": 19,
+      "insider_users": 19
+    },
+    {
+      "alert_budget_per_day": 50,
+      "threshold": 0.03247935269805872,
+      "true_positives": 168,
+      "false_positives": 2482,
+      "false_negatives": 8,
+      "precision": 0.0634,
+      "recall": 0.9545,
+      "f1": 0.1189,
+      "insider_users_detected": 19,
+      "insider_users": 19
+    }
+  ],
+  "causal_baselines": false,
+  "coefficients": [
+    {
+      "feature": "role_drift",
+      "coefficient": 3.182082753120422
+    },
+    {
+      "feature": "role_drift_max",
+      "coefficient": -2.4047160668137355
+    },
+    {
+      "feature": "email_count",
+      "coefficient": 2.0590646545808977
+    },
+    {
+      "feature": "usb_distinct_pcs",
+      "coefficient": 1.8752928153399064
+    },
+    {
+      "feature": "email_ext_recipients",
+      "coefficient": -1.650843550173236
+    },
+    {
+      "feature": "http_visits",
+      "coefficient": -1.5501685725859307
+    },
+    {
+      "feature": "zrole_file_events",
+      "coefficient": -1.3405629374653445
+    },
+    {
+      "feature": "z_http_visits",
+      "coefficient": 1.3138616347024064
+    },
+    {
+      "feature": "usb_off_own_pc",
+      "coefficient": -0.9769963456723496
+    },
+    {
+      "feature": "email_external",
+      "coefficient": 0.9301423543022541
+    },
+    {
+      "feature": "is_weekend",
+      "coefficient": -0.9004355448477452
+    },
+    {
+      "feature": "zrole_logon_off_own_pc",
+      "coefficient": -0.7555177726571743
+    },
+    {
+      "feature": "z_logon_after_hours",
+      "coefficient": 0.7062490929723295
+    },
+    {
+      "feature": "email_bytes",
+      "coefficient": -0.6958830190931993
+    },
+    {
+      "feature": "zrole_logon_after_hours",
+      "coefficient": -0.679774021749992
+    },
+    {
+      "feature": "file_events",
+      "coefficient": -0.6780190483938028
+    },
+    {
+      "feature": "z_email_ext_recipients",
+      "coefficient": 0.6588100612157415
+    },
+    {
+      "feature": "z_file_events",
+      "coefficient": 0.61255385998443
+    },
+    {
+      "feature": "usb_connects",
+      "coefficient": 0.6112275251444735
+    },
+    {
+      "feature": "logon_after_hours",
+      "coefficient": -0.5934675864198182
+    },
+    {
+      "feature": "logon_off_own_pc",
+      "coefficient": 0.5767720932677507
+    },
+    {
+      "feature": "logon_distinct_pcs",
+      "coefficient": 0.576466507802986
+    },
+    {
+      "feature": "file_docs",
+      "coefficient": -0.5327857620966366
+    },
+    {
+      "feature": "zrole_http_visits",
+      "coefficient": 0.47893005537691447
+    },
+    {
+      "feature": "zrole_email_ext_recipients",
+      "coefficient": -0.4012830437192247
+    },
+    {
+      "feature": "zrole_usb_connects",
+      "coefficient": -0.38418600680026244
+    },
+    {
+      "feature": "http_leak_sites",
+      "coefficient": 0.3823073332515074
+    },
+    {
+      "feature": "z_usb_connects",
+      "coefficient": 0.3777344794164669
+    },
+    {
+      "feature": "file_off_own_pc",
+      "coefficient": -0.36841324709039397
+    },
+    {
+      "feature": "logon_count",
+      "coefficient": -0.33131046838891925
+    },
+    {
+      "feature": "http_hack_sites",
+      "coefficient": 0.32930288832585597
+    },
+    {
+      "feature": "http_after_hours",
+      "coefficient": 0.3114635641784472
+    },
+    {
+      "feature": "http_cloud_sites",
+      "coefficient": 0.2940430542035238
+    },
+    {
+      "feature": "zrole_http_cloud_sites",
+      "coefficient": -0.2931374804610712
+    },
+    {
+      "feature": "z_logon_off_own_pc",
+      "coefficient": 0.2824616357379971
+    },
+    {
+      "feature": "z_file_off_own_pc",
+      "coefficient": 0.2767679105872276
+    },
+    {
+      "feature": "http_job_sites",
+      "coefficient": 0.2258258691385184
+    },
+    {
+      "feature": "file_distinct_ext",
+      "coefficient": 0.12658306239743622
+    },
+    {
+      "feature": "file_after_hours",
+      "coefficient": 0.11547199580790699
+    },
+    {
+      "feature": "usb_after_hours",
+      "coefficient": -0.1010334316817856
+    },
+    {
+      "feature": "logon_first_hour",
+      "coefficient": 0.07900060362111552
+    },
+    {
+      "feature": "logon_last_hour",
+      "coefficient": -0.0761275808009275
+    },
+    {
+      "feature": "file_exe",
+      "coefficient": 0.06377625532911092
+    },
+    {
+      "feature": "email_attachments",
+      "coefficient": -0.06327922662283926
+    },
+    {
+      "feature": "zrole_file_off_own_pc",
+      "coefficient": 0.023624763232687734
+    },
+    {
+      "feature": "z_http_cloud_sites",
+      "coefficient": 0.022065990605752865
+    }
+  ]
+}

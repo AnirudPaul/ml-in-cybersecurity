@@ -1246,25 +1246,5 @@
       }
     },
     "selected_nu": 0.3
-  },
-  "supervised_ceiling": {
-    "windowed": {
-      "view": "windowed",
-      "roc_auc": 0.9861856957341824,
-      "rows": 15140,
-      "features": 43
-    },
-    "stateless": {
-      "view": "stateless",
-      "roc_auc": 0.8013273641320926,
-      "rows": 60000,
-      "features": 13
-    },
-    "stateful": {
-      "view": "stateful",
-      "roc_auc": 0.8647024528830629,
-      "rows": 60000,
-      "features": 15
-    }
   }
 }

@@ -133,8 +133,16 @@ def score_rows(pid: str, rows: pd.DataFrame) -> list[dict]:
         pred = proba.argmax(1)
         conf = proba.max(1)
     else:
-        proba = model.predict_proba(X)[:, 1]
-        pred = (proba >= 0.5).astype(int)
+        # P4 saves the scaler beside the model rather than inside a Pipeline, so
+        # the transform has to be applied here. P1's bundle has no scaler and
+        # falls through unchanged.
+        scaler = bundle.get("scaler")
+        proba = model.predict_proba(scaler.transform(X) if scaler is not None else X)[:, 1]
+        # Use the model's own calibrated threshold where it has one. For P4 the
+        # 0.5 default would be badly wrong: the operating point is chosen to
+        # meet an alert budget and sits far below it.
+        thr = bundle.get("threshold", 0.5)
+        pred = (proba >= thr).astype(int)
         conf = proba
 
     classes = bundle.get("classes") or cfg.get("classes", ["0", "1"])
@@ -207,8 +215,9 @@ def explain_linear(bundle, x: pd.Series, feats: list[str], top: int = 4) -> list
     This is the whole reason Practical 4 uses logistic regression - an HR-facing
     alert has to name the behaviour, not just emit a number.
     """
-    pipe = bundle["model"]
-    scaler, clf = pipe.named_steps["scale"], pipe.named_steps["clf"]
+    clf, scaler = bundle["model"], bundle.get("scaler")
+    if scaler is None:                       # older Pipeline-shaped bundle
+        scaler, clf = clf.named_steps["scale"], clf.named_steps["clf"]
     z = (x.to_numpy(dtype=float) - scaler.mean_) / np.sqrt(scaler.var_ + 1e-12)
     contrib = z * clf.coef_[0]
     order = np.argsort(contrib)[::-1][:top]

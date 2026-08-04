@@ -146,7 +146,7 @@ tables** as before:
 | P1 prepare | 1.16 GB | 437,971 flows x 84 columns |
 | P1 train (RF + LSTM) | 2.37 GB | RF F1 1.0000, LSTM F1 0.9944 |
 | P4 prepare (16 GB of logs) | 2.11 GB | 330,285 user-days, 986 malicious |
-| P4 train | 1.16 GB | 24/25 insiders caught |
+| P4 train | 1.16 GB | 23/25 insiders caught |
 | P3 static + dynamic | 6.6 GB peak system (9 workers) | 620 APKs |
 | P3 deep | 6.7 GB peak system (3 workers) | 616 APKs, ran to completion |
 

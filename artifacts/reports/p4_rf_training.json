@@ -1,0 +1,43 @@
+{
+  "model": "random_forest",
+  "selected": {
+    "min_samples_leaf": 2,
+    "average_precision": 0.9837674240434255,
+    "roc_auc": 0.9969576381578763,
+    "recall_at_budget": 0.9886363636363636,
+    "precision_at_budget": 0.6566037735849056
+  },
+  "sweep": [
+    {
+      "min_samples_leaf": 1,
+      "average_precision": 0.9842314856898208,
+      "roc_auc": 0.9970578871572959,
+      "recall_at_budget": 0.9829545454545454,
+      "precision_at_budget": 0.7178423236514523
+    },
+    {
+      "min_samples_leaf": 2,
+      "average_precision": 0.9837674240434255,
+      "roc_auc": 0.9969576381578763,
+      "recall_at_budget": 0.9886363636363636,
+      "precision_at_budget": 0.6566037735849056
+    },
+    {
+      "min_samples_leaf": 5,
+      "average_precision": 0.980445086025145,
+      "roc_auc": 0.9997058494726989,
+      "recall_at_budget": 0.9829545454545454,
+      "precision_at_budget": 0.6528301886792452
+    },
+    {
+      "min_samples_leaf": 20,
+      "average_precision": 0.9718988336133658,
+      "roc_auc": 0.9995346016148161,
+      "recall_at_budget": 0.9886363636363636,
+      "precision_at_budget": 0.6566037735849056
+    }
+  ],
+  "threshold": 0.016471257713810843,
+  "alert_budget_per_day": 5.0,
+  "causal_baselines": false
+}

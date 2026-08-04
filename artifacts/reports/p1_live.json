@@ -1,0 +1,165 @@
+{
+  "mode": "live capture, flows assembled from raw packets, deployed RF",
+  "ssh_port": 2222,
+  "alert_threshold": 0.35,
+  "packets_processed": 1789,
+  "flows_scored": 69,
+  "ssh_flows": 63,
+  "alerts": 22,
+  "wall_time_seconds": 120.83,
+  "flows_per_sec": 0.6,
+  "distinct_alerting_sources": 1,
+  "alerts_by_source": {
+    "127.0.0.1": 22
+  },
+  "flows_by_source": {
+    "127.0.0.51": 2,
+    "127.0.0.52": 2,
+    "127.0.0.1": 59,
+    "127.0.0.2": 6
+  },
+  "ssh_flows_by_source": {
+    "127.0.0.51": 2,
+    "127.0.0.52": 2,
+    "127.0.0.1": 59
+  },
+  "ssh_score_by_source": {
+    "127.0.0.51": {
+      "ssh_flows": 2,
+      "peak_score": 0.05,
+      "mean_score": 0.0275
+    },
+    "127.0.0.52": {
+      "ssh_flows": 2,
+      "peak_score": 0.06,
+      "mean_score": 0.0325
+    },
+    "127.0.0.1": {
+      "ssh_flows": 59,
+      "peak_score": 0.4749,
+      "mean_score": 0.2844
+    }
+  },
+  "first_alerts": [
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.3549,
+      "ssh_flows_last_60s": 32.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.3549,
+      "ssh_flows_last_60s": 33.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.3649,
+      "ssh_flows_last_60s": 34.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.3799,
+      "ssh_flows_last_60s": 35.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.3849,
+      "ssh_flows_last_60s": 36.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.3899,
+      "ssh_flows_last_60s": 37.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4049,
+      "ssh_flows_last_60s": 38.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 39.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 40.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4349,
+      "ssh_flows_last_60s": 41.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 42.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:10",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 43.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:11",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 44.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:11",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 45.0,
+      "target_concentration": 1.0
+    },
+    {
+      "time": "15:51:11",
+      "source": "127.0.0.1",
+      "target": "127.0.0.2:2222",
+      "score": 0.4599,
+      "ssh_flows_last_60s": 46.0,
+      "target_concentration": 1.0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "practical": "P3 - batch detonation, static recovery vs observed behaviour",
+  "n_samples_detonated": 4,
+  "n_behaviour_checks": 32,
+  "agree": 21,
+  "not_triggered_in_window": 11,
+  "runtime_only_missed_statically": 0,
+  "agreement_rate": 0.6562,
+  "reading": "'not triggered in window' is a dormant capability, not a static false positive - trigger-based malware sits still unless the trigger fires. 'runtime only' is the count that would undermine static recovery, and it is the number to quote.",
+  "failed_samples": [
+    "aba17776b98b8660b50d2a4ef9aa0a79e17f22a47a76b7658b3981f7bddeadd6"
+  ],
+  "elapsed_minutes": 12.2
+}

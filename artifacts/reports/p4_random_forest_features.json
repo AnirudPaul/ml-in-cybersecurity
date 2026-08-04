@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "z_http_visits",
+    "importance": 0.15297367311962123
+  },
+  {
+    "feature": "zrole_file_off_own_pc",
+    "importance": 0.1197178525493012
+  },
+  {
+    "feature": "zrole_logon_off_own_pc",
+    "importance": 0.08595671784957368
+  },
+  {
+    "feature": "zrole_usb_connects",
+    "importance": 0.08475633287128125
+  },
+  {
+    "feature": "usb_connects",
+    "importance": 0.07325219595015353
+  },
+  {
+    "feature": "usb_distinct_pcs",
+    "importance": 0.07055376198118024
+  },
+  {
+    "feature": "zrole_logon_after_hours",
+    "importance": 0.059358601367664215
+  },
+  {
+    "feature": "z_usb_connects",
+    "importance": 0.03779589681380087
+  },
+  {
+    "feature": "role_drift",
+    "importance": 0.03170051770676334
+  },
+  {
+    "feature": "role_drift_max",
+    "importance": 0.028642892880600596
+  },
+  {
+    "feature": "z_file_events",
+    "importance": 0.024754995941116135
+  },
+  {
+    "feature": "zrole_http_visits",
+    "importance": 0.019640734453151704
+  },
+  {
+    "feature": "zrole_file_events",
+    "importance": 0.019400836458854626
+  },
+  {
+    "feature": "zrole_http_cloud_sites",
+    "importance": 0.019380113950576854
+  },
+  {
+    "feature": "file_events",
+    "importance": 0.014651593923901782
+  }
+]

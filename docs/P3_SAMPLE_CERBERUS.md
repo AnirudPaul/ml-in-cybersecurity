@@ -185,10 +185,10 @@ the result that validates using static features in bulk.
 
 Three practical reasons, worth stating if asked:
 
-1. **It installs.** The emulator is x86_64 and 187 of the 648 samples ship
+1. **It installs.** The emulator is x86_64 and 175 of the 606 samples ship
    ARM-only native libraries, so they fail with
    `INSTALL_FAILED_NO_MATCHING_ABIS`. FinSpy `ff8aaf49` — the sample originally
-   pencilled in — is one of them. This is one of the 461 that work.
+   pencilled in — is one of them. This is one of the 431 that work.
 2. **It acts inside 60 seconds.** 3 known C2 hints, 17 embedded URLs, autostarts
    without user interaction.
 3. **The disguise is legible.** `A11yService` next to `PlayerService` makes the
@@ -204,4 +204,4 @@ python -m practicals.p3_malware.sandbox.features  --sample 477b37aa --compare
 ```
 
 Full step-by-step: [P3_VIVA_RUNBOOK.md](P3_VIVA_RUNBOOK.md).
-All 648 samples: `artifacts/reports/p3_sample_catalogue.xlsx`.
+All 606 samples: `artifacts/reports/p3_sample_catalogue.xlsx`.

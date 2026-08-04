@@ -144,8 +144,8 @@ that containment worked and that the C2 exposed itself.
 > Permissions are pre-granted with `install -g`: on a real phone the victim
 > would have to tap Allow, and we are asking "what does it do with what it asks
 > for", not "can it socially-engineer a dialog". And the emulator is x86_64,
-> so **187 of the 648 samples ship ARM-only native libraries and cannot be
-> installed at all** — this sample is one of the 461 that can.
+> so **175 of the 606 samples ship ARM-only native libraries and cannot be
+> installed at all** — this sample is one of the 431 that can.
 
 ---
 
@@ -305,5 +305,5 @@ walk through.
 - [P3_LIVE_DEMO.md](P3_LIVE_DEMO.md) — the fuller runbook, all samples and options
 - [P3_SAMPLE_CERBERUS.md](P3_SAMPLE_CERBERUS.md) — deep dive on this sample
 - [P3_MALWARE_SHIVOM.md](P3_MALWARE_SHIVOM.md) — the practical write-up
-- [P3_APK_CATALOGUE.md](P3_APK_CATALOGUE.md) — all 648 APKs numbered, with what each one does
+- [P3_APK_CATALOGUE.md](P3_APK_CATALOGUE.md) — all 606 APKs numbered, with what each one does
 - `artifacts/reports/p3_sample_catalogue.xlsx` — the same as a spreadsheet

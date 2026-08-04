@@ -1,0 +1,108 @@
+{
+  "splits": [
+    {
+      "slice": "train",
+      "user_days": 198649,
+      "malicious_user_days": 514,
+      "positive_rate": 0.002587,
+      "insider_users": 42,
+      "from": "2010-01-02",
+      "to": "2010-10-14"
+    },
+    {
+      "slice": "validation",
+      "user_days": 32907,
+      "malicious_user_days": 176,
+      "positive_rate": 0.005348,
+      "insider_users": 19,
+      "from": "2010-10-15",
+      "to": "2010-12-06"
+    },
+    {
+      "slice": "test",
+      "user_days": 98729,
+      "malicious_user_days": 296,
+      "positive_rate": 0.002998,
+      "insider_users": 25,
+      "from": "2010-12-07",
+      "to": "2011-05-17"
+    }
+  ],
+  "n_features": 46,
+  "features": [
+    "logon_count",
+    "logon_after_hours",
+    "logon_off_own_pc",
+    "logon_distinct_pcs",
+    "logon_first_hour",
+    "logon_last_hour",
+    "is_weekend",
+    "usb_connects",
+    "usb_after_hours",
+    "usb_off_own_pc",
+    "usb_distinct_pcs",
+    "file_events",
+    "file_after_hours",
+    "file_off_own_pc",
+    "file_distinct_ext",
+    "file_docs",
+    "file_exe",
+    "email_count",
+    "email_external",
+    "email_ext_recipients",
+    "email_bytes",
+    "email_attachments",
+    "http_visits",
+    "http_after_hours",
+    "http_leak_sites",
+    "http_cloud_sites",
+    "http_job_sites",
+    "http_hack_sites",
+    "z_logon_after_hours",
+    "z_usb_connects",
+    "z_file_events",
+    "z_http_visits",
+    "z_email_ext_recipients",
+    "z_http_cloud_sites",
+    "z_logon_off_own_pc",
+    "z_file_off_own_pc",
+    "zrole_logon_after_hours",
+    "zrole_usb_connects",
+    "zrole_file_events",
+    "zrole_http_visits",
+    "zrole_email_ext_recipients",
+    "zrole_http_cloud_sites",
+    "zrole_logon_off_own_pc",
+    "zrole_file_off_own_pc",
+    "role_drift",
+    "role_drift_max"
+  ],
+  "positive_rate_overall": 0.002985,
+  "imbalance_ratio": "1:335",
+  "majority_class_accuracy": 0.997015,
+  "baselines": "causal (past-only)",
+  "split": "chronological 60 / 10 / 30",
+  "imbalance_strategies_available": [
+    "none",
+    "class_weight",
+    "undersample",
+    "smote"
+  ],
+  "scenarios": [
+    {
+      "scenario": 1,
+      "malicious_user_days": 85,
+      "users": 30
+    },
+    {
+      "scenario": 2,
+      "malicious_user_days": 861,
+      "users": 30
+    },
+    {
+      "scenario": 3,
+      "malicious_user_days": 40,
+      "users": 12
+    }
+  ]
+}

@@ -5,10 +5,10 @@ title: Why These Scores
 
 # Why the scores are what they are
 
-One practical scores **100%**. Another scores **59%**. A third reports **97%
-accuracy** next to an F1 of **0.17**. None of that is an accident, and none of it
-should be quoted without the reason attached — a number you cannot explain is a
-number an examiner will take apart.
+One practical scores **100%**. Another scores **59%**. A third reports **99.7%
+accuracy** that is worth nothing at all, because doing nothing scores the same.
+None of that is an accident, and none of it should be quoted without the reason
+attached — a number you cannot explain is a number an examiner will take apart.
 
 The rule this page follows: **always compare a score to what you get for free.**
 
@@ -18,7 +18,7 @@ The rule this page follows: **always compare a score to what you get for free.**
 | P2 anomaly (windowed) | **0.9822** | 0.5000 (balanced test set) | real and hard-won |
 | P2 anomaly (per-query) | 0.5075 | 0.5000 | **the data has no signal at this unit** |
 | P3 malware (grouped CV) | **0.5897** | 0.3140 | genuinely difficult, honestly reported |
-| P4 insider | 0.9724 | **0.9970** | **worse than the baseline — read F1 instead** |
+| P4 insider | 0.9970 | **0.9970** | **identical to the baseline — read per-user recall instead** |
 
 ---
 
@@ -158,39 +158,48 @@ quoting random CV — and it would be misleading.
 
 ---
 
-## P4 — why 97% accuracy is *worse* than doing nothing
+## P4 — why 99.7% accuracy is worth exactly nothing
 
 This is the most important row in the table, and the one to raise before an
 examiner does.
 
 > **Predicting "nobody is ever an insider" scores 99.70% accuracy.**
-> The model scores 97.24%. By accuracy alone, **the model is worse than useless.**
+> **The model scores 99.70% accuracy.**
+>
+> They match to four decimal places, and one of them catches 23 insiders while
+> the other catches zero.
 
 That is exactly why accuracy is reported but never quoted as the headline. At a
 0.30% base rate accuracy measures almost nothing except the class balance.
 
 What the model actually does, from the confusion matrix:
 
-|  | predicted benign | predicted insider |
+|  | predicted normal | predicted insider |
 |---|---|---|
-| **actual benign** | 95,720 | 2,713 |
-| **actual insider** | **14** | 282 |
+| **actual normal** | 98,173 | 260 |
+| **actual insider** | **39** | 257 |
 
-It trades 2,713 false alarms for catching **282 of 296** malicious user-days —
-missing only 14. The "always benign" baseline that scores 99.70% catches **zero**,
-which is the entire point.
+It trades 260 false alarms — about **three alerts a day** across five months —
+for catching **257 of 296** malicious user-days. The "always benign" baseline
+scores 99.70% and catches **zero**.
+
+**And this is the sharpest version of the point:** our model *also* scores
+**0.9970 accuracy**. The two are identical to four decimal places. One catches 23
+insiders; the other catches none. `evaluate.py` therefore scores the do-nothing
+baseline as a **third model in the comparison table**.
 
 The numbers to quote instead:
 
-- **ROC-AUC 0.9898** — ranking quality, immune to the base rate.
-- **24 of 25 insiders (96%) flagged at least once** — you need to catch the
+- **ROC-AUC 0.9800** — ranking quality, immune to the base rate.
+- **23 of 25 insiders (92%) flagged at least once** — you need to catch the
   *person*, not every day of their campaign.
-- **The threshold sweep** — 7 alerts/day catches 87% of insider activity;
-  2 alerts/day still catches 52%. That is a staffing decision, not a metric.
+- **The alert-budget curve** — 3 alerts/day catches 23 of 25 insiders, and
+  **42 alerts/day catches the same 23**. That is a staffing decision, not a
+  metric.
 
-And the F1 of 0.1714 is low for the same structural reason: precision is capped by
+The F1 of 0.6322 is held down by the same structural fact: precision is capped by
 arithmetic at this base rate. With 296 positives among 98,729 user-days, even a
-2.7% false-positive rate produces ~10 false alarms per true one.
+0.26% false-positive rate produces roughly as many false alarms as true ones.
 
 ---
 
@@ -201,4 +210,4 @@ arithmetic at this base rate. With 296 positives among 98,729 user-days, even a
 | **P1 = 1.0000** | Scripted brute force is machine-regular (96 conn/min, sd 10) and humans are not (sd 157). Verified not to be leakage by testing against legitimate SSH alone. Easy problem, one attacker, no evasion. |
 | **P2 = 0.9733** | Only after windowing. A single DNS query carries almost no signal (0.507 = chance); 50 consecutive queries carry a lot. |
 | **P3 = 0.5897** | 7 classes, 602 samples, whole families held out, weak name-derived labels. 4× chance on a hard problem, honestly measured. |
-| **P4 = 0.9724** | Meaningless — the do-nothing baseline is 99.70%. Judge it on AUC 0.990, 96% of insiders caught, and the alerts/day curve. |
+| **P4 = 0.9970** | Meaningless — the do-nothing baseline scores *the same 0.9970* and catches nobody. Judge it on AUC 0.980, 92% of insiders caught, and the alert-budget curve. |

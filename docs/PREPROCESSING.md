@@ -17,7 +17,7 @@ data before a model ever saw it, and how was class imbalance handled?**
 | P1 | CIC-IDS2017 (Tuesday) | SSH-Patator | 5,897 / 437,971 | **1.35%** (1:73) |
 | P2 | CIC-Bell-DNS-EXF-2021 | exfiltration | 294,353 / 757,211 | 38.9% (1:1.6) |
 | P3 | Android corpus | `miner` | 8 / 602 | **1.33%** (1:75) |
-| P4 | CERT r4.2 | insider user-day | 986 / 330,285 | **0.30%** (1:334) |
+| P4 | CERT r4.2 | insider user-day | 986 / 330,285 | **0.30%** (1:335) |
 
 P1, P3 and P4 are severely imbalanced. P2 is not — because it is a one-class
 problem where imbalance is structurally irrelevant (explained below).
@@ -110,12 +110,13 @@ the three continual-learning strategies and the four adversarial conditions.
 Accuracy is therefore always available — it is simply never the headline:
 
 - P1/P4 lead with **precision, recall, F1, ROC-AUC and false-positive rate**.
-  P4's Logistic Regression is 97.24% "accurate" — but predicting *everyone is
-  innocent* scores 99.70%. A higher accuracy here means a worse model.
+  P4's Logistic Regression is 99.70% "accurate" — and predicting *everyone is
+  innocent* scores the identical 99.70%. The metric cannot tell them apart.
 - P3 reports **macro-F1**, which averages per-class, so the 8-sample `miner`
   class counts as much as the 163-sample `banker` class.
-- P4 adds a **threshold sweep** (alerts/day vs recall) and **per-user recall**
-  (24/25 insiders caught) — the metrics an actual SOC would commission.
+- P4 adds an **alert-budget curve** (alerts/day vs recall) and **per-user recall**
+  (23/25 insiders caught at 3.2 alerts/day) — the metrics an actual SOC would
+  commission.
 - Splits are **stratified** (P1, P3) so the minority class appears in test at all.
 
 ---
@@ -337,7 +338,7 @@ flowchart TD
   what others with the **same LDAP role** do, so every behaviour is z-scored a
   second time against the role population (`zrole_*`), plus `role_drift` /
   `role_drift_max` summarising how far this person's habits sit from their
-  colleagues'. `role_drift` became the model's **strongest coefficient (+4.75)**.
+  colleagues'. `role_drift` became the model's **strongest coefficient (+3.18)**.
   The role string itself is never a feature — only deviation from it — so the
   model cannot learn "engineers are suspicious".
 - **Missing = 0**, correctly: no row in `device.csv` for a user-day genuinely
@@ -353,12 +354,12 @@ flowchart TD
 | Aspect | P1 | P2 | P3 | P4 |
 |---|---|---|---|---|
 | Rows in → out | 445,909 → 437,971 | 757,211 → 15,140 windows | 620 APK → 602 | 28.4M events → 330,285 |
-| Features built | 79 (incl. 11 per-minute rates) | 43 windowed / 15 stateful | 136 static + 43 dynamic + 475 deep | 40 (incl. 8 self + 10 peer z-scores) |
-| Headline accuracy | 1.0000 (RF) | 0.9822 (windowed OCSVM) | 0.5897 (hybrid RF, grouped CV) | 0.9724 (LogReg) |
-| Leakage control | drop identifier cols | threshold on held-out benign | group-by-family CV | chronological split |
+| Features built | 79 (incl. 11 per-minute rates) | 43 windowed / 15 stateful | 136 static + 43 dynamic + 475 deep | 46 (incl. 8 self + 10 peer z-scores) |
+| Headline accuracy | 1.0000 (RF) | 0.9822 (windowed OCSVM) | 0.5897 (hybrid RF, grouped CV) | 0.9970 (LogReg) — same as doing nothing |
+| Leakage control | drop identifier cols | threshold on held-out benign | group-by-family CV | chronological split + causal-baseline audit |
 | Missing values | median impute | median impute + clip | zero-fill | zero = no activity |
 | Scaling | StandardScaler (LSTM) | QuantileTransformer | none (trees) | StandardScaler (LogReg) |
-| Imbalance | class weights + `pos_weight` | n/a (one-class) | class weights + macro-F1 | class weights + threshold sweep |
+| Imbalance | class weights + `pos_weight` | n/a (one-class) | class weights + macro-F1 | 10:1 undersampling + alert budget |
 | Resampling used | **none** | **none** | **none** | **none** |
 
 ---

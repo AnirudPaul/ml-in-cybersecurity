@@ -1,6 +1,6 @@
 {
   "practical": "P3/P4 - CNN, LSTM, SVM and the RF+LSTM ensemble",
-  "note": "Sequences are static call order, not executed traces. No sample was run.",
+  "note": "Sequences are static call order, not executed traces: no sample was run to build them. Individual samples are detonated separately in the contained emulator (practicals/p3_malware/sandbox/) to validate the recovery.",
   "device": "cuda",
   "results": {
     "cnn_byteimage_random": {
